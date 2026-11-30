@@ -21,6 +21,14 @@
 - Created scenario `8897639` (`PoC | SOW 2027 | Booking intake`) with `gateway:CustomWebHook` referencing hook `4208251`. Readback confirmed immediate webhook scheduling, sequential processing enabled, and scenario inactive. The hook reports `attached: false` while the scenario is inactive. A request using the repository's synthetic fixture received HTTP `200`; hook learning completed and recorded the top-level booking structure. The scenario module interface was refreshed to expose those fields for subsequent mapping. The inactive blueprint now has two read-only Capsule API calls: a project-filter lookup by the event-scoped submission key, followed by a person-filter lookup by exact email. These calls are configured but not executed. No CRM records were written by this configuration change. This does not verify live WPForms ingress.
 - Do not enter an API token into Client ID or Client Secret fields. The native connection was created using default settings.
 
+### Booking intake routing checkpoint - 30 November 2026
+
+- Scenario `8897639` remains inactive. Its existing event-scoped project lookup runs first in the blueprint; a saved filter allows the exact-email person lookup only when no project matches the composite `event_code:event_year:entry_id` submission key.
+- A saved Router has two branches. The create branch requires zero exact-email person results and an empty incoming Capsule ID. The existing-person branch requires exactly one exact-email result and either an empty incoming Capsule ID or equality between the incoming ID and the single Capsule person ID. Duplicate email matches and ID mismatches stop before either write call.
+- The create branch is configured to POST a person with first name, last name, and work email. The update branch is configured to PUT first and last name to the uniquely matched person. Neither write call has been executed; this is configuration, not behavioral verification.
+- The project remains without organisation matching/linking, additional contacts, booking project creation, project ledger writes, and failure/retry completion logic. No test fixture was sent through the scenario after these write modules were configured. The scenario is inactive, so no automatic processing is occurring.
+- A Make blueprint structural schema check passed after the routing and module configuration. This does not validate Capsule payload behavior or Make formula execution.
+
 ### GitHub
 
 - Authenticated GitHub app login: `mahdi-eqbal`.
