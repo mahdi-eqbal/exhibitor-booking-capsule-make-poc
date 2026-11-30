@@ -91,3 +91,11 @@
 - Additional-contact project association is filtered out when that contact email matches the booker's email, while the role tag and Capsule ID update still apply to the same person.
 - Each new-project path now records a SHA-256 fingerprint derived from the submitted event, booker, booking, and up to three additional-contact values in project field `1000262`. This is a recorded fingerprint only: comparison/enforcement for changed payloads on replay remains outstanding.
 - Remaining booking-path work includes adding phone and billing address only when nonblank, deduplicating against a matched person's existing phone/address entities, and validating the actual Capsule payload behavior in an isolated controlled run. No booking records have been written by this scenario; GitHub status remains unverified until runtime evidence exists.
+
+
+### Booking intake contact and replay safeguards - 1 December 2026
+
+- Scenario `8897639` now conditionally adds the booker's nonblank phone number and billing address on create. On a matched booker, the search response exposes Capsule phone/address arrays; an exact number or street match sends the existing entity ID, and a missing value sends a new entity without an ID. Blank incoming values omit those entity properties. The booking-address custom field preserves its existing value when the payload is blank.
+- The retry route now requires the incoming SHA-256 fingerprint to match the single `Processing` project's stored `1000262` value. A changed payload on that still-Processing project takes a separate route that records `payload_fingerprint_mismatch` and `manual_review_required` in the project ledger instead of replaying writes.
+- Readback on 2026-12-01 confirms scenario `8897639` is inactive and valid, has 111 unique module IDs, and passes Make's structural blueprint schema validation. This is configuration validation only. No run was triggered, so phone/address semantics, fingerprint formulas, filters, and all Capsule writes remain unverified at runtime.
+- Next boundary: inspect the saved scenario config and perform a controlled isolated test plan only after explicit run authorization; keep status fields as PLANNED until execution evidence is captured.
