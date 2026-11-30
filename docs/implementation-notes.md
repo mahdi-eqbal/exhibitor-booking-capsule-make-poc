@@ -16,7 +16,7 @@
 - Scenario `8896728` executed with five successful operations. Capsule readback confirmed tags `SOW 2027 booked` (5930994), `SOW 2027 Finance contact` (5930995), `SOW 2027 Marketing contact` (5930996), and `SOW 2028 booked` (5930997), plus `Booked stand number` field ID `1000237` on DataTag `5930992`.
 - Scenario `8896776` executed with 20 successful operations. Capsule readback confirmed 16 fields under DataTag `5930992`, including `Stand details all correct – ready to invoice`, and four global fields (`OIA membership`, `Capsule ID`, `Booked as`, `Confirmed stand number`). `type of stand` has the current fixture option `Shell scheme`; `OIA membership` has the current fixture option `Non-member`. The dedicated board `SOW exhibitors` was created with ID `77424`. Expand list options when the full form choices are available.
 - Scenario `8896831` (`PoC | SOW 2027 | Create booking stage`) was run manually while on-demand/inactive. Make returned `SUCCESS` and Capsule returned HTTP `201`. Capsule readback confirmed stage ID `381591`, name `Exhibitor completes booking form`, on board `SOW exhibitors` (`77424`).
-- Scenario `8897296` (`PoC | SOW 2027 | Create booking ledger fields`) is configured on-demand/inactive with five Capsule API calls for project custom fields: Submission Key, Payload Fingerprint, Processing Status, Last Completed Step, and Last Error. The blueprint is structurally valid and reuses the verified Capsule API module/connection. It awaits one manual run; no project fields have been created yet.
+- Scenario `8897296` (`PoC | SOW 2027 | Create booking ledger fields`) ran manually while on-demand/inactive. Execution `77a24cc7b6d64bf48d16db2ab92a2d3f` completed `SUCCESS` with five operations. Capsule readback confirmed five project fields: Submission Key (`1000261`), Payload Fingerprint (`1000262`), Processing Status (`1000263`), Last Completed Step (`1000264`), and Last Error (`1000265`). The scenario remains inactive.
 - Do not enter an API token into Client ID or Client Secret fields. The native connection was created using default settings.
 
 ### GitHub
@@ -31,6 +31,7 @@
 - The free Make organization allows one 1 MB data store. The only existing store (`crm_quality_a11_events`, in the unrelated standard team) already allocates the full 1 MB. It contains 8 records and uses 2,496 bytes, but its allocation remains 1 MB. Do not alter or reuse this store because it belongs to a different project.
 - Creating another 1 MB store in the private space failed with `Not enough space in storage`. No new data store was created. A temporary, unused data structure created while preparing the ledger was deleted.
 - To retain durable event-scoped idempotency without changing unrelated resources or incurring charges, the booking's Capsule project will hold the composite submission key, payload fingerprint, processing status, last completed step, and safe error. The workflow will look up this key before project creation and process webhook executions in order. This design still needs verification in the built scenario.
+- Although the user authorized deletion of the other team's Data Store if required, the Capsule project ledger avoids that destructive change. The existing store and its dependent scenario remain untouched.
 
 ### Capsule
 
