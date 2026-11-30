@@ -81,3 +81,13 @@
 4. Define explicit field allowlists separately for booking and clear-down because their rules differ.
 5. Do not infer undocumented Capsule endpoints or stage behavior; verify official documentation and test reads/writes first.
 
+
+
+### Booking intake mapping checkpoint - 1 December 2026
+
+- Scenario `8897639` was updated through Make's scenario API. Readback confirms it remains inactive and valid. The blueprint now contains 110 uniquely identified modules and passes structural schema validation; no scenario execution was performed.
+- Booker updates now map `Booked as` (`1000255`) from the dedicated payload field and preserve the existing Capsule value when the incoming value is blank. The OIA membership field (`1000253`) is mapped on create/update, preserving an existing value when the new payload omits it.
+- The global `Capsule ID` field (`1000254`) is now set from Capsule's returned/matched party ID for the booker and for matched or newly created additional contacts. Five new post-create updates were added for additional contacts.
+- Additional-contact project association is filtered out when that contact email matches the booker's email, while the role tag and Capsule ID update still apply to the same person.
+- Each new-project path now records a SHA-256 fingerprint derived from the submitted event, booker, booking, and up to three additional-contact values in project field `1000262`. This is a recorded fingerprint only: comparison/enforcement for changed payloads on replay remains outstanding.
+- Remaining booking-path work includes adding phone and billing address only when nonblank, deduplicating against a matched person's existing phone/address entities, and validating the actual Capsule payload behavior in an isolated controlled run. No booking records have been written by this scenario; GitHub status remains unverified until runtime evidence exists.
