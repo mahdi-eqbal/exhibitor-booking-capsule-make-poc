@@ -12,8 +12,8 @@
 | R06 | Populate finance person and billing address | First Finance contact, otherwise booker; invoice address fallback | Separate-finance and fallback cases | PLANNED |
 | R07 | Create project with correct title, booker, board/stage | Supported Capsule project API/module after docs verification | Read back title, main party, board/stage | PLANNED |
 | R08 | Handle up to three additional role contacts | Match/create; same-as-booker branch; tag, Capsule ID, associate | Verify each party and project link | PLANNED |
-| R09 | Event-scoped idempotency | Durable Make ledger keyed by event + submission ID; partial-state reconciliation | Repeat same ID creates no second project; correction/new event behavior | PLANNED |
-| R10 | Errors are recoverable and diagnosable | Failure ledger, safe retry, controlled test alert | Controlled failure then resume without duplicate side effect | PLANNED |
+| R09 | Event-scoped idempotency | Capsule project fields store event + submission key and payload fingerprint; structured filter lookup before create; webhook processes data in order | Repeat same ID creates no second project; correction/new event behavior | PLANNED |
+| R10 | Errors are recoverable and diagnosable | Project fields store processing status, last completed step, and safe error; Make execution history supplies run diagnostics | Controlled failure then resume without duplicate side effect | PLANNED |
 | R11 | Booking protects forbidden fields | Explicit allowlist of write fields; do not map forbidden fields | Snapshot comparison before/after booking | PLANNED |
 | R12 | Clear-down REPORT mode | Manual trigger, report only; no CRM write modules on report route | Run and compare record snapshots | PLANNED |
 | R13 | Clear-down APPLY mode | Clear allowlisted event fields only; next-year tag filter | Verify cleared values and retained values | PLANNED |

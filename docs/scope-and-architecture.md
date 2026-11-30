@@ -35,7 +35,7 @@ Phase 6 optional extensions: broaden contact edge cases, advanced recovery, seco
 
 1. **Ingress:** Make custom webhook receives a synthetic payload matching WPForms named keys. Live WPForms Pro ingress remains unverified unless authorized test access is supplied.
 2. **Validation and normalization:** validate required fields, normalize exact email only for safe equality, validate role and single-select option values, and derive an event-scoped submission key. Reject missing/invalid identifiers before CRM writes.
-3. **Idempotency gate:** Make Data Store (or another durable Make-managed ledger) keyed by event + submission ID. Reserve/mark progress before side effects and record resulting Capsule IDs. Reconcile partial completion rather than replaying project/tag writes blindly.
+3. **Idempotency gate:** Use the Capsule booking project itself as the durable event ledger. Store a composite event/year/submission key, payload fingerprint, processing status, last completed step, and safe error text in project custom fields. Before creating a project, query Capsule's structured project filter on the unique submission key. Configure the webhook scenario to process requests in order so two copies of the same submission cannot race. If project creation returns an ambiguous result, retry by looking up the key before creating anything. This avoids a second Make Data Store: the Free organization has only 1 MB for data stores, already allocated to a different team's existing store, which is outside this project's scope to change.
 4. **Capsule party operations:** use supported Make modules where adequate; use documented Capsule API calls where built-in modules cannot link organisations by name or set project stage. Search/read before writes. Never use a guessed endpoint.
 5. **Project:** create event-specific project with booker as main contact; set board and stage using verified API operation; associate eligible additional parties; read back.
 6. **Failure path:** record failed payload key, step, safe diagnostic, and entity IDs in a retry ledger. Alert only to a controlled test recipient if mail is available; no external recipient messages.
@@ -44,7 +44,7 @@ Phase 6 optional extensions: broaden contact edge cases, advanced recovery, seco
 ## Data model
 
 - Event configuration: event code/year; current and next-year tags; project title prefix; board/stage IDs; event DataTag; event field reference map; idempotency namespace.
-- Submission: synthetic WPForms entry ID (or documented alternative), payload, received timestamp, status, attempt count, last step, safe error, party/project IDs.
+- Submission ledger (stored on the Capsule project): event-scoped submission key, payload fingerprint, received timestamp, processing status, last completed step, safe error, party/project IDs.
 - Booker: existing Capsule party ID if safely matched; exact email; organisation link; event-specific booking data; finance fallback details; `Booked as` where existing organisation is retained.
 - Additional contact: role, exact email, existing/new party ID, company resolution, event role tag, project association.
 - Clear-down snapshot: party ID, matching event tag, next-year exclusion, pre-state, proposed cleared fields, mode, execution status, post-state.
@@ -80,7 +80,7 @@ Initial target: 8–12 active engineering hours, contingent on Capsule access an
 | No isolated Capsule account/token | Cannot verify actual CRM writes or satisfy core acceptance | Stop live CRM writes until user connects an authorized isolated account; do not use client production |
 | Capsule project stage API behavior uncertain | Booking project may not appear on target board/stage | Inspect official docs and prove read/write in sandbox before scenario acceptance |
 | Entry ID unavailable from WPForms Make add-on | Duplicate handling ambiguous | Test only if authorized WPForms access; synthetic fixture carries explicit ID; document production alternative |
-| Partial API failure after project creation | Retry could create duplicate project or retrigger Transpond | Durable event-scoped ledger, step state, reconciliation/read-before-create |
+| Partial API failure after project creation | Retry could create duplicate project or retrigger Transpond | Capsule project stores the unique submission key and step state; filter lookup before create; process webhook data in order; reconcile/read-before-create |
 | Capsule phone/address list semantics | Duplicate personal data | Read existing values; append only genuinely new values |
 | Wrong `cid` / duplicate email | Unsafe contact update | Block mismatch/ambiguous match; require explicit resolution |
 | Live tag-triggered Transpond automation | Unintended client-side effects | Isolated Capsule account and test-prefixed tags only |
@@ -93,4 +93,4 @@ Initial target: 8–12 active engineering hours, contingent on Capsule access an
 - Supported Capsule API endpoint and payload for assigning project board/stage and additional parties.
 - Exact field identifiers and type semantics in the isolated Capsule account.
 - Whether a suitable free/trial Capsule environment can be authorized without billing.
-- Whether a Make Data Store API action can support the intended atomic reservation/recovery behavior; verify before relying on it.
+- Capsule project-field filter lookup and sequential webhook setting must be verified in the built scenario before claiming duplicate-race protection.

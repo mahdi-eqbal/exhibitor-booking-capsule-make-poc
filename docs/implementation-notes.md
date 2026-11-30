@@ -16,6 +16,7 @@
 - Scenario `8896728` executed with five successful operations. Capsule readback confirmed tags `SOW 2027 booked` (5930994), `SOW 2027 Finance contact` (5930995), `SOW 2027 Marketing contact` (5930996), and `SOW 2028 booked` (5930997), plus `Booked stand number` field ID `1000237` on DataTag `5930992`.
 - Scenario `8896776` executed with 20 successful operations. Capsule readback confirmed 16 fields under DataTag `5930992`, including `Stand details all correct – ready to invoice`, and four global fields (`OIA membership`, `Capsule ID`, `Booked as`, `Confirmed stand number`). `type of stand` has the current fixture option `Shell scheme`; `OIA membership` has the current fixture option `Non-member`. The dedicated board `SOW exhibitors` was created with ID `77424`. Expand list options when the full form choices are available.
 - Scenario `8896831` (`PoC | SOW 2027 | Create booking stage`) was run manually while on-demand/inactive. Make returned `SUCCESS` and Capsule returned HTTP `201`. Capsule readback confirmed stage ID `381591`, name `Exhibitor completes booking form`, on board `SOW exhibitors` (`77424`).
+- Scenario `8897296` (`PoC | SOW 2027 | Create booking ledger fields`) is configured on-demand/inactive with five Capsule API calls for project custom fields: Submission Key, Payload Fingerprint, Processing Status, Last Completed Step, and Last Error. The blueprint is structurally valid and reuses the verified Capsule API module/connection. It awaits one manual run; no project fields have been created yet.
 - Do not enter an API token into Client ID or Client Secret fields. The native connection was created using default settings.
 
 ### GitHub
@@ -23,7 +24,13 @@
 - Authenticated GitHub app login: `mahdi-eqbal`.
 - User created private repository `mahdi-eqbal/exhibitor-booking-capsule-make-poc` on 2026-11-30. The browser showed the empty repository page and its HTTPS clone URL.
 - The connected GitHub integration initially could not see the new repository (`get_repo` returned 404); after the user updated its repository access, `get_repo` confirmed the private repo and admin/push permissions. The repository was empty at first sync.
-- Local GitHub CLI authentication is invalid. The project has a clean local `main` branch with the implementation and documentation commits, and the remote contents are being synchronized through the authorized GitHub connector. Do not use or alter an existing repository as a substitute.
+- Local GitHub CLI authentication is invalid. The project has a clean local `main` branch with the implementation and documentation commits; current files were synchronized and read back through the authorized GitHub connector. Do not use or alter an existing repository as a substitute.
+
+### Make data-store quota
+
+- The free Make organization allows one 1 MB data store. The only existing store (`crm_quality_a11_events`, in the unrelated standard team) already allocates the full 1 MB. It contains 8 records and uses 2,496 bytes, but its allocation remains 1 MB. Do not alter or reuse this store because it belongs to a different project.
+- Creating another 1 MB store in the private space failed with `Not enough space in storage`. No new data store was created. A temporary, unused data structure created while preparing the ledger was deleted.
+- To retain durable event-scoped idempotency without changing unrelated resources or incurring charges, the booking's Capsule project will hold the composite submission key, payload fingerprint, processing status, last completed step, and safe error. The workflow will look up this key before project creation and process webhook executions in order. This design still needs verification in the built scenario.
 
 ### Capsule
 
@@ -46,6 +53,6 @@
 
 1. Use the Make personal private space rather than the standard team to keep the project isolated.
 2. Use exact email as the primary identity key. Capsule ID alone never authorizes a record update.
-3. Use a durable event-scoped ledger rather than a single last-entry field.
+3. Store the durable event-scoped idempotency receipt on the Capsule project. The Make free-plan data-store allocation is already consumed by an unrelated team store, which remains untouched.
 4. Define explicit field allowlists separately for booking and clear-down because their rules differ.
 5. Do not infer undocumented Capsule endpoints or stage behavior; verify official documentation and test reads/writes first.
