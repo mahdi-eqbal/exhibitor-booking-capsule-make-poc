@@ -4,8 +4,9 @@ Reviewed against the official Capsule API v2 documentation and Make HTTP app doc
 
 ## Capsule
 
-- [Authentication](https://developer.capsulecrm.com/v2/overview/authentication): API v2 calls use a Bearer token in the `Authorization` header. Capsule documents personal tokens for one-off/internal use in **My Preferences → API Authentication Tokens**; OAuth is its preferred approach for apps distributed to users.
+- [Authentication](https://developer.capsulecrm.com/v2/overview/authentication): API v2 calls use a Bearer token in the `Authorization` header. Capsule documents personal tokens for one-off/internal use in **My Preferences  API Authentication Tokens**; OAuth is its preferred approach for apps distributed to users.
 - [Party operations](https://developer.capsulecrm.com/v2/operations/Party): parties can be searched/listed and read with fields/tags embedded. Party custom fields require definition IDs; values can be updated with `PUT`. Phone/address list entries can be removed using the documented field-instance deletion semantics, so duplicate prevention must still be handled deliberately.
+- Party create accepts an `organisation` reference by ID or name; Capsule documents that a same-name existing organisation is linked, and an absent name is created with the person. Party updates preserve fields omitted from the request. The booking scenario's exact-name lookup and person/org calls are configured around these semantics, but no runtime write has been verified yet.
 - [Tag operations](https://developer.capsulecrm.com/v2/operations/Tag): create event tags and DataTags via the tag-definition API. A DataTag is created with `dataTag: true`; field definitions are then created separately.
 - [Custom field operations](https://developer.capsulecrm.com/v2/operations/Custom_Field): create field definitions on parties, opportunities, or projects; attach party fields to a DataTag by referencing its tag ID/name.
 - [Project operations](https://developer.capsulecrm.com/v2/operations/Project): project creation accepts a `stage` reference; additional project parties have dedicated list/add/remove endpoints. The documentation uses legacy `/kases` paths for Projects.
@@ -20,3 +21,4 @@ Reviewed against the official Capsule API v2 documentation and Make HTTP app doc
 ## Consequences for this PoC
 
 The connected Capsule plugin is useful for account inspection and selected record operations, but its current toolset does not cover all setup/update/delete operations needed for the exact booking and clear-down rules. The Make HTTP v4 connection should be used for the verified API calls. The user must establish the dedicated Capsule token in Make's credential store; the token must not be transmitted through ChatGPT or committed to this repository.
+
