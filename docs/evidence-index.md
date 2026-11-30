@@ -2,7 +2,7 @@
 
 | ID | Claim | Evidence | Status |
 |---|---|---|---|
-| E00 | Authoritative business requirements reviewed | PDF “Make build brief exhibitor booking automation”, 5 pages; extracted content reviewed on 2026-11-30 | VERIFIED (source review only) |
+| E00 | Authoritative business requirements reviewed | PDF "Make build brief exhibitor booking automation", 5 pages; extracted content reviewed on 2026-11-30 | VERIFIED (source review only) |
 | E01 | Loom context reviewed | `KAREN.txt`, complete transcript (173 lines); reviewed on 2026-11-30 | VERIFIED (source review only) |
 | E02 | Make personal private space is empty | Make environment and scenario/connection listings, 2026-11-30 | VERIFIED (read-only inspection) |
 | E03 | Existing standard team scenarios are unrelated and out of scope | Make team connection/scenario listing, 2026-11-30 | VERIFIED (read-only inspection) |
@@ -23,6 +23,9 @@
 | E18 | Free Make data-store quota is already allocated outside this PoC | Make organization license reports 1 MB (`dsslimit`); standard team has existing store `crm_quality_a11_events` allocated 1 MB. Private-space creation failed with `Not enough space in storage`; no new store remains. Official Make docs state 1 MB is the minimum store allocation and Free includes 1 MB total: https://help.make.com/l6du-data-stores | VERIFIED (quota inspection) |
 | E19 | Capsule supports project custom fields and structured filters by custom field ID | Official Capsule Project, Custom Field, and Filter API docs confirm project field values and `custom:{fieldId}` filter conditions; Make Webhooks docs confirm `Process data in order` serializes executions: https://developer.capsulecrm.com/v2/operations/Project ; https://developer.capsulecrm.com/v2/operations/Custom_Field ; https://developer.capsulecrm.com/v2/reference/filters ; https://help.make.com/webhooks | VERIFIED (documentation review; implementation pending) |
 | E20 | Project-level submission ledger fields are created in Capsule | Scenario `8897296`; execution `77a24cc7b6d64bf48d16db2ab92a2d3f` completed `SUCCESS` (5 operations); Capsule readback confirmed Submission Key `1000261`, Payload Fingerprint `1000262`, Processing Status `1000263`, Last Completed Step `1000264`, and Last Error `1000265`; 2026-11-30 | VERIFIED |
-| E21 | Secured SOW 2027 custom webhook is prepared | Make hook `4208251`, `PoC | SOW 2027 Booking Intake`; API-key auth configured (one keychain), request headers and method capture enabled; hook is not yet attached to a scenario. Secret URL/key excluded from evidence and repository. | VERIFIED (hook configuration only) |
+| E21 | Secured SOW 2027 custom webhook is prepared | Make hook `4208251`, `PoC | SOW 2027 Booking Intake`; API-key auth configured (one keychain), request headers and method capture enabled. Secret URL/key excluded from evidence and repository. | VERIFIED (hook configuration) |
+
+| E22 | Inactive booking intake scenario is connected to the secured webhook and configured for sequential processing | Make scenario `8897639`, `PoC | SOW 2027 | Booking intake`; scenario readback confirms hook ID `4208251`, `gateway:CustomWebHook` trigger, immediate webhook scheduling, `sequential: true`, and inactive status; 2026-11-30. No payload has been captured yet. | VERIFIED (configuration) |
 
 No booking or clear-down behavior is yet claimed as implemented or verified.
+
