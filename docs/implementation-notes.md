@@ -36,10 +36,10 @@
 - The four calls are configured but have not been executed. Each valid branch has a single terminal project-create call, preserving the project-key duplicate guard at scenario entry. The project response schema exposes project ID/name for later additional-party associations. The project-create mapping is based on the official Capsule Project operation/model; required party, name, stage and owner values are present.
 - Four verified Make `builtin:BasicFeeder` Iterator modules now follow the four project-create paths and map the webhook's `additional_contacts` array. Four subsequent read-only searches are guarded to process only nonblank-email contacts with exact role `Finance` or `Marketing`; each exact-email search returns up to ten person matches.
 - Each role-matched additional contact follows a guarded branch: zero exact-email matches creates a person and applies SOW DataTag `5930992` plus Finance tag `5930995` or Marketing tag `5930996`; exactly one match adds those tags to the existing person. More than one exact-email result has no matching write route. The created/matched person is then linked to the project via Capsule's documented additional-party endpoint `POST /v2/kases/{projectId}/parties/{partyId}`. New people use their submitted organisation name, falling back to the booker's submitted organisation when absent.
-- Additional-contact paths are configured but not executed. A project is currently marked `Processing` at creation; completion-state updates and a designed retry/resume path for failures after project creation are still outstanding. No runtime behavior has been verified, and the scenario remains inactive.
-- Neither write call has been executed; this is configuration, not behavioral verification. No fixture has been sent through the scenario after the write modules were configured. The scenario remains inactive, so no automatic processing is occurring.
-- Additional contacts, event fields/tags, booking project creation, project ledger writes, and failure/retry completion logic remain to be built.
-- A Make blueprint structural schema check passed after the routing and module configuration. This does not validate Capsule payload behavior or Make formula execution.
+- A root Router now separates new submissions from resumptions. The create route runs only when the event-scoped project lookup returns zero results. The resume route runs only when it returns exactly one project whose processing field (`1000263`) is `Processing`; ambiguous duplicates and other statuses do not enter either write path.
+- The resume path replays the incoming additional-contact array, exact-email matches each valid Finance/Marketing contact, applies the relevant tags, and reads the project's party list before adding a contact. Its add-party call is filtered to run only when that person is not already linked. This makes reprocessing after a partial failure safe against duplicate project creation and duplicate party association, while repeated tag-only updates are idempotent. A re-submitted original payload is required; the scenario does not persist the full contact array on the project.
+- The project is still marked `Processing` at creation. A final completion-state update is not configured yet, so successfully processed submissions remain eligible for safe reprocessing. No booking flow has been executed and no booking records have been written; runtime behavior is unverified. The scenario remains inactive.
+- A Make blueprint structural schema check passed after the recovery-route change. This does not validate Capsule payload behavior or Make formula execution.
 
 ### GitHub
 
@@ -68,9 +68,9 @@
 
 - Source PDF (5 pages, 377 extracted lines) and Loom transcript (173 lines) read completely.
 - Source hierarchy and discrepancy documented in `scope-and-architecture.md`.
-- Make API smoke test and Phase 1 schema setup are verified. The inactive booking scenario now has preflight lookups and guarded booker create/update calls configured, but the full booking flow has not been executed and no booking records have been created.
+- Make API smoke test and Phase 1 schema setup are verified. The inactive booking scenario now has guarded booker, project, Finance, additional-contact, and partial-failure resume paths configured. The full booking flow has not been executed and no booking records have been created.
 - No live WPForms Pro ingress will be claimed; synthetic payload is the approved fallback.
-- Capsule write operations created the DataTag, event tags, field definitions, board, and stage through isolated on-demand Make scenarios. Remaining booking logic and all clear-down behavior remain unimplemented.
+- Capsule write operations created the DataTag, event tags, field definitions, board, and stage through isolated on-demand Make scenarios. Final ledger completion, runtime verification, reliability/regression work, and all clear-down behavior remain outstanding.
 
 ## Decisions
 
