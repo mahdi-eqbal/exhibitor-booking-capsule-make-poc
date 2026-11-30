@@ -29,5 +29,7 @@
 
 | E23 | Make learned the synthetic booking payload structure | The API-key-protected webhook received the repository fixture; PowerShell received HTTP `200`. Hook readback shows learning complete and fields `entry_id`, `event_code`, `event_year`, `booker`, `booking`, and `additional_contacts`. Payload values and webhook URL/key are excluded from this evidence. This verifies only the synthetic fixture contract, not live WPForms ingress. | VERIFIED (synthetic sample schema) |
 
+| E24 | Read-only booking preflight lookups are configured in the inactive scenario | Scenario `8897639` now contains Capsule API calls to query projects by `custom:1000261` submission key and people by exact email, in that order. Both use the native Capsule connection. Blueprint readback confirms scenario inactive; these modules have not been executed. No CRM records were written by this configuration change. | VERIFIED (blueprint configuration only) |
+
 No booking or clear-down behavior is yet claimed as implemented or verified.
 

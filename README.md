@@ -17,7 +17,7 @@ This project is an independent proof of concept for the SOW exhibitor booking an
 |---|---|---|
 | 0 - Planning and scope lock | Complete | Requirements and test plan mapped from the PDF; Loom discrepancies recorded. Local Git baseline exists, and the private GitHub repository is created. |
 | 1 - Environment and integration setup | Complete | Capsule trial account is connected to the Capsule plugin. Make private space has an OAuth Capsule CRM connection with read/write scope. Synthetic SOW schema, dedicated board, and exact booking stage are present and verified. |
-| 2 - Primary booking scenario | Intake trigger configured | The secured custom webhook is referenced by the inactive booking scenario; sequential processing is enabled and a synthetic sample schema is captured. Booking validation and CRM write logic are not yet built. |
+| 2 - Primary booking scenario | Intake trigger configured | The inactive booking scenario has a secured custom webhook, sequential processing, and read-only Capsule lookups for the event-scoped submission key and exact booker email. The webhook schema was captured from synthetic data. Validation and CRM write logic are not yet built. |
 | 3 - Reliability and regression | Not started | Depends on executable booking scenario. |
 | 4 - Post-event clear-down | Not started | Mandatory; requires isolated CRM test records and verified field references. |
 | 5 - Documentation, evidence, delivery | Not started | Will distinguish verified, partial, blocked, and deferred outcomes. |
