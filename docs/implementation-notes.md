@@ -56,9 +56,9 @@
 
 - Source PDF (5 pages, 377 extracted lines) and Loom transcript (173 lines) read completely.
 - Source hierarchy and discrepancy documented in `scope-and-architecture.md`.
-- Make API smoke test and Phase 1 schema setup are verified; booking behavior and Capsule test records have not yet been created.
+- Make API smoke test and Phase 1 schema setup are verified. The inactive booking scenario now has preflight lookups and guarded booker create/update calls configured, but the full booking flow has not been executed and no booking records have been created.
 - No live WPForms Pro ingress will be claimed; synthetic payload is the approved fallback.
-- Capsule write operations created the DataTag, event tags, field definitions, board, and stage through isolated on-demand Make scenarios. Booking and clear-down behavior remain unimplemented.
+- Capsule write operations created the DataTag, event tags, field definitions, board, and stage through isolated on-demand Make scenarios. Remaining booking logic and all clear-down behavior remain unimplemented.
 
 ## Decisions
 
