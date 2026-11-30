@@ -1,0 +1,43 @@
+{
+  "entry_id": "SOW-2027-SYN-0001",
+  "event_code": "SOW",
+  "event_year": 2027,
+  "booker": {
+    "first_name": "Alex",
+    "last_name": "Morgan",
+    "email": "alex.morgan@example.test",
+    "phone": "+353100000001",
+    "capsule_id": "SYNTHETIC-CAPSULE-ID-001",
+    "organisation": "Northstar Exhibits Ltd",
+    "booked_as": "Northstar Exhibits Ltd",
+    "invoice_address": "10 Example Quay, Dublin 1"
+  },
+  "booking": {
+    "stand_name": "Northstar Demo Stand",
+    "booked_stand_number": "S-104",
+    "width": 4,
+    "length": 3,
+    "sqm": 12,
+    "stand_type": "Shell scheme",
+    "space_sub_cost": 1200,
+    "shell_sub_cost": 350,
+    "amount_to_invoice": 1550,
+    "oia_membership": "Non-member"
+  },
+  "additional_contacts": [
+    {
+      "role": "Finance",
+      "first_name": "Jamie",
+      "last_name": "Reed",
+      "email": "jamie.reed@example.test",
+      "organisation": "Northstar Exhibits Ltd"
+    },
+    {
+      "role": "Marketing",
+      "first_name": "Taylor",
+      "last_name": "Shaw",
+      "email": "taylor.shaw@example.test"
+    },
+    null
+  ]
+}

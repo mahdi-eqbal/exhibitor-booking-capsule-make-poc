@@ -1,6 +1,6 @@
 # Exhibitor Booking Automation PoC
 
-**Status:** Phase 0 complete; Phase 1 setup is complete. Make successfully created and verified the synthetic exhibitor DataTag, event/role tags, custom fields, dedicated `SOW exhibitors` board, and the required booking stage. The private GitHub repository has been created; the connected GitHub integration still needs access to it before the local project can be synced.
+**Status:** Phase 0 complete; Phase 1 setup is complete. Make successfully created and verified the synthetic exhibitor DataTag, event/role tags, custom fields, dedicated `SOW exhibitors` board, and the required booking stage. The project repository is private and uses synthetic data.
 
 This project is an independent proof of concept for the SOW exhibitor booking and post-event clear-down workflows described in the source brief. It uses synthetic data and is not a production deployment for Karen or her client.
 
@@ -15,13 +15,13 @@ This project is an independent proof of concept for the SOW exhibitor booking an
 
 | Phase | Status | Notes |
 |---|---|---|
-| 0 - Planning and scope lock | Complete locally | Requirements and test plan mapped from the PDF; Loom discrepancies recorded. Local Git baseline exists. Private GitHub repository is created, pending connector access for sync. |
+| 0 - Planning and scope lock | Complete | Requirements and test plan mapped from the PDF; Loom discrepancies recorded. Local Git baseline exists, and the private GitHub repository is created. |
 | 1 - Environment and integration setup | Complete | Capsule trial account is connected to the Capsule plugin. Make private space has an OAuth Capsule CRM connection with read/write scope. Synthetic SOW schema, dedicated board, and exact booking stage are present and verified. |
-| 2 - Primary booking scenario | Not started | Depends on Phase 1 Capsule access and schema discovery. |
-| 3 - Reliability and regression | Not started | Depends on executable booking scenario. |
-| 4 - Post-event clear-down | Not started | Mandatory; requires isolated CRM test records and verified field references. |
-| 5 - Documentation, evidence, delivery | Not started | Will distinguish verified, partial, blocked, and deferred outcomes. |
-| 6 - Optional extensions | Deferred | Starts only after mandatory acceptance criteria. |
+| 2 — Primary booking scenario | Not started | Depends on Phase 1 Capsule access and schema discovery. |
+| 3 — Reliability and regression | Not started | Depends on executable booking scenario. |
+| 4 — Post-event clear-down | Not started | Mandatory; requires isolated CRM test records and verified field references. |
+| 5 — Documentation, evidence, delivery | Not started | Will distinguish verified, partial, blocked, and deferred outcomes. |
+| 6 — Optional extensions | Deferred | Starts only after mandatory acceptance criteria. |
 
 ## Documents
 
@@ -43,4 +43,3 @@ This project is an independent proof of concept for the SOW exhibitor booking an
 ## Integration claims
 
 The current environment inspection confirmed access to Make organization `My Organization`, private space `My private space` (`Mahdi's space` in API listings), GitHub login `mahdi-eqbal`, and the user's Capsule trial account. The private Make space has a Capsule CRM OAuth connection with `read write` scope; a manual read-only API request succeeded. The standard team contains unrelated integrations and scenarios; they are outside this project's write scope. See `docs/implementation-notes.md` for details.
-

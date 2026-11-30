@@ -1,0 +1,22 @@
+# API Notes
+
+Reviewed against the official Capsule API v2 documentation and Make HTTP app documentation on 30 November 2026.
+
+## Capsule
+
+- [Authentication](https://developer.capsulecrm.com/v2/overview/authentication): API v2 calls use a Bearer token in the `Authorization` header. Capsule documents personal tokens for one-off/internal use in **My Preferences → API Authentication Tokens**; OAuth is its preferred approach for apps distributed to users.
+- [Party operations](https://developer.capsulecrm.com/v2/operations/Party): parties can be searched/listed and read with fields/tags embedded. Party custom fields require definition IDs; values can be updated with `PUT`. Phone/address list entries can be removed using the documented field-instance deletion semantics, so duplicate prevention must still be handled deliberately.
+- [Tag operations](https://developer.capsulecrm.com/v2/operations/Tag): create event tags and DataTags via the tag-definition API. A DataTag is created with `dataTag: true`; field definitions are then created separately.
+- [Custom field operations](https://developer.capsulecrm.com/v2/operations/Custom_Field): create field definitions on parties, opportunities, or projects; attach party fields to a DataTag by referencing its tag ID/name.
+- [Project operations](https://developer.capsulecrm.com/v2/operations/Project): project creation accepts a `stage` reference; additional project parties have dedicated list/add/remove endpoints. The documentation uses legacy `/kases` paths for Projects.
+- [Board operations](https://developer.capsulecrm.com/v2/operations/Board): boards can be listed and created. Board creation/update requires administrator role.
+- [Stage operations](https://developer.capsulecrm.com/v2/operations/Stage): stages can be listed/created; stage creation requires administrator role.
+
+## Make
+
+- [HTTP app docs](https://apps.make.com/http): the current HTTP app supports API key credentials stored in the Credentials field/keychain and an HTTP request module with JSON bodies and parsing. For Capsule, configure the API key auth as an Authorization header whose value is `Bearer <token>`; do not hard-code the token into module headers, request bodies, fixtures, or Git.
+- Make's help page confirms HTTP is the fallback when a service-specific integration is unavailable: [Connect an application](https://help.make.com/connect-an-application).
+
+## Consequences for this PoC
+
+The connected Capsule plugin is useful for account inspection and selected record operations, but its current toolset does not cover all setup/update/delete operations needed for the exact booking and clear-down rules. The Make HTTP v4 connection should be used for the verified API calls. The user must establish the dedicated Capsule token in Make's credential store; the token must not be transmitted through ChatGPT or committed to this repository.
