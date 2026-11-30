@@ -61,11 +61,11 @@ Phase 6 optional extensions: broaden contact edge cases, advanced recovery, seco
 
 ## API and access dependencies
 
-- Make private space access (available, currently empty).
-- Capsule test account with API authorization and a safe isolated dataset (not currently connected).
+- Make private space access (available; native Capsule CRM connection configured and verified).
+- Capsule trial account with API authorization and a safe isolated dataset (connected; synthetic SOW schema, board, and stage configured).
 - Capsule API documentation for party, organisation, tag/DataTag, custom field, project, board/stage, and additional-party operations.
 - Exact Capsule field option strings and stage/board IDs, verified by API reads.
-- GitHub private repository creation and push authorization (GitHub connector can inspect accessible repos, but current toolset has no repository-create action; local `gh` auth is invalid).
+- GitHub private repository and push authorization (created and verified; local `gh` auth is invalid, so authorized GitHub connector API is used for remote updates).
 - No real WPForms Pro access required; synthetic payloads will be used.
 - Current API behavior references are tracked in [API notes](api-notes.md).
 
