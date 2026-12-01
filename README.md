@@ -34,6 +34,7 @@ Both inactive scenario blueprints were read back from the project Make private s
 - [Test matrix](docs/test-matrix.md)
 - [Implementation notes](docs/implementation-notes.md)
 - [Post-event clear-down structure](docs/clear-down-scenario.md)
+- [Event reuse and clone runbook](docs/reuse-and-cloning-runbook.md)
 - [Evidence index](docs/evidence-index.md)
 - [Synthetic booking fixture](fixtures/booking-existing-booker.json)
 - [Booking intake Make blueprint](exports/booking-intake.blueprint.json)
