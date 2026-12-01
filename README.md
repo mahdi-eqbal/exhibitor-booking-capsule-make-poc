@@ -15,7 +15,7 @@ This project is an independent proof of concept for the SOW exhibitor booking an
 
 | Phase | Status | Notes |
 |---|---|---|
-| 0 - Planning and scope lock | Complete | Requirements and test plan mapped from the PDF; Loom discrepancies recorded. Local Git baseline exists, and the private GitHub repository is created. |
+| 0 - Planning and scope lock | Complete | Requirements and test plan mapped from the PDF; Loom discrepancies recorded. Local Git baseline exists, and the GitHub repository is public for technical review. |
 | 1 - Environment and integration setup | Complete | Capsule trial account is connected to the Capsule plugin. Make private space has an OAuth Capsule CRM connection with read/write scope. Synthetic SOW schema, dedicated board, and exact booking stage are present and verified. |
 | 2 - Primary booking scenario | Structure configured; end-to-end incomplete | Inactive scenario `8897639` contains webhook intake, event-scoped project lookup, guarded booker/organisation paths, booking and Finance mappings, project creation, additional-contact handling, recovery, and completion branches. It also has OIA, Booked as, Capsule ID, contact-value dedupe, SHA-256 fingerprint, Finance/Marketing/Sales/PR role routing, and module labels configured; phone/address writes and some tag/failure rules remain open. Synthetic execution created project `6077517`, which remains `Processing` at `project_created`; latest replay stopped after two lookup operations. End-to-end behavior remains unverified. |
 | 3 - Reliability and regression | Deferred | Additional runs are paused until the agreed scenario structures and documentation are complete. Idempotency and recovery are configured but not accepted end to end. |
@@ -44,7 +44,8 @@ Both inactive scenario blueprints were read back from the project Make private s
 - Synthetic contacts, organisations, events, and financial values only.
 - No end-client production systems, records, or screenshots.
 - Do not change existing Make scenarios or unrelated repositories.
-- Keep the repository private during implementation; do not commit source brief files, transcripts, credentials, tokens, or private account screenshots. Review and sanitize it before making it public for portfolio use.
+- This public portfolio PoC uses synthetic fixtures and contains no client production records. Do not add the source brief, Loom transcript, credentials, tokens, or private account screenshots.
+- The Make blueprint exports include account-specific connection references, not credentials; remap them before importing into another Make space.
 - Do not contact Karen or the end client.
 
 ## Integration claims
