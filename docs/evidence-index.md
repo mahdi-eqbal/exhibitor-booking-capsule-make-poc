@@ -60,3 +60,5 @@ The booking and clear-down structures are configured to varying degrees. Only th
 
 | E28 | Project repository is currently public for read-only technical review | GitHub `get_repo` metadata for `mahdi-eqbal/exhibitor-booking-capsule-make-poc` reports `visibility: public`, default branch `main`, and connected-app push permission; 2026-12-01. This supersedes E17's historical private-visibility status. | VERIFIED (repository metadata) |
 | E29 | Existing partial synthetic booking record remains incomplete | Read-only Capsule project read for synthetic project `6077517` on 2026-12-01 shows stage `381591`, status `Processing`, last completed step `project_created`, and a linked synthetic Booker. The record does not establish end-to-end completion. | VERIFIED (read-only record inspection) |
+
+| E30 | Booking scenario carries an explicit synthetic-only and inactive-until-acceptance description | Make scenario `8897639` readback shows the updated description and `isActive: false`; no blueprint or scheduling change was made. | VERIFIED (scenario metadata readback) |
