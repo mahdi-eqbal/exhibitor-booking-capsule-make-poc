@@ -6,7 +6,7 @@ Make scenario `8903428` (`PoC | SOW 2027 | Post-event clear-down`) exists in the
 
 This document describes the configured structure and the remaining safety work. It does not claim that report or apply behavior has been verified.
 
-The saved Make blueprint snapshot is available at [`exports/post-event-clear-down.blueprint.json`](../exports/post-event-clear-down.blueprint.json) in the private repository. It contains account-specific connection references and should be remapped before importing into another Make space or publishing publicly.
+The saved Make blueprint snapshot is available at [`exports/post-event-clear-down.blueprint.json`](../exports/post-event-clear-down.blueprint.json) in the public repository for technical review. It contains account-specific Make connection references, not credentials; remap them before importing into another Make space.
 
 ## Flow
 
