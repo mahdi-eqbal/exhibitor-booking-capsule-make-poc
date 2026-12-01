@@ -180,3 +180,11 @@
 - Replaced the prior empty-array fallback expression in module 6's three existing-Booker field lookups (Booked as, SOW billing address, and OIA membership) with direct `map()` calls against the Capsule `fields[]` array. This removes the fallback expression previously suspected of returning an object where Make expected an array; it does not prove that it caused the historical IML error.
 - Read back scenario `8897639` after the change; it remains inactive. The current booking export in `exports/booking-intake.blueprint.json` was generated from the Make blueprint's `flow` and `metadata` in the preceding step.
 - Make structural schema validation passed for both project blueprints using their `flow` and `metadata`. No runtime formula evaluation, scenario execution, payload, or Capsule write was performed. The historical error's exact failing module remains unconfirmed until a UI-run acceptance check.
+
+
+### Booker phone and billing-address mappings — 1 December 2026
+
+- Added optional Capsule `phoneNumbers` and `addresses` writes to the new-Booker creation module and matched-Booker update module. New contacts receive a Work phone and Billing address only when the corresponding input is nonblank. The existing-person path checks for an exact matching phone number/street value before adding an id-less entity; Capsule's Party API documents id-less entities as additions and requires an explicit ID plus `_delete: true` to delete an existing entity.
+- The existing-booker path still leaves the `phoneNumbers` and `addresses` collections untouched when input is blank or an exact duplicate is found by sending empty change arrays. This is consistent with the API's entity-operation model but must be verified in the connected Capsule account before relying on it.
+- The address input remains one unstructured string and is stored as the Capsule Billing address's `street` value; parsing city/country/postcode is not inferred. If no invoice address is submitted, the new Capsule address write is skipped; using a pre-existing Capsule address as a fallback remains open.
+- The Make blueprint remains inactive. Structural schema validation passes, but formula evaluation, API response behavior, duplicate handling, and before/after Capsule readback are pending a UI-run synthetic acceptance check.
