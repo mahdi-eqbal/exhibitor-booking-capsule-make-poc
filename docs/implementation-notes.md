@@ -158,3 +158,13 @@
 - Both current scenario blueprints pass structural schema validation and were read back inactive. The private exports have been refreshed to match.
 - Reconciliation against the saved booking blueprint found that phone numbers and addresses are still not written: `booker.phone` appears in the fingerprint mapping, but no `phoneNumbers`/ `addresses` party update/create mapping exists. This corrects earlier notes that implied these writes had been added.
 - Remaining business gaps include: Finance tag on the Booker when there is no Finance contact; invoice-address fallback to the Booker’s actual Capsule address; an explicit visible rejection/diagnostic for invalid inputs; email failure alerts; and a tailored Clear-down report showing the exact proposed field deltas. These remain unconfigured; no tests or executions were performed.
+
+
+### Post-email continuation — 1 December 2026
+
+- The user has sent the initial email and LinkedIn note to Karen and has asked to resume project completion.
+- GitHub repository visibility has changed since the earlier setup notes: current GitHub metadata reports `visibility: public`. The user intentionally made the repository publicly readable for Karen. Earlier references to a private repository are historical and should not be used to describe current access.
+- Read-only Make inspection confirms booking scenario `8897639` is inactive and clear-down scenario `8903428` is inactive and on-demand. The private project space remains `2738748`; no unrelated team scenarios were changed.
+- Read-only Capsule inspection of the existing synthetic project `6077517` still shows Processing / `project_created`. The linked synthetic Booker has SOW fields but no phone number; this confirms that phone mapping remains a structural gap. No record was changed by this inspection.
+- The latest stored booking execution has two operations and SUCCESS status but does not demonstrate end-to-end completion. The previous IML failure remains unresolved. The execution-detail read returned only top-level status/error information, so do not guess which filter or module caused it.
+- No scenario was run or activated, no payload was sent, and no acceptance test was performed during this continuation. Structural changes and documentation may proceed; runtime verification remains outstanding.
