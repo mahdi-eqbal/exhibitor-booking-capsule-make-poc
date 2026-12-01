@@ -18,7 +18,7 @@
         },
         "designer": {
           "x": 0,
-          "y": 450,
+          "y": 3300,
           "name": "M001 | Receive WPForms-compatible booking payload"
         },
         "interface": [
@@ -328,8 +328,8 @@
           }
         },
         "designer": {
-          "x": 300,
-          "y": 450,
+          "x": 360,
+          "y": 3300,
           "name": "M002 | Find project by submission key"
         },
         "interface": [
@@ -575,8 +575,8 @@
                   }
                 },
                 "designer": {
-                  "x": 600,
-                  "y": 450,
+                  "x": 1000,
+                  "y": 2850,
                   "name": "M003 | Find person by exact email (new submission)"
                 },
                 "interface": [
@@ -912,8 +912,8 @@
                   }
                 },
                 "designer": {
-                  "x": 900,
-                  "y": 450,
+                  "x": 1360,
+                  "y": 2250,
                   "name": "M007 | Find organisation by exact name (new submission)"
                 },
                 "interface": [
@@ -1231,8 +1231,8 @@
                           }
                         },
                         "designer": {
-                          "x": 1500,
-                          "y": 0,
+                          "x": 2020,
+                          "y": 450,
                           "name": "M005 | Create person — No email match and no Capsule ID"
                         },
                         "interface": [
@@ -1421,8 +1421,8 @@
                           }
                         },
                         "designer": {
-                          "x": 1800,
-                          "y": 0,
+                          "x": 2380,
+                          "y": 450,
                           "name": "M016 | Write new Booker booking and Finance fields"
                         },
                         "interface": [
@@ -1684,8 +1684,8 @@
                           }
                         },
                         "designer": {
-                          "x": 2100,
-                          "y": 0,
+                          "x": 2720,
+                          "y": 450,
                           "name": "M017 | Create Capsule project"
                         },
                         "interface": [
@@ -1752,8 +1752,8 @@
                           }
                         },
                         "designer": {
-                          "x": 3000,
-                          "y": -150,
+                          "x": 3060,
+                          "y": 450,
                           "name": "M023 | Iterate additional contacts"
                         },
                         "setupValidation": {
@@ -1952,8 +1952,8 @@
                                   }
                                 },
                                 "designer": {
-                                  "x": 3300,
-                                  "y": -150,
+                                  "x": 3760,
+                                  "y": 300,
                                   "name": "M027 | Find person by exact email — Valid Finance, Marketing, Sales, or PR contact email"
                                 },
                                 "interface": [
@@ -2234,8 +2234,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 4200,
-                                          "y": 330,
+                                          "x": 4500,
+                                          "y": 0,
                                           "name": "M036 | Create person — No exact email match"
                                         },
                                         "interface": [
@@ -2407,8 +2407,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 4230,
-                                          "y": 580,
+                                          "x": 4860,
+                                          "y": 0,
                                           "name": "M109 | Set Capsule ID"
                                         },
                                         "interface": [
@@ -2670,8 +2670,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 4200,
-                                          "y": 330,
+                                          "x": 5220,
+                                          "y": 0,
                                           "name": "M038 | Associate contact with project"
                                         },
                                         "interface": [
@@ -2946,8 +2946,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 5700,
-                                          "y": 690,
+                                          "x": 5580,
+                                          "y": 0,
                                           "name": "M074 | Read project ledger — Only last additional-contact bundle"
                                         },
                                         "interface": [
@@ -3153,8 +3153,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 6000,
-                                          "y": 690,
+                                          "x": 5940,
+                                          "y": 0,
                                           "name": "M075 | Update project ledger — Complete only when no contact review error"
                                         },
                                         "interface": [
@@ -3332,8 +3332,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 4200,
-                                          "y": 550,
+                                          "x": 4500,
+                                          "y": 300,
                                           "name": "M037 | Set Capsule ID and role tag — One exact email match"
                                         },
                                         "interface": [
@@ -3607,8 +3607,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 4200,
-                                          "y": 550,
+                                          "x": 4860,
+                                          "y": 300,
                                           "name": "M039 | Associate contact with project — Skip project association when extra contact is the booker"
                                         },
                                         "interface": [
@@ -3883,8 +3883,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 5700,
-                                          "y": 690,
+                                          "x": 5220,
+                                          "y": 300,
                                           "name": "M076 | Read project ledger — Only last additional-contact bundle"
                                         },
                                         "interface": [
@@ -4090,8 +4090,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 6000,
-                                          "y": 690,
+                                          "x": 5580,
+                                          "y": 300,
                                           "name": "M077 | Update project ledger — Complete only when no contact review error"
                                         },
                                         "interface": [
@@ -4269,8 +4269,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 5100,
-                                          "y": 690,
+                                          "x": 4500,
+                                          "y": 600,
                                           "name": "M061 | Update project ledger — More than one exact email match"
                                         },
                                         "interface": [
@@ -4318,8 +4318,8 @@
                               "version": 1,
                               "metadata": {
                                 "designer": {
-                                  "x": 3900,
-                                  "y": -150,
+                                  "x": 4140,
+                                  "y": 300,
                                   "name": "M035 | Route additional-contact outcome"
                                 }
                               }
@@ -4478,8 +4478,8 @@
                                   }
                                 },
                                 "designer": {
-                                  "x": 5400,
-                                  "y": 690,
+                                  "x": 3760,
+                                  "y": 900,
                                   "name": "M071 | Read project ledger"
                                 },
                                 "interface": [
@@ -4685,8 +4685,8 @@
                                   }
                                 },
                                 "designer": {
-                                  "x": 5700,
-                                  "y": 690,
+                                  "x": 4140,
+                                  "y": 900,
                                   "name": "M072 | Update project ledger — Complete only when no contact review error"
                                 },
                                 "interface": [
@@ -4734,8 +4734,8 @@
                       "version": 1,
                       "metadata": {
                         "designer": {
-                          "x": 4700,
-                          "y": 690,
+                          "x": 3420,
+                          "y": 450,
                           "name": "M073 | Route additional-contact outcome"
                         }
                       }
@@ -4886,8 +4886,8 @@
                           }
                         },
                         "designer": {
-                          "x": 1500,
-                          "y": 600,
+                          "x": 2020,
+                          "y": 2850,
                           "name": "M015 | Apply event/role tags — One email match and Capsule ID blank or matching"
                         },
                         "interface": [
@@ -5149,8 +5149,8 @@
                           }
                         },
                         "designer": {
-                          "x": 1800,
-                          "y": 600,
+                          "x": 2380,
+                          "y": 2850,
                           "name": "M006 | Update matched Booker, booking, and Finance fields"
                         },
                         "interface": [
@@ -5316,9 +5316,8 @@
                               "module": "placeholder:Placeholder",
                               "metadata": {
                                 "designer": {
-                                  "x": 2400,
-                                  "y": 300,
-                                  "name": "M009 | Keep the existing organisation — Keep the existing organisation"
+                                  "x": 3060,
+                                  "y": 1650
                                 }
                               }
                             },
@@ -5442,8 +5441,8 @@
                                   }
                                 },
                                 "designer": {
-                                  "x": 2700,
-                                  "y": 300,
+                                  "x": 3420,
+                                  "y": 1650,
                                   "name": "M018 | Create Capsule project"
                                 },
                                 "interface": [
@@ -5510,8 +5509,8 @@
                                   }
                                 },
                                 "designer": {
-                                  "x": 3000,
-                                  "y": 300,
+                                  "x": 3760,
+                                  "y": 1650,
                                   "name": "M022 | Iterate additional contacts"
                                 },
                                 "setupValidation": {
@@ -5710,8 +5709,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 3300,
-                                          "y": 300,
+                                          "x": 4500,
+                                          "y": 1500,
                                           "name": "M026 | Find person by exact email — Valid Finance, Marketing, Sales, or PR contact email"
                                         },
                                         "interface": [
@@ -5992,8 +5991,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 4200,
-                                                  "y": 780,
+                                                  "x": 5220,
+                                                  "y": 1200,
                                                   "name": "M031 | Create person — No exact email match"
                                                 },
                                                 "interface": [
@@ -6182,8 +6181,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 4230,
-                                                  "y": 580,
+                                                  "x": 5580,
+                                                  "y": 1200,
                                                   "name": "M110 | Set Capsule ID"
                                                 },
                                                 "interface": [
@@ -6445,8 +6444,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 4200,
-                                                  "y": 780,
+                                                  "x": 5940,
+                                                  "y": 1200,
                                                   "name": "M033 | Associate contact with project"
                                                 },
                                                 "interface": [
@@ -6721,8 +6720,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 5700,
-                                                  "y": 660,
+                                                  "x": 6300,
+                                                  "y": 1200,
                                                   "name": "M067 | Read project ledger — Only last additional-contact bundle"
                                                 },
                                                 "interface": [
@@ -6928,8 +6927,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 6000,
-                                                  "y": 660,
+                                                  "x": 6660,
+                                                  "y": 1200,
                                                   "name": "M068 | Update project ledger — Complete only when no contact review error"
                                                 },
                                                 "interface": [
@@ -7107,8 +7106,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 4200,
-                                                  "y": 980,
+                                                  "x": 5220,
+                                                  "y": 1500,
                                                   "name": "M032 | Set Capsule ID and role tag — One exact email match"
                                                 },
                                                 "interface": [
@@ -7382,8 +7381,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 4200,
-                                                  "y": 980,
+                                                  "x": 5580,
+                                                  "y": 1500,
                                                   "name": "M034 | Associate contact with project — Skip project association when extra contact is the booker"
                                                 },
                                                 "interface": [
@@ -7658,8 +7657,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 5700,
-                                                  "y": 660,
+                                                  "x": 5940,
+                                                  "y": 1500,
                                                   "name": "M069 | Read project ledger — Only last additional-contact bundle"
                                                 },
                                                 "interface": [
@@ -7865,8 +7864,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 6000,
-                                                  "y": 660,
+                                                  "x": 6300,
+                                                  "y": 1500,
                                                   "name": "M070 | Update project ledger — Complete only when no contact review error"
                                                 },
                                                 "interface": [
@@ -8044,8 +8043,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 5100,
-                                                  "y": 660,
+                                                  "x": 5220,
+                                                  "y": 1800,
                                                   "name": "M060 | Update project ledger — More than one exact email match"
                                                 },
                                                 "interface": [
@@ -8093,8 +8092,8 @@
                                       "version": 1,
                                       "metadata": {
                                         "designer": {
-                                          "x": 3900,
-                                          "y": 300,
+                                          "x": 4860,
+                                          "y": 1500,
                                           "name": "M030 | Route additional-contact outcome"
                                         }
                                       }
@@ -8253,8 +8252,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 5400,
-                                          "y": 660,
+                                          "x": 4500,
+                                          "y": 2100,
                                           "name": "M064 | Read project ledger"
                                         },
                                         "interface": [
@@ -8460,8 +8459,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 5700,
-                                          "y": 660,
+                                          "x": 4860,
+                                          "y": 2100,
                                           "name": "M065 | Update project ledger — Complete only when no contact review error"
                                         },
                                         "interface": [
@@ -8509,8 +8508,8 @@
                               "version": 1,
                               "metadata": {
                                 "designer": {
-                                  "x": 4700,
-                                  "y": 660,
+                                  "x": 4140,
+                                  "y": 1650,
                                   "name": "M066 | Route additional-contact outcome"
                                 }
                               }
@@ -8656,8 +8655,8 @@
                                   }
                                 },
                                 "designer": {
-                                  "x": 2400,
-                                  "y": 600,
+                                  "x": 3060,
+                                  "y": 2850,
                                   "name": "M010 | Link person to organisation — Link the one exact organisation match"
                                 },
                                 "interface": [
@@ -8804,9 +8803,8 @@
                               "module": "placeholder:Placeholder",
                               "metadata": {
                                 "designer": {
-                                  "x": 2700,
-                                  "y": 600,
-                                  "name": "M011 | No-op: preserve current path"
+                                  "x": 3420,
+                                  "y": 2850
                                 }
                               }
                             },
@@ -8930,8 +8928,8 @@
                                   }
                                 },
                                 "designer": {
-                                  "x": 3000,
-                                  "y": 600,
+                                  "x": 3760,
+                                  "y": 2850,
                                   "name": "M019 | Create Capsule project"
                                 },
                                 "interface": [
@@ -8998,8 +8996,8 @@
                                   }
                                 },
                                 "designer": {
-                                  "x": 3300,
-                                  "y": 0,
+                                  "x": 4140,
+                                  "y": 2850,
                                   "name": "M024 | Iterate additional contacts"
                                 },
                                 "setupValidation": {
@@ -9198,8 +9196,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 3600,
-                                          "y": 0,
+                                          "x": 4860,
+                                          "y": 2700,
                                           "name": "M028 | Find person by exact email — Valid Finance, Marketing, Sales, or PR contact email"
                                         },
                                         "interface": [
@@ -9480,8 +9478,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 4500,
-                                                  "y": 480,
+                                                  "x": 5580,
+                                                  "y": 2400,
                                                   "name": "M041 | Create person — No exact email match"
                                                 },
                                                 "interface": [
@@ -9653,8 +9651,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 4230,
-                                                  "y": 580,
+                                                  "x": 5940,
+                                                  "y": 2400,
                                                   "name": "M111 | Set Capsule ID"
                                                 },
                                                 "interface": [
@@ -9916,8 +9914,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 4500,
-                                                  "y": 480,
+                                                  "x": 6300,
+                                                  "y": 2400,
                                                   "name": "M043 | Associate contact with project"
                                                 },
                                                 "interface": [
@@ -10192,8 +10190,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 5700,
-                                                  "y": 720,
+                                                  "x": 6660,
+                                                  "y": 2400,
                                                   "name": "M081 | Read project ledger — Only last additional-contact bundle"
                                                 },
                                                 "interface": [
@@ -10399,8 +10397,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 6000,
-                                                  "y": 720,
+                                                  "x": 7020,
+                                                  "y": 2400,
                                                   "name": "M082 | Update project ledger — Complete only when no contact review error"
                                                 },
                                                 "interface": [
@@ -10578,8 +10576,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 4500,
-                                                  "y": 700,
+                                                  "x": 5580,
+                                                  "y": 2700,
                                                   "name": "M042 | Set Capsule ID and role tag — One exact email match"
                                                 },
                                                 "interface": [
@@ -10853,8 +10851,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 4500,
-                                                  "y": 700,
+                                                  "x": 5940,
+                                                  "y": 2700,
                                                   "name": "M044 | Associate contact with project — Skip project association when extra contact is the booker"
                                                 },
                                                 "interface": [
@@ -11129,8 +11127,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 5700,
-                                                  "y": 720,
+                                                  "x": 6300,
+                                                  "y": 2700,
                                                   "name": "M083 | Read project ledger — Only last additional-contact bundle"
                                                 },
                                                 "interface": [
@@ -11336,8 +11334,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 6000,
-                                                  "y": 720,
+                                                  "x": 6660,
+                                                  "y": 2700,
                                                   "name": "M084 | Update project ledger — Complete only when no contact review error"
                                                 },
                                                 "interface": [
@@ -11515,8 +11513,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 5100,
-                                                  "y": 720,
+                                                  "x": 5580,
+                                                  "y": 3000,
                                                   "name": "M062 | Update project ledger — More than one exact email match"
                                                 },
                                                 "interface": [
@@ -11564,8 +11562,8 @@
                                       "version": 1,
                                       "metadata": {
                                         "designer": {
-                                          "x": 4200,
-                                          "y": 0,
+                                          "x": 5220,
+                                          "y": 2700,
                                           "name": "M040 | Route additional-contact outcome"
                                         }
                                       }
@@ -11724,8 +11722,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 5400,
-                                          "y": 720,
+                                          "x": 4860,
+                                          "y": 3300,
                                           "name": "M078 | Read project ledger"
                                         },
                                         "interface": [
@@ -11931,8 +11929,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 5700,
-                                          "y": 720,
+                                          "x": 5220,
+                                          "y": 3300,
                                           "name": "M079 | Update project ledger — Complete only when no contact review error"
                                         },
                                         "interface": [
@@ -11980,8 +11978,8 @@
                               "version": 1,
                               "metadata": {
                                 "designer": {
-                                  "x": 4700,
-                                  "y": 720,
+                                  "x": 4500,
+                                  "y": 2850,
                                   "name": "M080 | Route additional-contact outcome"
                                 }
                               }
@@ -12127,8 +12125,8 @@
                                   }
                                 },
                                 "designer": {
-                                  "x": 2400,
-                                  "y": 900,
+                                  "x": 3060,
+                                  "y": 4050,
                                   "name": "M012 | Create organisation — Create organisation when no exact match exists"
                                 },
                                 "interface": [
@@ -12317,8 +12315,8 @@
                                   }
                                 },
                                 "designer": {
-                                  "x": 2700,
-                                  "y": 900,
+                                  "x": 3420,
+                                  "y": 4050,
                                   "name": "M013 | Link person to organisation"
                                 },
                                 "interface": [
@@ -12465,9 +12463,8 @@
                               "module": "placeholder:Placeholder",
                               "metadata": {
                                 "designer": {
-                                  "x": 3000,
-                                  "y": 900,
-                                  "name": "M014 | No-op: preserve current path"
+                                  "x": 3760,
+                                  "y": 4050
                                 }
                               }
                             },
@@ -12591,8 +12588,8 @@
                                   }
                                 },
                                 "designer": {
-                                  "x": 3300,
-                                  "y": 900,
+                                  "x": 4140,
+                                  "y": 4050,
                                   "name": "M020 | Create Capsule project"
                                 },
                                 "interface": [
@@ -12659,8 +12656,8 @@
                                   }
                                 },
                                 "designer": {
-                                  "x": 3600,
-                                  "y": 300,
+                                  "x": 4500,
+                                  "y": 4050,
                                   "name": "M025 | Iterate additional contacts"
                                 },
                                 "setupValidation": {
@@ -12859,8 +12856,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 3900,
-                                          "y": 300,
+                                          "x": 5220,
+                                          "y": 3900,
                                           "name": "M029 | Find person by exact email — Valid Finance, Marketing, Sales, or PR contact email"
                                         },
                                         "interface": [
@@ -13141,8 +13138,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 4800,
-                                                  "y": 780,
+                                                  "x": 5940,
+                                                  "y": 3600,
                                                   "name": "M046 | Create person — No exact email match"
                                                 },
                                                 "interface": [
@@ -13314,8 +13311,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 4230,
-                                                  "y": 580,
+                                                  "x": 6300,
+                                                  "y": 3600,
                                                   "name": "M112 | Set Capsule ID"
                                                 },
                                                 "interface": [
@@ -13577,8 +13574,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 4800,
-                                                  "y": 780,
+                                                  "x": 6660,
+                                                  "y": 3600,
                                                   "name": "M048 | Associate contact with project"
                                                 },
                                                 "interface": [
@@ -13853,8 +13850,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 5700,
-                                                  "y": 750,
+                                                  "x": 7020,
+                                                  "y": 3600,
                                                   "name": "M088 | Read project ledger — Only last additional-contact bundle"
                                                 },
                                                 "interface": [
@@ -14060,8 +14057,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 6000,
-                                                  "y": 750,
+                                                  "x": 7380,
+                                                  "y": 3600,
                                                   "name": "M089 | Update project ledger — Complete only when no contact review error"
                                                 },
                                                 "interface": [
@@ -14239,8 +14236,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 4800,
-                                                  "y": 1000,
+                                                  "x": 5940,
+                                                  "y": 3900,
                                                   "name": "M047 | Set Capsule ID and role tag — One exact email match"
                                                 },
                                                 "interface": [
@@ -14514,8 +14511,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 4800,
-                                                  "y": 1000,
+                                                  "x": 6300,
+                                                  "y": 3900,
                                                   "name": "M049 | Associate contact with project — Skip project association when extra contact is the booker"
                                                 },
                                                 "interface": [
@@ -14790,8 +14787,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 5700,
-                                                  "y": 750,
+                                                  "x": 6660,
+                                                  "y": 3900,
                                                   "name": "M090 | Read project ledger — Only last additional-contact bundle"
                                                 },
                                                 "interface": [
@@ -14997,8 +14994,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 6000,
-                                                  "y": 750,
+                                                  "x": 7020,
+                                                  "y": 3900,
                                                   "name": "M091 | Update project ledger — Complete only when no contact review error"
                                                 },
                                                 "interface": [
@@ -15176,8 +15173,8 @@
                                                   }
                                                 },
                                                 "designer": {
-                                                  "x": 5100,
-                                                  "y": 750,
+                                                  "x": 5940,
+                                                  "y": 4200,
                                                   "name": "M063 | Update project ledger — More than one exact email match"
                                                 },
                                                 "interface": [
@@ -15225,8 +15222,8 @@
                                       "version": 1,
                                       "metadata": {
                                         "designer": {
-                                          "x": 4500,
-                                          "y": 300,
+                                          "x": 5580,
+                                          "y": 3900,
                                           "name": "M045 | Route additional-contact outcome"
                                         }
                                       }
@@ -15385,8 +15382,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 5400,
-                                          "y": 750,
+                                          "x": 5220,
+                                          "y": 4500,
                                           "name": "M085 | Read project ledger"
                                         },
                                         "interface": [
@@ -15592,8 +15589,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 5700,
-                                          "y": 750,
+                                          "x": 5580,
+                                          "y": 4500,
                                           "name": "M086 | Update project ledger — Complete only when no contact review error"
                                         },
                                         "interface": [
@@ -15641,8 +15638,8 @@
                               "version": 1,
                               "metadata": {
                                 "designer": {
-                                  "x": 4700,
-                                  "y": 750,
+                                  "x": 4860,
+                                  "y": 4050,
                                   "name": "M087 | Route additional-contact outcome"
                                 }
                               }
@@ -15653,8 +15650,8 @@
                       "version": 1,
                       "metadata": {
                         "designer": {
-                          "x": 2100,
-                          "y": 600,
+                          "x": 2720,
+                          "y": 2850,
                           "name": "M008 | Route organisation handling"
                         }
                       }
@@ -15665,8 +15662,8 @@
               "version": 1,
               "metadata": {
                 "designer": {
-                  "x": 1200,
-                  "y": 450,
+                  "x": 1720,
+                  "y": 2250,
                   "name": "M004 | Route Booker create vs update (new submission)"
                 }
               }
@@ -15847,8 +15844,8 @@
                   }
                 },
                 "designer": {
-                  "x": 6000,
-                  "y": 1000,
+                  "x": 1000,
+                  "y": 3150,
                   "name": "M092 | Update project ledger (resume)"
                 },
                 "interface": [
@@ -15915,8 +15912,8 @@
                   }
                 },
                 "designer": {
-                  "x": 900,
-                  "y": 900,
+                  "x": 1360,
+                  "y": 5550,
                   "name": "M051 | Iterate additional contacts (resume)"
                 },
                 "setupValidation": {
@@ -16115,8 +16112,8 @@
                           }
                         },
                         "designer": {
-                          "x": 1200,
-                          "y": 900,
+                          "x": 2020,
+                          "y": 5400,
                           "name": "M052 | Find person by exact email — Valid Finance, Marketing, Sales, or PR contact email (resume)"
                         },
                         "interface": [
@@ -16397,8 +16394,8 @@
                                   }
                                 },
                                 "designer": {
-                                  "x": 1800,
-                                  "y": 1050,
+                                  "x": 2720,
+                                  "y": 4950,
                                   "name": "M054 | Create person — No exact email match (resume)"
                                 },
                                 "interface": [
@@ -16583,8 +16580,8 @@
                                   }
                                 },
                                 "designer": {
-                                  "x": 2100,
-                                  "y": 1050,
+                                  "x": 3060,
+                                  "y": 4950,
                                   "name": "M055 | Read project contacts (resume)"
                                 },
                                 "interface": [
@@ -16853,8 +16850,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 4230,
-                                          "y": 580,
+                                          "x": 3760,
+                                          "y": 4800,
                                           "name": "M113 | Set Capsule ID (resume)"
                                         },
                                         "interface": [
@@ -17128,8 +17125,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 2400,
-                                          "y": 1050,
+                                          "x": 4140,
+                                          "y": 4800,
                                           "name": "M056 | Associate contact with project — Add new contact only if not linked (resume)"
                                         },
                                         "interface": [
@@ -17404,8 +17401,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 7500,
-                                          "y": 1150,
+                                          "x": 4500,
+                                          "y": 4800,
                                           "name": "M097 | Read project ledger — Only last additional-contact bundle (resume)"
                                         },
                                         "interface": [
@@ -17611,8 +17608,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 7800,
-                                          "y": 1150,
+                                          "x": 4860,
+                                          "y": 4800,
                                           "name": "M098 | Update project ledger — Complete only when no contact review error (resume)"
                                         },
                                         "interface": [
@@ -17791,8 +17788,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 7800,
-                                          "y": 950,
+                                          "x": 3760,
+                                          "y": 5100,
                                           "name": "M105 | Read project ledger — Complete if new contact already linked (resume)"
                                         },
                                         "interface": [
@@ -17998,8 +17995,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 7800,
-                                          "y": 950,
+                                          "x": 4140,
+                                          "y": 5100,
                                           "name": "M100 | Update project ledger — Complete only when no contact review error (resume)"
                                         },
                                         "interface": [
@@ -18047,8 +18044,8 @@
                               "version": 1,
                               "metadata": {
                                 "designer": {
-                                  "x": 7200,
-                                  "y": 1000,
+                                  "x": 3420,
+                                  "y": 4950,
                                   "name": "M107 | Route additional-contact outcome (resume)"
                                 }
                               }
@@ -18189,8 +18186,8 @@
                                   }
                                 },
                                 "designer": {
-                                  "x": 1800,
-                                  "y": 750,
+                                  "x": 2720,
+                                  "y": 5550,
                                   "name": "M057 | Set Capsule ID and role tag — One exact email match (resume)"
                                 },
                                 "interface": [
@@ -18448,8 +18445,8 @@
                                   }
                                 },
                                 "designer": {
-                                  "x": 2100,
-                                  "y": 750,
+                                  "x": 3060,
+                                  "y": 5550,
                                   "name": "M058 | Read project contacts (resume)"
                                 },
                                 "interface": [
@@ -18735,8 +18732,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 2400,
-                                          "y": 750,
+                                          "x": 3760,
+                                          "y": 5400,
                                           "name": "M059 | Associate contact with project — Skip project association when extra contact is the booker (resume)"
                                         },
                                         "interface": [
@@ -19011,8 +19008,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 7500,
-                                          "y": 650,
+                                          "x": 4140,
+                                          "y": 5400,
                                           "name": "M101 | Read project ledger — Only last additional-contact bundle (resume)"
                                         },
                                         "interface": [
@@ -19218,8 +19215,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 7800,
-                                          "y": 650,
+                                          "x": 4500,
+                                          "y": 5400,
                                           "name": "M102 | Update project ledger — Complete only when no contact review error (resume)"
                                         },
                                         "interface": [
@@ -19398,8 +19395,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 7800,
-                                          "y": 650,
+                                          "x": 3760,
+                                          "y": 5700,
                                           "name": "M106 | Read project ledger — Complete if matched contact already linked (resume)"
                                         },
                                         "interface": [
@@ -19605,8 +19602,8 @@
                                           }
                                         },
                                         "designer": {
-                                          "x": 7800,
-                                          "y": 450,
+                                          "x": 4140,
+                                          "y": 5700,
                                           "name": "M104 | Update project ledger — Complete only when no contact review error (resume)"
                                         },
                                         "interface": [
@@ -19654,8 +19651,8 @@
                               "version": 1,
                               "metadata": {
                                 "designer": {
-                                  "x": 7200,
-                                  "y": 600,
+                                  "x": 3420,
+                                  "y": 5550,
                                   "name": "M108 | Route additional-contact outcome (resume)"
                                 }
                               }
@@ -19796,8 +19793,8 @@
                                   }
                                 },
                                 "designer": {
-                                  "x": 6500,
-                                  "y": 900,
+                                  "x": 2720,
+                                  "y": 6000,
                                   "name": "M096 | Update project ledger — More than one exact email match (resume)"
                                 },
                                 "interface": [
@@ -19845,8 +19842,8 @@
                       "version": 1,
                       "metadata": {
                         "designer": {
-                          "x": 1500,
-                          "y": 900,
+                          "x": 2380,
+                          "y": 5400,
                           "name": "M053 | Route additional-contact outcome (resume)"
                         }
                       }
@@ -20005,8 +20002,8 @@
                           }
                         },
                         "designer": {
-                          "x": 6300,
-                          "y": 900,
+                          "x": 2020,
+                          "y": 6300,
                           "name": "M093 | Read project ledger (resume)"
                         },
                         "interface": [
@@ -20212,8 +20209,8 @@
                           }
                         },
                         "designer": {
-                          "x": 6600,
-                          "y": 900,
+                          "x": 2380,
+                          "y": 6300,
                           "name": "M094 | Update project ledger — Complete only when no contact review error (resume)"
                         },
                         "interface": [
@@ -20261,8 +20258,8 @@
               "version": 1,
               "metadata": {
                 "designer": {
-                  "x": 6000,
-                  "y": 900,
+                  "x": 1720,
+                  "y": 5550,
                   "name": "M095 | Route additional-contact outcome (resume)"
                 }
               }
@@ -20443,8 +20440,8 @@
                   }
                 },
                 "designer": {
-                  "x": 6500,
-                  "y": 900,
+                  "x": 1000,
+                  "y": 3450,
                   "name": "M114 | Update project ledger (fingerprint review)"
                 },
                 "interface": [
@@ -20487,13 +20484,27 @@
               }
             }
           ]
+        },
+        {
+          "flow": [
+            {
+              "id": 115,
+              "module": "placeholder:Placeholder",
+              "metadata": {
+                "designer": {
+                  "x": 1000,
+                  "y": 3750
+                }
+              }
+            }
+          ]
         }
       ],
       "version": 1,
       "metadata": {
         "designer": {
-          "x": 600,
-          "y": 450,
+          "x": 700,
+          "y": 3300,
           "name": "M050 | Route create, resume, or manual review"
         }
       }
@@ -20504,7 +20515,157 @@
     "instant": true,
     "version": 1,
     "designer": {
-      "orphans": []
+      "orphans": [],
+      "samples": {
+        "1": {
+          "booker": {
+            "email": "alex.morgan@example.test",
+            "phone": "+353100000001",
+            "booked_as": "Northstar Exhibits Ltd",
+            "last_name": "Morgan",
+            "capsule_id": "",
+            "first_name": "Alex",
+            "organisation": "Northstar Exhibits Ltd",
+            "invoice_address": "10 Example Quay, Dublin 1"
+          },
+          "booking": {
+            "sqm": 12,
+            "width": 4,
+            "length": 3,
+            "stand_name": "Northstar Demo Stand",
+            "stand_type": "Shell scheme",
+            "oia_membership": "Non-member",
+            "shell_sub_cost": 350,
+            "space_sub_cost": 1200,
+            "amount_to_invoice": 1550,
+            "booked_stand_number": "S-104"
+          },
+          "entry_id": "SOW-2027-SYN-TEST-20261201-001",
+          "event_code": "SOW",
+          "event_year": 2027,
+          "__IMTMETHOD__": "POST",
+          "__IMTHEADERS__": [
+            {
+              "name": "cf-visitor",
+              "value": "{\"scheme\":\"https\"}"
+            }
+          ],
+          "additional_contacts": [
+            {
+              "role": "Marketing",
+              "email": "taylor.shaw@example.test",
+              "last_name": "Shaw",
+              "first_name": "Taylor",
+              "organisation": "Northstar Exhibits Ltd"
+            }
+          ]
+        },
+        "2": {
+          "body": {
+            "kases": [
+              {
+                "id": 6077517,
+                "name": "SOW 2027 | Northstar Demo Stand | SOW-2027-SYN-TEST-20261201-001",
+                "team": null,
+                "owner": {
+                  "id": 727070,
+                  "name": "Mahdi Eqbal",
+                  "deleted": false,
+                  "username": "m.mahdi.eqbal",
+                  "pictureURL": "https://facehub.appspot.com/default/person?text=ME&size=100&colour=1016889000"
+                },
+                "party": {
+                  "id": 290659804,
+                  "team": null,
+                  "type": "person",
+                  "about": null,
+                  "owner": {
+                    "id": 727070,
+                    "name": "Mahdi Eqbal",
+                    "deleted": false,
+                    "username": "m.mahdi.eqbal",
+                    "pictureURL": "https://facehub.appspot.com/default/person?text=ME&size=100&colour=1016889000"
+                  },
+                  "title": null,
+                  "jobTitle": null,
+                  "lastName": "Morgan",
+                  "websites": [],
+                  "addresses": [],
+                  "createdAt": "2026-11-30T23:48:22Z",
+                  "firstName": "Alex",
+                  "updatedAt": "2026-11-30T23:48:23Z",
+                  "enrichment": null,
+                  "pictureURL": "https://facehub.appspot.com/default/person?text=AM&size=100&colour=-453131870",
+                  "organisation": {
+                    "id": 290658483,
+                    "name": "Northstar Exhibits Ltd",
+                    "type": "organisation",
+                    "pictureURL": "https://cdn.capsulecrm.com/a/1794319869/public-assets/images/organisation.svg"
+                  },
+                  "phoneNumbers": [],
+                  "emailAddresses": [
+                    {
+                      "id": 639912216,
+                      "type": "Work",
+                      "address": "alex.morgan@example.test"
+                    }
+                  ],
+                  "lastContactedAt": null
+                },
+                "stage": {
+                  "id": 381591,
+                  "name": "Exhibitor completes booking form"
+                },
+                "fields": [
+                  {
+                    "id": 11038301,
+                    "tagId": null,
+                    "value": "project_created",
+                    "definition": {
+                      "id": 1000264,
+                      "name": "PoC | SOW 2027 | Last Completed Step"
+                    }
+                  }
+                ],
+                "status": "OPEN",
+                "startOn": null,
+                "closedOn": null,
+                "createdAt": "2026-11-30T23:48:23Z",
+                "updatedAt": "2026-11-30T23:48:23Z",
+                "description": "Booking intake for SOW-2027-SYN-TEST-20261201-001",
+                "opportunity": null,
+                "expectedCloseOn": null,
+                "lastContactedAt": null
+              }
+            ]
+          },
+          "headers": {
+            "date": "Tue, 01 Dec 2026 18:37:32 GMT",
+            "vary": "Accept-Encoding",
+            "connection": "close",
+            "set-cookie": [
+              "capsule-version=5831; path=/; secure; HttpOnly; Max-Age=604800; Expires=Tue, 08-Dec-2026 18:37:32 GM..."
+            ],
+            "content-type": "application/json;charset=UTF-8",
+            "cache-control": "private, max-age=0, must-revalidate, no-cache, no-store",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "x-frame-options": "DENY",
+            "x-xss-protection": "1; mode=block",
+            "transfer-encoding": "chunked",
+            "x-ratelimit-limit": "4000",
+            "x-ratelimit-reset": "1796152400",
+            "x-capsule-request-id": "sppb1oo7bd4c1",
+            "x-pagination-has-more": "false",
+            "x-ratelimit-remaining": "3997",
+            "x-content-type-options": "nosniff",
+            "strict-transport-security": "max-age=31536000; includeSubDomains",
+            "access-control-allow-origin": "*",
+            "access-control-expose-headers": "Date, ETag, Link, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, X-Pagination-Has-More",
+            "access-control-allow-credentials": "false"
+          },
+          "statusCode": 200
+        }
+      }
     },
     "scenario": {
       "dlq": false,
@@ -20520,7 +20681,8 @@
     }
   },
   "scheduling": {
-    "type": "immediately"
+    "type": "immediately",
+    "maximum_runs_per_minute": 100
   },
   "interface": {
     "input": [],
