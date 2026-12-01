@@ -22,6 +22,10 @@ All tests use synthetic records in an isolated Capsule environment. `Expected` i
 | T16 | Clear-down unrelated tags and other-event data | Preserved | Before/after readback | PLANNED |
 | T17 | Two Finance contacts | First supplies finance field values; both receive Finance tag | Both party records and booker finance fields | PLANNED |
 
+| T18 | New Booker with phone and invoice address | Create exactly one Work phone and one Billing address, with the complete submitted address preserved in the street field | Party create response and Capsule readback | PLANNED |
+| T19 | Matched Booker with an exact existing phone/address | Do not add duplicate phone or address; preserve unrelated existing phone/address entries | Before/after arrays and Capsule readback | PLANNED |
+| T20 | Matched Booker with blank phone/address inputs | Do not delete or replace existing phone/address entries | Before/after arrays and Capsule readback | PLANNED |
+
 ## Controlled failure design
 
 Use a synthetic record and deliberately invalid non-secret test input (for example, a missing required field rejected during validation) to exercise safe failure capture. If testing a downstream partial failure, trigger only in isolated Capsule and inspect the project submission key/status fields plus Make execution history before retry. Do not induce failure in a live client integration.
