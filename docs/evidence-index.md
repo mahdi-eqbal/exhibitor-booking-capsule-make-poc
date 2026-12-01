@@ -55,7 +55,7 @@ The booking and clear-down structures are configured to varying degrees. Only th
 
 | E39 | Scenario modules are labeled and project titles match the requested pattern | Make readback confirms all 111 Booking modules and all 7 Clear-down modules have descriptive names. Four Booking project-create mappings use `[event code] [year] exhibitor – [stand name]`. Both scenarios remain inactive; structural validation only. | VERIFIED (configuration/readback only) |
 
-| E40 | Contact phone/address writes remain absent from the current Booking blueprint | Static readback of all 111 modules finds `booker.phone` only in the project fingerprint and finds no party write mapping for `phoneNumbers` or `addresses`. This does not test runtime behavior; it corrects earlier implementation notes. | VERIFIED (static configuration review) |
+| E40 | Contact phone/address writes were absent at the earlier static review checkpoint | Static readback at the earlier checkpoint found `booker.phone` only in the project fingerprint and no party write mapping for `phoneNumbers` or `addresses`. This was superseded by E42; no runtime behavior was verified at either point. | VERIFIED (historical configuration snapshot) |
 
 
 | E28 | Project repository is currently public for read-only technical review | GitHub `get_repo` metadata for `mahdi-eqbal/exhibitor-booking-capsule-make-poc` reports `visibility: public`, default branch `main`, and connected-app push permission; 2026-12-01. This supersedes E17's historical private-visibility status. | VERIFIED (repository metadata) |
@@ -65,3 +65,6 @@ The booking and clear-down structures are configured to varying degrees. Only th
 
 
 | E41 | Booking existing-Booker field lookups no longer use the prior empty-array fallback expression | Make readback of scenario `8897639` on 2026-12-01 shows module 6's three existing-field lookups now call `map()` directly on the Capsule `fields[]` array. Both booking and clear-down blueprints validate against Make's structural schema when passed their `flow` and `metadata`. The previous IML runtime error has not yet been retested; its exact module remains unconfirmed. Scenario is inactive and no CRM record changed in this edit. | VERIFIED (blueprint readback and schema only) |
+
+
+| E42 | Booker phone and billing-address writes are configured for create and matched-person paths | Make readback of booking scenario `8897639` shows modules 5 and 6 now include conditional `phoneNumbers` and Billing `addresses` operations; module 6 checks exact existing values before appending. Structural schema validation passes. Scenario remains inactive. No execution or Capsule write has verified the formulas or collection behavior. | VERIFIED (configuration/readback only) |
