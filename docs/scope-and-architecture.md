@@ -65,7 +65,7 @@ Phase 6 optional extensions: broaden contact edge cases, advanced recovery, seco
 - Capsule trial account with API authorization and a safe isolated dataset (connected; synthetic SOW schema, board, and stage configured).
 - Capsule API documentation for party, organisation, tag/DataTag, custom field, project, board/stage, and additional-party operations.
 - Exact Capsule field option strings and stage/board IDs, verified by API reads.
-- GitHub private repository and push authorization (created and verified; local `gh` auth is invalid, so authorized GitHub connector API is used for remote updates).
+- Public GitHub repository and push authorization (created and verified; local `gh` auth is invalid, so authorized GitHub connector API is used for remote updates).
 - No real WPForms Pro access required; synthetic payloads will be used.
 - Current API behavior references are tracked in [API notes](api-notes.md).
 
