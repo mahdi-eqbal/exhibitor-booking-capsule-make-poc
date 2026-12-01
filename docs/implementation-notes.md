@@ -81,7 +81,7 @@
 - Clear-down scenario 8903428 (PoC | SOW 2027 | Post-event clear-down) is configured in the private space, on-demand and inactive. It searches SOW exhibitor-tagged people, iterates the results, provides read-only REPORT routes for eligible and next-year-excluded records, and has a separate gated APPLY route.
 - The clear-down update uses an explicit allowlist and omits Confirmed stand number, Capsule ID, Booked as, OIA membership, core contact details, tags, and unrelated event fields. The configured blank and false values are not yet proven to clear Capsule fields correctly. Search is configured for `page=1` and `perPage=100`; the operator must advance pages manually using `x-pagination-has-more`. There is no automatic pagination loop.
 - Both scenario blueprints pass Make's structural schema check. This does not validate IML formulas, Capsule request semantics, route behavior, or record outcomes. Both scenarios remain inactive.
-- Remaining before the implementation is ready for controlled acceptance testing: resolve the booking mapping/route blockers, make the clear-down report/apply mode and result review straightforward, and finish sanitized scenario export and setup notes. Runtime tests remain deferred.
+- Remaining before the implementation is ready for controlled acceptance testing: resolve the booking mapping/route blockers, make the clear-down report/apply mode straightforward, and finish setup/handover notes. Runtime tests remain deferred.
 
 
 ## Decisions
@@ -118,3 +118,10 @@
 - Scenario `8903428` was updated while remaining inactive and on-demand. Its APPLY branch now performs the allowlisted PUT and then reads the person back with `fields,tags` embedded. This adds a configured point for checking cleared values and protected data in a later controlled run.
 - Static schema validation succeeded on the saved scenario blueprint after excluding scenario-level scheduling/interface properties from the validator input. This confirms only structural conformance; no scenario run or Capsule write was triggered by this update, and field-clearing behavior remains unverified.
 - The report/apply mode is still selected by the documented literals in three router filters; REPORT remains the default.
+
+
+### Scenario export checkpoint - 1 December 2026
+
+- Saved the current inactive Make blueprints to the private GitHub repository: `exports/booking-intake.blueprint.json` (scenario `8897639`, 111 modules) and `exports/post-event-clear-down.blueprint.json` (scenario `8903428`, 7 modules).
+- A static scan found no webhook URL, API key, bearer token, or OAuth secret in either export. They retain Make connection/resource references, so keep them private and remap those references before importing elsewhere or publishing.
+- These files capture configuration, not verified behavior. Both scenarios remain inactive; acceptance runs are still deferred.
