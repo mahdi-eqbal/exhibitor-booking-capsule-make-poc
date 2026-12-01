@@ -8,7 +8,7 @@ This document describes the configured structure and the remaining safety work. 
 
 ## Flow
 
-1. Search Capsule people with the SOW exhibitor DataTag (`5930992`), requesting their event fields and tags. The current request asks for up to 100 records.
+1. Search Capsule people with the SOW exhibitor DataTag (`5930992`), requesting their event fields and tags. The request is configured for page `1` with `perPage=100`.
 2. Iterate over the returned people.
 3. Route each person by whether they have the next-year tag (`5930997`) and by the selected mode:
    - **REPORT, eligible:** read the person when they do not have the next-year tag.
@@ -16,6 +16,12 @@ This document describes the configured structure and the remaining safety work. 
    - **APPLY, eligible:** send the clear-field update only when the next-year tag is absent.
 
 The default filter literals select REPORT. The APPLY route is gated: to select APPLY later, change the left-side mode literal from `REPORT` to `APPLY` in all three route filters. The target values on the right stay `REPORT`, `REPORT`, and `APPLY`, respectively. This makes the report branches stop matching when APPLY is selected.
+
+## Page-by-page operation
+
+Capsule's filter endpoint supports 1-based `page` values and a maximum `perPage` of 100 ([official filter API documentation](https://developer.capsulecrm.com/v2/operations/Filter)). This scenario is configured for manual page-by-page operation: after each run, inspect the response header `x-pagination-has-more`; if it is `true`, increment the search module's `page` value and run the next page. Stop when it is `false`. There is no automatic pagination loop.
+
+For a complete clear-down, first run and review REPORT for every page. Only after the full report is reviewed should APPLY be selected, then run the same page sequence. The operator must keep the current page number consistent across report and apply runs.
 
 ## Apply allowlist
 
@@ -45,7 +51,7 @@ The update deliberately omits `Confirmed stand number` (`1000256`), Capsule ID, 
 ## Remaining before APPLY can be used
 
 - Confirm the exact way Capsule clears text, number, date, and boolean custom fields. The current empty-string and `false` values are configuration choices, not verified behavior.
-- Add pagination beyond the current 100-result request before using this with a larger audience.
+- Follow the manual pagination procedure above for every page; the scenario does not advance pages automatically.
 - Run REPORT against synthetic records and confirm it changes nothing while listing both eligible and next-year-excluded people.
 - Run APPLY only against isolated synthetic records, then read them back and confirm all preserved fields and tags.
 - Keep the scenario inactive until these checks pass.
@@ -53,4 +59,5 @@ The update deliberately omits `Confirmed stand number` (`1000256`), Capsule ID, 
 ## Acceptance evidence
 
 No REPORT or APPLY acceptance test has been run. The required before/after checks remain tracked in `test-matrix.md`.
+
 
