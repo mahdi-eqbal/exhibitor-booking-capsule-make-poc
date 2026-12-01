@@ -62,3 +62,5 @@ Booking's eligibility filters block incomplete event identity, missing Booker em
 The user has now sent the initial note to Karen and resumed the project. The GitHub repository is currently public for technical review (confirmed by GitHub repository metadata); older notes describing it as private are historical. Both project scenarios remain inactive. No new scenario execution, webhook payload, or acceptance test has been performed during this continuation.
 
 The most recent stored booking-run record is still only a two-operation successful execution and does not establish completion. The earlier IML error involving `map()` and an invalid array remains unresolved; the stored execution-detail connector returned only top-level status/error metadata, so the specific failing module could not be confirmed from that read. Do not claim the IML issue is fixed until a later authorized verification.
+
+- The Make booking scenario description now states that this is a synthetic SOW 2027 PoC, has no live WPForms connection, and must remain inactive until acceptance testing is completed; only scenario metadata changed.
