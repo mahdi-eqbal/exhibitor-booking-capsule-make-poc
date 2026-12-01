@@ -63,4 +63,14 @@ The update deliberately omits `Confirmed stand number` (`1000256`), Capsule ID, 
 
 No REPORT or APPLY acceptance test has been run. The APPLY route now includes a post-update readback module, but it has not been executed. The required before/after checks remain tracked in `test-matrix.md`.
 
+## Safe mode-change checklist
 
+The current scenario description also records this control. The mode is represented by three independent left-side literals, so do not switch only one filter.
+
+- Keep the scenario inactive until a separate execution authorization is given.
+- Before any future APPLY operation, complete REPORT for every page and review eligible and next-year-excluded people.
+- In the saved blueprint, module 4 is `REPORT - eligible exhibitor`, module 5 is `REPORT - next-year exclusion`, and module 6 is `APPLY only - exclude next-year exhibitors`. Change only the left-side mode literal in all three filters from `REPORT` to `APPLY`; keep their right-side comparison values unchanged.
+- Re-read the three filters and confirm the two REPORT routes no longer match while the APPLY route still excludes tag `5930997`.
+- After any later authorized operation, restore all three left-side literals to `REPORT` and leave the scenario inactive.
+
+These are configuration instructions only. No scenario run was performed to evaluate them.
