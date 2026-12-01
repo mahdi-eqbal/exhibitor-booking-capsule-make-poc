@@ -1,6 +1,6 @@
 # Exhibitor Booking Automation PoC
 
-**Status:** Phase 0 complete; Phase 1 setup is complete. Make successfully created and verified the synthetic exhibitor DataTag, event/role tags, custom fields, dedicated `SOW exhibitors` board, and the required booking stage. The project repository is private and uses synthetic data.
+**Status:** Phase 0 and Phase 1 are complete. Booking and clear-down scenario structures are configured in Make but remain inactive and not fully verified. Runtime acceptance testing is deferred while the remaining implementation structure and handover materials are completed.
 
 This project is an independent proof of concept for the SOW exhibitor booking and post-event clear-down workflows described in the source brief. It uses synthetic data and is not a production deployment for Karen or her client.
 
@@ -19,7 +19,7 @@ This project is an independent proof of concept for the SOW exhibitor booking an
 | 1 - Environment and integration setup | Complete | Capsule trial account is connected to the Capsule plugin. Make private space has an OAuth Capsule CRM connection with read/write scope. Synthetic SOW schema, dedicated board, and exact booking stage are present and verified. |
 | 2 - Primary booking scenario | Structure configured; end-to-end incomplete | Inactive scenario `8897639` contains webhook intake, event-scoped project lookup, guarded booker/organisation paths, booking and Finance mappings, project creation, additional-contact handling, recovery, and completion branches. It also has OIA, Booked as, Capsule ID, contact-value dedupe, and SHA-256 fingerprint safeguards configured. Synthetic execution created project `6077517`, which remains `Processing` at `project_created`; latest replay stopped after two lookup operations. End-to-end behavior remains unverified. |
 | 3 - Reliability and regression | Deferred | Additional runs are paused until the agreed scenario structures and documentation are complete. Idempotency and recovery are configured but not accepted end to end. |
-| 4 - Post-event clear-down | Structure configured; not tested | Inactive on-demand scenario `8903428` has report branches, a gated apply branch, and a page parameter for manual batches of up to 100 people. It has not been run. Text/number/date/boolean clearing and full page-by-page operation remain unverified. |
+| 4 - Post-event clear-down | Structure configured; not tested | Inactive on-demand scenario `8903428` has eligible/excluded REPORT branches, a gated APPLY branch, an allowlisted update, a post-update Capsule readback, and a page parameter for manual batches of up to 100 people. It has not been run. Clear semantics and full page-by-page operation remain unverified. |
 | 5 - Documentation, evidence, delivery | In progress | Current implementation, evidence, requirements, and clear-down configuration are documented; sanitized exports and final handover are still outstanding. |
 | 6 - Optional extensions | Deferred | Starts only after mandatory acceptance criteria. |
 
