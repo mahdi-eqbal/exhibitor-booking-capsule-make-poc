@@ -20,7 +20,7 @@ This project is an independent proof of concept for the SOW exhibitor booking an
 | 2 - Primary booking scenario | Structure configured; end-to-end incomplete | Inactive scenario `8897639` contains webhook intake, event-scoped project lookup, guarded booker/organisation paths, booking and Finance mappings, project creation, additional-contact handling, recovery, and completion branches. It also has OIA, Booked as, Capsule ID, contact-value dedupe, and SHA-256 fingerprint safeguards configured. Synthetic execution created project `6077517`, which remains `Processing` at `project_created`; latest replay stopped after two lookup operations. End-to-end behavior remains unverified. |
 | 3 - Reliability and regression | Deferred | Additional runs are paused until the agreed scenario structures and documentation are complete. Idempotency and recovery are configured but not accepted end to end. |
 | 4 - Post-event clear-down | Structure configured; not tested | Inactive on-demand scenario `8903428` has eligible/excluded REPORT branches, a gated APPLY branch, an allowlisted update, a post-update Capsule readback, and a page parameter for manual batches of up to 100 people. It has not been run. Clear semantics and full page-by-page operation remain unverified. |
-| 5 - Documentation, evidence, delivery | In progress | Current implementation, evidence, requirements, and clear-down configuration are documented; sanitized exports and final handover are still outstanding. |
+| 5 - Documentation, evidence, delivery | In progress | Requirements, evidence, and both saved Make blueprint snapshots are documented; setup/handover notes and final review remain. |
 | 6 - Optional extensions | Deferred | Starts only after mandatory acceptance criteria. |
 
 ## Documents
@@ -32,6 +32,8 @@ This project is an independent proof of concept for the SOW exhibitor booking an
 - [Post-event clear-down structure](docs/clear-down-scenario.md)
 - [Evidence index](docs/evidence-index.md)
 - [Synthetic booking fixture](fixtures/booking-existing-booker.json)
+- [Booking intake Make blueprint](exports/booking-intake.blueprint.json)
+- [Post-event clear-down Make blueprint](exports/post-event-clear-down.blueprint.json)
 
 ## Safety boundaries
 
