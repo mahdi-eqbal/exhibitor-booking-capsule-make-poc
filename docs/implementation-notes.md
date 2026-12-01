@@ -135,3 +135,9 @@
 - Clear-down remains a seven-module structure with REPORT as the default, next-year exclusion, the allowlisted APPLY update, and a post-update person readback. Mode selection still requires changing the documented literal in all three router filters; page handling remains manual at up to 100 records. No safer change was made without verified module configuration and without changing the established mode contract.
 - Both saved GitHub exports exactly match the current Make blueprint `flow` and `metadata`. Both current blueprints pass Make's structural schema validator. This is a schema check only; it does not exercise formulas, API calls, routes, or Capsule writes.
 - During this continuation, no scenario was run or activated, no payload or test was sent, and no Capsule record was changed. Runtime acceptance remains deferred. No message to Karen was drafted or sent.
+
+### Pre-write route guards - 1 December 2026
+
+- Scenario `8897639` now applies the same pre-write eligibility conditions to the new-booking path, matching-Processing resume path, and fingerprint-mismatch ledger path: nonblank event code, positive event year, nonblank entry ID, nonblank booker email, and no more than three additional-contact items. This matches the event-scoped ledger inputs and the three-contact fingerprint mapping.
+- Make readback confirms the conditions are saved in modules 3, 92, and 114; the scenario remains inactive in private space `2738748`. The overall blueprint passed the structural schema validator after this change.
+- This is configuration evidence only. The conditions have not been evaluated against runtime bundles. Invalid payloads that fail a route filter may stop without a surfaced error; that behavior and the filter expressions remain for later authorized acceptance work.
