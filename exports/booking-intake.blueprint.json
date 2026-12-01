@@ -15684,7 +15684,7 @@
                     {
                       "a": "{{ifempty(2.body.kases[1].id; 0)}}",
                       "b": "0",
-                      "o": "number:notEqual"
+                      "o": "number:notequal"
                     },
                     {
                       "a": "{{ifempty(2.body.kases[2].id; 0)}}",
@@ -20280,7 +20280,7 @@
                     {
                       "a": "{{ifempty(2.body.kases[1].id; 0)}}",
                       "b": "0",
-                      "o": "number:notEqual"
+                      "o": "number:notequal"
                     },
                     {
                       "a": "{{ifempty(2.body.kases[2].id; 0)}}",
@@ -20295,7 +20295,7 @@
                     {
                       "a": "{{2.body.kases[1].fields[2].value}}",
                       "b": "{{sha256(join(add(split(\"\"; \"|\"); ifempty(1.event_code; \"\"); toString(1.event_year); ifempty(1.entry_id; \"\"); ifempty(1.booker.first_name; \"\"); ifempty(1.booker.last_name; \"\"); ifempty(1.booker.email; \"\"); ifempty(1.booker.phone; \"\"); ifempty(1.booker.capsule_id; \"\"); ifempty(1.booker.organisation; \"\"); ifempty(1.booker.booked_as; \"\"); ifempty(1.booker.invoice_address; \"\"); ifempty(1.booking.stand_name; \"\"); ifempty(1.booking.booked_stand_number; \"\"); ifempty(1.booking.width; \"\"); ifempty(1.booking.length; \"\"); ifempty(1.booking.sqm; \"\"); ifempty(1.booking.stand_type; \"\"); ifempty(1.booking.space_sub_cost; \"\"); ifempty(1.booking.shell_sub_cost; \"\"); ifempty(1.booking.amount_to_invoice; \"\"); ifempty(1.booking.oia_membership; \"\"); ifempty(1.additional_contacts[1].role; \"\"); ifempty(1.additional_contacts[1].first_name; \"\"); ifempty(1.additional_contacts[1].last_name; \"\"); ifempty(1.additional_contacts[1].email; \"\"); ifempty(1.additional_contacts[1].organisation; \"\"); ifempty(1.additional_contacts[2].role; \"\"); ifempty(1.additional_contacts[2].first_name; \"\"); ifempty(1.additional_contacts[2].last_name; \"\"); ifempty(1.additional_contacts[2].email; \"\"); ifempty(1.additional_contacts[2].organisation; \"\"); ifempty(1.additional_contacts[3].role; \"\"); ifempty(1.additional_contacts[3].first_name; \"\"); ifempty(1.additional_contacts[3].last_name; \"\"); ifempty(1.additional_contacts[3].email; \"\"); ifempty(1.additional_contacts[3].organisation; \"\")); \"|\"))}}",
-                      "o": "text:notEqual"
+                      "o": "text:notequal"
                     },
                     {
                       "a": "{{length(ifempty(1.event_code; \"\"))}}",
