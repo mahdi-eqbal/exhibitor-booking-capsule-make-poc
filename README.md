@@ -1,6 +1,6 @@
 # Exhibitor Booking Automation PoC
 
-**Status:** Phase 0 and Phase 1 are complete. Booking and clear-down scenario structures are configured in Make but remain inactive and not fully verified. Runtime acceptance testing is deferred while the remaining implementation structure and handover materials are completed.
+**Status:** Phase 0 and Phase 1 are complete. Booking and clear-down scenario structures are configured in Make but remain inactive and not fully verified. Remaining implementation structure and handover materials are in progress; runtime acceptance testing is still outstanding.
 
 This project is an independent proof of concept for the SOW exhibitor booking and post-event clear-down workflows described in the source brief. It uses synthetic data and is not a production deployment for Karen or her client.
 
@@ -55,3 +55,10 @@ The current environment inspection confirmed access to Make organization `My Org
 ## Safety-control review — 1 December 2026
 
 Booking's eligibility filters block incomplete event identity, missing Booker email, and more than three additional contacts from the configured write routes. They do not yet provide a distinct webhook rejection response or guaranteed visible diagnostic. Clear-down remains REPORT-default; its APPLY mode requires deliberate edits to filter modules 4, 5, and 6. Both scenarios remain inactive and runtime behavior is unverified.
+
+
+## Continuation checkpoint — 1 December 2026
+
+The user has now sent the initial note to Karen and resumed the project. The GitHub repository is currently public for technical review (confirmed by GitHub repository metadata); older notes describing it as private are historical. Both project scenarios remain inactive. No new scenario execution, webhook payload, or acceptance test has been performed during this continuation.
+
+The most recent stored booking-run record is still only a two-operation successful execution and does not establish completion. The earlier IML error involving `map()` and an invalid array remains unresolved; the stored execution-detail connector returned only top-level status/error metadata, so the specific failing module could not be confirmed from that read. Do not claim the IML issue is fixed until a later authorized verification.
