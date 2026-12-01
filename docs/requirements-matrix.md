@@ -19,8 +19,10 @@
 | R13 | Clear-down APPLY mode | Clear allowlisted event fields only; next-year tag filter | Gated update route configured; field-clear behavior and apply test pending | CONFIGURED |
 | R14 | Clear-down preserves protected data | Keep Confirmed stand number, identity, unrelated tags, other-event data | Update allowlist omits protected fields; before/after comparison pending | CONFIGURED |
 | R15 | Keep next-year bookings out of clear-down | Exclude next-year event tag before APPLY | Branch filter configured; eligible/excluded outputs not tested | CONFIGURED |
-| R16 | Reusable configuration | Event/year/tags/project identifiers/field map in one setup area | Field map and identifiers documented; reusable configuration/clone checklist not complete | PARTIAL |
+| R16 | Reusable configuration | Event/year/tags/project identifiers/field map in one setup area | Event-specific IDs are still distributed across modules; a clone checklist now lists the values and search/rebinding checks, but a single setup area is not implemented | PARTIAL |
 | R17 | Evidence and handover | Scenario exports, tests, evidence index, setup/limitations, demo script | Evidence index updated; sanitized exports, acceptance evidence, and handover pending | PARTIAL |
+
+See [Event Reuse and Clone Runbook](reuse-and-cloning-runbook.md) for current account-specific reference IDs and clone/rebinding steps.
 
 ## Source-derived clear-down field allowlist
 
