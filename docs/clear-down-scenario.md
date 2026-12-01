@@ -14,8 +14,9 @@ This document describes the configured structure and the remaining safety work. 
    - **REPORT, eligible:** read the person when they do not have the next-year tag.
    - **REPORT, excluded:** read the person when they do have the next-year tag.
    - **APPLY, eligible:** send the clear-field update only when the next-year tag is absent.
+4. In APPLY mode, read the person back after the update, embedding fields and tags, so a later controlled run can compare cleared and protected values.
 
-The default filter literals select REPORT. The APPLY route is gated: to select APPLY later, change the left-side mode literal from `REPORT` to `APPLY` in all three route filters. The target values on the right stay `REPORT`, `REPORT`, and `APPLY`, respectively. This makes the report branches stop matching when APPLY is selected.
+The default filter literals select REPORT. The APPLY route is gated: to select APPLY later, change the left-side mode literal from `REPORT` to `APPLY` in all three route filters. The target values on the right stay `REPORT`, `REPORT`, and `APPLY`, respectively. This makes the report branches stop matching when APPLY is selected. The post-update readback is configuration only; it has not been exercised.
 
 ## Page-by-page operation
 
@@ -53,11 +54,11 @@ The update deliberately omits `Confirmed stand number` (`1000256`), Capsule ID, 
 - Confirm the exact way Capsule clears text, number, date, and boolean custom fields. The current empty-string and `false` values are configuration choices, not verified behavior.
 - Follow the manual pagination procedure above for every page; the scenario does not advance pages automatically.
 - Run REPORT against synthetic records and confirm it changes nothing while listing both eligible and next-year-excluded people.
-- Run APPLY only against isolated synthetic records, then read them back and confirm all preserved fields and tags.
+- Run APPLY only against isolated synthetic records, then use the configured readback to confirm cleared and preserved fields and tags.
 - Keep the scenario inactive until these checks pass.
 
 ## Acceptance evidence
 
-No REPORT or APPLY acceptance test has been run. The required before/after checks remain tracked in `test-matrix.md`.
+No REPORT or APPLY acceptance test has been run. The APPLY route now includes a post-update readback module, but it has not been executed. The required before/after checks remain tracked in `test-matrix.md`.
 
 
