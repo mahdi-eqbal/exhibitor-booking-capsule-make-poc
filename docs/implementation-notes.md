@@ -188,3 +188,9 @@
 - The existing-booker path still leaves the `phoneNumbers` and `addresses` collections untouched when input is blank or an exact duplicate is found by sending empty change arrays. This is consistent with the API's entity-operation model but must be verified in the connected Capsule account before relying on it.
 - The address input remains one unstructured string and is stored as the Capsule Billing address's `street` value; parsing city/country/postcode is not inferred. If no invoice address is submitted, the new Capsule address write is skipped; using a pre-existing Capsule address as a fallback remains open.
 - The Make blueprint remains inactive. Structural schema validation passes, but formula evaluation, API response behavior, duplicate handling, and before/after Capsule readback are pending a UI-run synthetic acceptance check.
+
+
+### Event reuse and clone handover — 1 December 2026
+
+- Added `docs/reuse-and-cloning-runbook.md` with the current PoC reference IDs, the account-specific/nonportable-ID warning, Make connection and webhook rebinding steps, event/year/tag/field/stage checklist, and the gated acceptance path.
+- This closes the written clone-checklist gap only. Event values are still distributed across modules rather than held in one shared configuration area, so requirement R16 remains PARTIAL.
