@@ -194,3 +194,8 @@
 
 - Added `docs/reuse-and-cloning-runbook.md` with the current PoC reference IDs, the account-specific/nonportable-ID warning, Make connection and webhook rebinding steps, event/year/tag/field/stage checklist, and the gated acceptance path.
 - This closes the written clone-checklist gap only. Event values are still distributed across modules rather than held in one shared configuration area, so requirement R16 remains PARTIAL.
+
+
+### Nested contact-array mapping syntax review — 1 December 2026
+
+- A second static inspection found a missing closing parenthesis in the nested conditional expressions for matched-Booker phone and Billing-address writes. Added the missing delimiters to both formulas and re-read the saved blueprint. Make's structural schema validator passes; this does not evaluate the IML formulas. Keep the runtime acceptance gate in place.
