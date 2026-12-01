@@ -6,6 +6,8 @@ Make scenario `8903428` (`PoC | SOW 2027 | Post-event clear-down`) exists in the
 
 This document describes the configured structure and the remaining safety work. It does not claim that report or apply behavior has been verified.
 
+The saved Make blueprint snapshot is available at [`exports/post-event-clear-down.blueprint.json`](../exports/post-event-clear-down.blueprint.json) in the private repository. It contains account-specific connection references and should be remapped before importing into another Make space or publishing publicly.
+
 ## Flow
 
 1. Search Capsule people with the SOW exhibitor DataTag (`5930992`), requesting their event fields and tags. The request is configured for page `1` with `perPage=100`.
