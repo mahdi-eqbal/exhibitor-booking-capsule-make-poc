@@ -1,0 +1,1733 @@
+{
+  "flow": [
+    {
+      "id": 1,
+      "mapper": {
+        "qs": [
+          {
+            "key": "perPage",
+            "value": "100"
+          },
+          {
+            "key": "embed",
+            "value": "fields,tags"
+          },
+          {
+            "key": "page",
+            "value": "1"
+          }
+        ],
+        "url": "/v2/parties/filters/results",
+        "body": "{\"filter\":{\"conditions\":[{\"field\":\"type\",\"operator\":\"is\",\"value\":\"person\"},{\"field\":\"tag\",\"operator\":\"is\",\"value\":5930992}]}}",
+        "method": "POST",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "contentType": "text"
+      },
+      "module": "capsule-crm:makeApiCall",
+      "version": 1,
+      "metadata": {
+        "expect": [
+          {
+            "name": "url",
+            "type": "text",
+            "label": "URL",
+            "required": true
+          },
+          {
+            "name": "method",
+            "type": "select",
+            "label": "Method",
+            "required": true,
+            "validate": {
+              "enum": [
+                "GET",
+                "POST",
+                "PUT",
+                "PATCH",
+                "DELETE"
+              ]
+            }
+          },
+          {
+            "name": "headers",
+            "spec": [
+              {
+                "name": "key",
+                "type": "text",
+                "label": "Key"
+              },
+              {
+                "name": "value",
+                "type": "text",
+                "label": "Value"
+              }
+            ],
+            "type": "array",
+            "label": "Headers"
+          },
+          {
+            "name": "qs",
+            "spec": [
+              {
+                "name": "key",
+                "type": "text",
+                "label": "Key"
+              },
+              {
+                "name": "value",
+                "type": "text",
+                "label": "Value"
+              }
+            ],
+            "type": "array",
+            "label": "Query String"
+          },
+          {
+            "name": "contentType",
+            "type": "select",
+            "label": "Content Type",
+            "validate": {
+              "enum": [
+                "text",
+                "binary"
+              ]
+            }
+          },
+          {
+            "name": "body",
+            "type": "any",
+            "label": "Body"
+          }
+        ],
+        "restore": {
+          "expect": {
+            "method": {
+              "label": "POST"
+            },
+            "headers": {
+              "items": [
+                null
+              ]
+            },
+            "contentType": {
+              "label": "Text"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "data": {
+                "scoped": "true",
+                "connection": "capsule-crm"
+              },
+              "label": "Mahdi's Capsule CRM connectionm.mahdi.eqbal"
+            }
+          }
+        },
+        "designer": {
+          "x": 0,
+          "y": 300
+        },
+        "interface": [
+          {
+            "name": "body",
+            "spec": [
+              {
+                "name": "parties",
+                "spec": {
+                  "spec": [
+                    {
+                      "name": "id",
+                      "type": "number",
+                      "label": "ID"
+                    },
+                    {
+                      "name": "type",
+                      "type": "text",
+                      "label": "Type"
+                    },
+                    {
+                      "name": "firstName",
+                      "type": "text",
+                      "label": "First name"
+                    },
+                    {
+                      "name": "lastName",
+                      "type": "text",
+                      "label": "Last name"
+                    },
+                    {
+                      "name": "organisation",
+                      "spec": [
+                        {
+                          "name": "id",
+                          "type": "number",
+                          "label": "ID"
+                        },
+                        {
+                          "name": "name",
+                          "type": "text",
+                          "label": "Name"
+                        }
+                      ],
+                      "type": "collection",
+                      "label": "Organisation"
+                    },
+                    {
+                      "name": "emailAddresses",
+                      "spec": {
+                        "spec": [
+                          {
+                            "name": "id",
+                            "type": "number",
+                            "label": "ID"
+                          },
+                          {
+                            "name": "address",
+                            "type": "text",
+                            "label": "Address"
+                          },
+                          {
+                            "name": "type",
+                            "type": "text",
+                            "label": "Type"
+                          }
+                        ],
+                        "type": "collection"
+                      },
+                      "type": "array",
+                      "label": "Email addresses"
+                    },
+                    {
+                      "name": "tags",
+                      "spec": {
+                        "spec": [
+                          {
+                            "name": "id",
+                            "type": "number",
+                            "label": "ID"
+                          },
+                          {
+                            "name": "name",
+                            "type": "text",
+                            "label": "Name"
+                          }
+                        ],
+                        "type": "collection"
+                      },
+                      "type": "array",
+                      "label": "Tags"
+                    },
+                    {
+                      "name": "fields",
+                      "spec": {
+                        "spec": [
+                          {
+                            "name": "id",
+                            "type": "number",
+                            "label": "ID"
+                          },
+                          {
+                            "name": "value",
+                            "type": "text",
+                            "label": "Value"
+                          },
+                          {
+                            "name": "tagId",
+                            "type": "number",
+                            "label": "Tag ID"
+                          }
+                        ],
+                        "type": "collection"
+                      },
+                      "type": "array",
+                      "label": "Fields"
+                    },
+                    {
+                      "name": "phoneNumbers",
+                      "spec": {
+                        "spec": [
+                          {
+                            "name": "id",
+                            "type": "number",
+                            "label": "id"
+                          },
+                          {
+                            "name": "type",
+                            "type": "text",
+                            "label": "type"
+                          }
+                        ],
+                        "type": "collection"
+                      },
+                      "type": "array",
+                      "label": "phoneNumbers"
+                    },
+                    {
+                      "name": "addresses",
+                      "spec": {
+                        "spec": [
+                          {
+                            "name": "id",
+                            "type": "number",
+                            "label": "id"
+                          },
+                          {
+                            "name": "type",
+                            "type": "text",
+                            "label": "type"
+                          },
+                          {
+                            "name": "street",
+                            "type": "text",
+                            "label": "street"
+                          },
+                          {
+                            "name": "city",
+                            "type": "text",
+                            "label": "city"
+                          },
+                          {
+                            "name": "state",
+                            "type": "text",
+                            "label": "state"
+                          },
+                          {
+                            "name": "country",
+                            "type": "text",
+                            "label": "country"
+                          },
+                          {
+                            "name": "zip",
+                            "type": "text",
+                            "label": "zip"
+                          }
+                        ],
+                        "type": "collection"
+                      },
+                      "type": "array",
+                      "label": "addresses"
+                    }
+                  ],
+                  "type": "collection"
+                },
+                "type": "array",
+                "label": "People"
+              }
+            ],
+            "type": "collection",
+            "label": "Body"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:capsule-crm",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      },
+      "parameters": {
+        "__IMTCONN__": 13525420
+      }
+    },
+    {
+      "id": 2,
+      "mapper": {
+        "array": "{{1.body.parties}}"
+      },
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "metadata": {
+        "expect": [
+          {
+            "mode": "edit",
+            "name": "array",
+            "spec": [],
+            "type": "array",
+            "label": "Array"
+          }
+        ],
+        "restore": {
+          "expect": {
+            "array": {
+              "mode": "edit"
+            }
+          }
+        },
+        "designer": {
+          "x": 350,
+          "y": 300
+        },
+        "setupValidation": {
+          "result": {
+            "valid": true,
+            "fields": []
+          },
+          "version": 1,
+          "configuration": "188f0625ed97d264"
+        }
+      },
+      "parameters": {}
+    },
+    {
+      "id": 3,
+      "mapper": null,
+      "module": "builtin:BasicRouter",
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 4,
+              "filter": {
+                "name": "REPORT - eligible exhibitor",
+                "conditions": [
+                  [
+                    {
+                      "a": "REPORT",
+                      "b": "REPORT",
+                      "o": "text:equal"
+                    },
+                    {
+                      "a": "{{length(map(2.tags[]; id; id; 5930997))}}",
+                      "b": "0",
+                      "o": "number:equal"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "qs": [
+                  {
+                    "key": "embed",
+                    "value": "fields,tags,organisation"
+                  }
+                ],
+                "url": "/v2/parties/{{2.id}}",
+                "body": "",
+                "method": "GET",
+                "headers": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "contentType": "text"
+              },
+              "module": "capsule-crm:makeApiCall",
+              "version": 1,
+              "metadata": {
+                "expect": [
+                  {
+                    "name": "url",
+                    "type": "text",
+                    "label": "URL",
+                    "required": true
+                  },
+                  {
+                    "name": "method",
+                    "type": "select",
+                    "label": "Method",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        "GET",
+                        "POST",
+                        "PUT",
+                        "PATCH",
+                        "DELETE"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "headers",
+                    "spec": [
+                      {
+                        "name": "key",
+                        "type": "text",
+                        "label": "Key"
+                      },
+                      {
+                        "name": "value",
+                        "type": "text",
+                        "label": "Value"
+                      }
+                    ],
+                    "type": "array",
+                    "label": "Headers"
+                  },
+                  {
+                    "name": "qs",
+                    "spec": [
+                      {
+                        "name": "key",
+                        "type": "text",
+                        "label": "Key"
+                      },
+                      {
+                        "name": "value",
+                        "type": "text",
+                        "label": "Value"
+                      }
+                    ],
+                    "type": "array",
+                    "label": "Query String"
+                  },
+                  {
+                    "name": "contentType",
+                    "type": "select",
+                    "label": "Content Type",
+                    "validate": {
+                      "enum": [
+                        "text",
+                        "binary"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "body",
+                    "type": "any",
+                    "label": "Body"
+                  }
+                ],
+                "restore": {
+                  "expect": {
+                    "method": {
+                      "label": "POST"
+                    },
+                    "headers": {
+                      "items": [
+                        null
+                      ]
+                    },
+                    "contentType": {
+                      "label": "Text"
+                    }
+                  },
+                  "parameters": {
+                    "__IMTCONN__": {
+                      "data": {
+                        "scoped": "true",
+                        "connection": "capsule-crm"
+                      },
+                      "label": "Mahdi's Capsule CRM connectionm.mahdi.eqbal"
+                    }
+                  }
+                },
+                "designer": {
+                  "x": 1100,
+                  "y": 810
+                },
+                "interface": [
+                  {
+                    "name": "body",
+                    "spec": [
+                      {
+                        "name": "parties",
+                        "spec": {
+                          "spec": [
+                            {
+                              "name": "id",
+                              "type": "number",
+                              "label": "ID"
+                            },
+                            {
+                              "name": "type",
+                              "type": "text",
+                              "label": "Type"
+                            },
+                            {
+                              "name": "firstName",
+                              "type": "text",
+                              "label": "First name"
+                            },
+                            {
+                              "name": "lastName",
+                              "type": "text",
+                              "label": "Last name"
+                            },
+                            {
+                              "name": "organisation",
+                              "spec": [
+                                {
+                                  "name": "id",
+                                  "type": "number",
+                                  "label": "ID"
+                                },
+                                {
+                                  "name": "name",
+                                  "type": "text",
+                                  "label": "Name"
+                                }
+                              ],
+                              "type": "collection",
+                              "label": "Organisation"
+                            },
+                            {
+                              "name": "emailAddresses",
+                              "spec": {
+                                "spec": [
+                                  {
+                                    "name": "id",
+                                    "type": "number",
+                                    "label": "ID"
+                                  },
+                                  {
+                                    "name": "address",
+                                    "type": "text",
+                                    "label": "Address"
+                                  },
+                                  {
+                                    "name": "type",
+                                    "type": "text",
+                                    "label": "Type"
+                                  }
+                                ],
+                                "type": "collection"
+                              },
+                              "type": "array",
+                              "label": "Email addresses"
+                            },
+                            {
+                              "name": "tags",
+                              "spec": {
+                                "spec": [
+                                  {
+                                    "name": "id",
+                                    "type": "number",
+                                    "label": "ID"
+                                  },
+                                  {
+                                    "name": "name",
+                                    "type": "text",
+                                    "label": "Name"
+                                  }
+                                ],
+                                "type": "collection"
+                              },
+                              "type": "array",
+                              "label": "Tags"
+                            },
+                            {
+                              "name": "fields",
+                              "spec": {
+                                "spec": [
+                                  {
+                                    "name": "id",
+                                    "type": "number",
+                                    "label": "ID"
+                                  },
+                                  {
+                                    "name": "value",
+                                    "type": "text",
+                                    "label": "Value"
+                                  },
+                                  {
+                                    "name": "tagId",
+                                    "type": "number",
+                                    "label": "Tag ID"
+                                  }
+                                ],
+                                "type": "collection"
+                              },
+                              "type": "array",
+                              "label": "Fields"
+                            },
+                            {
+                              "name": "phoneNumbers",
+                              "spec": {
+                                "spec": [
+                                  {
+                                    "name": "id",
+                                    "type": "number",
+                                    "label": "id"
+                                  },
+                                  {
+                                    "name": "type",
+                                    "type": "text",
+                                    "label": "type"
+                                  }
+                                ],
+                                "type": "collection"
+                              },
+                              "type": "array",
+                              "label": "phoneNumbers"
+                            },
+                            {
+                              "name": "addresses",
+                              "spec": {
+                                "spec": [
+                                  {
+                                    "name": "id",
+                                    "type": "number",
+                                    "label": "id"
+                                  },
+                                  {
+                                    "name": "type",
+                                    "type": "text",
+                                    "label": "type"
+                                  },
+                                  {
+                                    "name": "street",
+                                    "type": "text",
+                                    "label": "street"
+                                  },
+                                  {
+                                    "name": "city",
+                                    "type": "text",
+                                    "label": "city"
+                                  },
+                                  {
+                                    "name": "state",
+                                    "type": "text",
+                                    "label": "state"
+                                  },
+                                  {
+                                    "name": "country",
+                                    "type": "text",
+                                    "label": "country"
+                                  },
+                                  {
+                                    "name": "zip",
+                                    "type": "text",
+                                    "label": "zip"
+                                  }
+                                ],
+                                "type": "collection"
+                              },
+                              "type": "array",
+                              "label": "addresses"
+                            }
+                          ],
+                          "type": "collection"
+                        },
+                        "type": "array",
+                        "label": "People"
+                      }
+                    ],
+                    "type": "collection",
+                    "label": "Body"
+                  }
+                ],
+                "parameters": [
+                  {
+                    "name": "__IMTCONN__",
+                    "type": "account:capsule-crm",
+                    "label": "Connection",
+                    "required": true
+                  }
+                ]
+              },
+              "parameters": {
+                "__IMTCONN__": 13525420
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "filter": {
+                "name": "REPORT - next-year exclusion",
+                "conditions": [
+                  [
+                    {
+                      "a": "REPORT",
+                      "b": "REPORT",
+                      "o": "text:equal"
+                    },
+                    {
+                      "a": "{{length(map(2.tags[]; id; id; 5930997))}}",
+                      "b": "0",
+                      "o": "number:greater"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "qs": [
+                  {
+                    "key": "embed",
+                    "value": "fields,tags,organisation"
+                  }
+                ],
+                "url": "/v2/parties/{{2.id}}",
+                "body": "",
+                "method": "GET",
+                "headers": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "contentType": "text"
+              },
+              "module": "capsule-crm:makeApiCall",
+              "version": 1,
+              "metadata": {
+                "expect": [
+                  {
+                    "name": "url",
+                    "type": "text",
+                    "label": "URL",
+                    "required": true
+                  },
+                  {
+                    "name": "method",
+                    "type": "select",
+                    "label": "Method",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        "GET",
+                        "POST",
+                        "PUT",
+                        "PATCH",
+                        "DELETE"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "headers",
+                    "spec": [
+                      {
+                        "name": "key",
+                        "type": "text",
+                        "label": "Key"
+                      },
+                      {
+                        "name": "value",
+                        "type": "text",
+                        "label": "Value"
+                      }
+                    ],
+                    "type": "array",
+                    "label": "Headers"
+                  },
+                  {
+                    "name": "qs",
+                    "spec": [
+                      {
+                        "name": "key",
+                        "type": "text",
+                        "label": "Key"
+                      },
+                      {
+                        "name": "value",
+                        "type": "text",
+                        "label": "Value"
+                      }
+                    ],
+                    "type": "array",
+                    "label": "Query String"
+                  },
+                  {
+                    "name": "contentType",
+                    "type": "select",
+                    "label": "Content Type",
+                    "validate": {
+                      "enum": [
+                        "text",
+                        "binary"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "body",
+                    "type": "any",
+                    "label": "Body"
+                  }
+                ],
+                "restore": {
+                  "expect": {
+                    "method": {
+                      "label": "POST"
+                    },
+                    "headers": {
+                      "items": [
+                        null
+                      ]
+                    },
+                    "contentType": {
+                      "label": "Text"
+                    }
+                  },
+                  "parameters": {
+                    "__IMTCONN__": {
+                      "data": {
+                        "scoped": "true",
+                        "connection": "capsule-crm"
+                      },
+                      "label": "Mahdi's Capsule CRM connectionm.mahdi.eqbal"
+                    }
+                  }
+                },
+                "designer": {
+                  "x": 1100,
+                  "y": 950
+                },
+                "interface": [
+                  {
+                    "name": "body",
+                    "spec": [
+                      {
+                        "name": "parties",
+                        "spec": {
+                          "spec": [
+                            {
+                              "name": "id",
+                              "type": "number",
+                              "label": "ID"
+                            },
+                            {
+                              "name": "type",
+                              "type": "text",
+                              "label": "Type"
+                            },
+                            {
+                              "name": "firstName",
+                              "type": "text",
+                              "label": "First name"
+                            },
+                            {
+                              "name": "lastName",
+                              "type": "text",
+                              "label": "Last name"
+                            },
+                            {
+                              "name": "organisation",
+                              "spec": [
+                                {
+                                  "name": "id",
+                                  "type": "number",
+                                  "label": "ID"
+                                },
+                                {
+                                  "name": "name",
+                                  "type": "text",
+                                  "label": "Name"
+                                }
+                              ],
+                              "type": "collection",
+                              "label": "Organisation"
+                            },
+                            {
+                              "name": "emailAddresses",
+                              "spec": {
+                                "spec": [
+                                  {
+                                    "name": "id",
+                                    "type": "number",
+                                    "label": "ID"
+                                  },
+                                  {
+                                    "name": "address",
+                                    "type": "text",
+                                    "label": "Address"
+                                  },
+                                  {
+                                    "name": "type",
+                                    "type": "text",
+                                    "label": "Type"
+                                  }
+                                ],
+                                "type": "collection"
+                              },
+                              "type": "array",
+                              "label": "Email addresses"
+                            },
+                            {
+                              "name": "tags",
+                              "spec": {
+                                "spec": [
+                                  {
+                                    "name": "id",
+                                    "type": "number",
+                                    "label": "ID"
+                                  },
+                                  {
+                                    "name": "name",
+                                    "type": "text",
+                                    "label": "Name"
+                                  }
+                                ],
+                                "type": "collection"
+                              },
+                              "type": "array",
+                              "label": "Tags"
+                            },
+                            {
+                              "name": "fields",
+                              "spec": {
+                                "spec": [
+                                  {
+                                    "name": "id",
+                                    "type": "number",
+                                    "label": "ID"
+                                  },
+                                  {
+                                    "name": "value",
+                                    "type": "text",
+                                    "label": "Value"
+                                  },
+                                  {
+                                    "name": "tagId",
+                                    "type": "number",
+                                    "label": "Tag ID"
+                                  }
+                                ],
+                                "type": "collection"
+                              },
+                              "type": "array",
+                              "label": "Fields"
+                            },
+                            {
+                              "name": "phoneNumbers",
+                              "spec": {
+                                "spec": [
+                                  {
+                                    "name": "id",
+                                    "type": "number",
+                                    "label": "id"
+                                  },
+                                  {
+                                    "name": "type",
+                                    "type": "text",
+                                    "label": "type"
+                                  }
+                                ],
+                                "type": "collection"
+                              },
+                              "type": "array",
+                              "label": "phoneNumbers"
+                            },
+                            {
+                              "name": "addresses",
+                              "spec": {
+                                "spec": [
+                                  {
+                                    "name": "id",
+                                    "type": "number",
+                                    "label": "id"
+                                  },
+                                  {
+                                    "name": "type",
+                                    "type": "text",
+                                    "label": "type"
+                                  },
+                                  {
+                                    "name": "street",
+                                    "type": "text",
+                                    "label": "street"
+                                  },
+                                  {
+                                    "name": "city",
+                                    "type": "text",
+                                    "label": "city"
+                                  },
+                                  {
+                                    "name": "state",
+                                    "type": "text",
+                                    "label": "state"
+                                  },
+                                  {
+                                    "name": "country",
+                                    "type": "text",
+                                    "label": "country"
+                                  },
+                                  {
+                                    "name": "zip",
+                                    "type": "text",
+                                    "label": "zip"
+                                  }
+                                ],
+                                "type": "collection"
+                              },
+                              "type": "array",
+                              "label": "addresses"
+                            }
+                          ],
+                          "type": "collection"
+                        },
+                        "type": "array",
+                        "label": "People"
+                      }
+                    ],
+                    "type": "collection",
+                    "label": "Body"
+                  }
+                ],
+                "parameters": [
+                  {
+                    "name": "__IMTCONN__",
+                    "type": "account:capsule-crm",
+                    "label": "Connection",
+                    "required": true
+                  }
+                ]
+              },
+              "parameters": {
+                "__IMTCONN__": 13525420
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 6,
+              "filter": {
+                "name": "APPLY only - exclude next-year exhibitors",
+                "conditions": [
+                  [
+                    {
+                      "a": "REPORT",
+                      "b": "APPLY",
+                      "o": "text:equal"
+                    },
+                    {
+                      "a": "{{length(map(2.tags[]; id; id; 5930997))}}",
+                      "b": "0",
+                      "o": "number:equal"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "qs": [],
+                "url": "/v2/parties/{{2.id}}",
+                "body": "{\"party\":{\"fields\":[{\"definition\":{\"id\":1000237},\"value\":\"\"},{\"definition\":{\"id\":1000238},\"value\":\"\"},{\"definition\":{\"id\":1000239},\"value\":\"\"},{\"definition\":{\"id\":1000240},\"value\":\"\"},{\"definition\":{\"id\":1000241},\"value\":\"\"},{\"definition\":{\"id\":1000242},\"value\":\"\"},{\"definition\":{\"id\":1000243},\"value\":\"\"},{\"definition\":{\"id\":1000244},\"value\":\"\"},{\"definition\":{\"id\":1000245},\"value\":\"\"},{\"definition\":{\"id\":1000246},\"value\":false},{\"definition\":{\"id\":1000247},\"value\":\"\"},{\"definition\":{\"id\":1000248},\"value\":\"\"},{\"definition\":{\"id\":1000249},\"value\":\"\"},{\"definition\":{\"id\":1000250},\"value\":\"\"},{\"definition\":{\"id\":1000251},\"value\":\"\"},{\"definition\":{\"id\":1000252},\"value\":false}]}}",
+                "method": "PUT",
+                "headers": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "contentType": "text"
+              },
+              "module": "capsule-crm:makeApiCall",
+              "version": 1,
+              "metadata": {
+                "expect": [
+                  {
+                    "name": "url",
+                    "type": "text",
+                    "label": "URL",
+                    "required": true
+                  },
+                  {
+                    "name": "method",
+                    "type": "select",
+                    "label": "Method",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        "GET",
+                        "POST",
+                        "PUT",
+                        "PATCH",
+                        "DELETE"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "headers",
+                    "spec": [
+                      {
+                        "name": "key",
+                        "type": "text",
+                        "label": "Key"
+                      },
+                      {
+                        "name": "value",
+                        "type": "text",
+                        "label": "Value"
+                      }
+                    ],
+                    "type": "array",
+                    "label": "Headers"
+                  },
+                  {
+                    "name": "qs",
+                    "spec": [
+                      {
+                        "name": "key",
+                        "type": "text",
+                        "label": "Key"
+                      },
+                      {
+                        "name": "value",
+                        "type": "text",
+                        "label": "Value"
+                      }
+                    ],
+                    "type": "array",
+                    "label": "Query String"
+                  },
+                  {
+                    "name": "contentType",
+                    "type": "select",
+                    "label": "Content Type",
+                    "validate": {
+                      "enum": [
+                        "text",
+                        "binary"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "body",
+                    "type": "any",
+                    "label": "Body"
+                  }
+                ],
+                "restore": {
+                  "expect": {
+                    "method": {
+                      "label": "POST"
+                    },
+                    "headers": {
+                      "items": [
+                        null
+                      ]
+                    },
+                    "contentType": {
+                      "label": "Text"
+                    }
+                  },
+                  "parameters": {
+                    "__IMTCONN__": {
+                      "data": {
+                        "scoped": "true",
+                        "connection": "capsule-crm"
+                      },
+                      "label": "Mahdi's Capsule CRM connectionm.mahdi.eqbal"
+                    }
+                  }
+                },
+                "designer": {
+                  "x": 1100,
+                  "y": 700
+                },
+                "interface": [
+                  {
+                    "name": "body",
+                    "spec": [
+                      {
+                        "name": "parties",
+                        "spec": {
+                          "spec": [
+                            {
+                              "name": "id",
+                              "type": "number",
+                              "label": "ID"
+                            },
+                            {
+                              "name": "type",
+                              "type": "text",
+                              "label": "Type"
+                            },
+                            {
+                              "name": "firstName",
+                              "type": "text",
+                              "label": "First name"
+                            },
+                            {
+                              "name": "lastName",
+                              "type": "text",
+                              "label": "Last name"
+                            },
+                            {
+                              "name": "organisation",
+                              "spec": [
+                                {
+                                  "name": "id",
+                                  "type": "number",
+                                  "label": "ID"
+                                },
+                                {
+                                  "name": "name",
+                                  "type": "text",
+                                  "label": "Name"
+                                }
+                              ],
+                              "type": "collection",
+                              "label": "Organisation"
+                            },
+                            {
+                              "name": "emailAddresses",
+                              "spec": {
+                                "spec": [
+                                  {
+                                    "name": "id",
+                                    "type": "number",
+                                    "label": "ID"
+                                  },
+                                  {
+                                    "name": "address",
+                                    "type": "text",
+                                    "label": "Address"
+                                  },
+                                  {
+                                    "name": "type",
+                                    "type": "text",
+                                    "label": "Type"
+                                  }
+                                ],
+                                "type": "collection"
+                              },
+                              "type": "array",
+                              "label": "Email addresses"
+                            },
+                            {
+                              "name": "tags",
+                              "spec": {
+                                "spec": [
+                                  {
+                                    "name": "id",
+                                    "type": "number",
+                                    "label": "ID"
+                                  },
+                                  {
+                                    "name": "name",
+                                    "type": "text",
+                                    "label": "Name"
+                                  }
+                                ],
+                                "type": "collection"
+                              },
+                              "type": "array",
+                              "label": "Tags"
+                            },
+                            {
+                              "name": "fields",
+                              "spec": {
+                                "spec": [
+                                  {
+                                    "name": "id",
+                                    "type": "number",
+                                    "label": "ID"
+                                  },
+                                  {
+                                    "name": "value",
+                                    "type": "text",
+                                    "label": "Value"
+                                  },
+                                  {
+                                    "name": "tagId",
+                                    "type": "number",
+                                    "label": "Tag ID"
+                                  }
+                                ],
+                                "type": "collection"
+                              },
+                              "type": "array",
+                              "label": "Fields"
+                            }
+                          ],
+                          "type": "collection"
+                        },
+                        "type": "array",
+                        "label": "People"
+                      }
+                    ],
+                    "type": "collection",
+                    "label": "Body"
+                  }
+                ],
+                "parameters": [
+                  {
+                    "name": "__IMTCONN__",
+                    "type": "account:capsule-crm",
+                    "label": "Connection",
+                    "required": true
+                  }
+                ]
+              },
+              "parameters": {
+                "__IMTCONN__": 13525420
+              }
+            },
+            {
+              "id": 7,
+              "mapper": {
+                "qs": [
+                  {
+                    "key": "embed",
+                    "value": "fields,tags"
+                  }
+                ],
+                "url": "/v2/parties/{{2.id}}",
+                "body": "",
+                "method": "GET",
+                "headers": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "contentType": "text"
+              },
+              "module": "capsule-crm:makeApiCall",
+              "version": 1,
+              "metadata": {
+                "expect": [
+                  {
+                    "name": "url",
+                    "type": "text",
+                    "label": "URL",
+                    "required": true
+                  },
+                  {
+                    "name": "method",
+                    "type": "select",
+                    "label": "Method",
+                    "required": true,
+                    "validate": {
+                      "enum": [
+                        "GET",
+                        "POST",
+                        "PUT",
+                        "PATCH",
+                        "DELETE"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "headers",
+                    "spec": [
+                      {
+                        "name": "key",
+                        "type": "text",
+                        "label": "Key"
+                      },
+                      {
+                        "name": "value",
+                        "type": "text",
+                        "label": "Value"
+                      }
+                    ],
+                    "type": "array",
+                    "label": "Headers"
+                  },
+                  {
+                    "name": "qs",
+                    "spec": [
+                      {
+                        "name": "key",
+                        "type": "text",
+                        "label": "Key"
+                      },
+                      {
+                        "name": "value",
+                        "type": "text",
+                        "label": "Value"
+                      }
+                    ],
+                    "type": "array",
+                    "label": "Query String"
+                  },
+                  {
+                    "name": "contentType",
+                    "type": "select",
+                    "label": "Content Type",
+                    "validate": {
+                      "enum": [
+                        "text",
+                        "binary"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "body",
+                    "type": "any",
+                    "label": "Body"
+                  }
+                ],
+                "restore": {
+                  "expect": {
+                    "method": {
+                      "label": "GET"
+                    },
+                    "headers": {
+                      "items": [
+                        null
+                      ]
+                    },
+                    "contentType": {
+                      "label": "Text"
+                    }
+                  },
+                  "parameters": {
+                    "__IMTCONN__": {
+                      "data": {
+                        "scoped": "true",
+                        "connection": "capsule-crm"
+                      },
+                      "label": "Mahdi's Capsule CRM connectionm.mahdi.eqbal"
+                    }
+                  }
+                },
+                "designer": {
+                  "x": 1450,
+                  "y": 810
+                },
+                "interface": [
+                  {
+                    "name": "body",
+                    "spec": [
+                      {
+                        "name": "parties",
+                        "spec": {
+                          "spec": [
+                            {
+                              "name": "id",
+                              "type": "number",
+                              "label": "ID"
+                            },
+                            {
+                              "name": "type",
+                              "type": "text",
+                              "label": "Type"
+                            },
+                            {
+                              "name": "firstName",
+                              "type": "text",
+                              "label": "First name"
+                            },
+                            {
+                              "name": "lastName",
+                              "type": "text",
+                              "label": "Last name"
+                            },
+                            {
+                              "name": "organisation",
+                              "spec": [
+                                {
+                                  "name": "id",
+                                  "type": "number",
+                                  "label": "ID"
+                                },
+                                {
+                                  "name": "name",
+                                  "type": "text",
+                                  "label": "Name"
+                                }
+                              ],
+                              "type": "collection",
+                              "label": "Organisation"
+                            },
+                            {
+                              "name": "emailAddresses",
+                              "spec": {
+                                "spec": [
+                                  {
+                                    "name": "id",
+                                    "type": "number",
+                                    "label": "ID"
+                                  },
+                                  {
+                                    "name": "address",
+                                    "type": "text",
+                                    "label": "Address"
+                                  },
+                                  {
+                                    "name": "type",
+                                    "type": "text",
+                                    "label": "Type"
+                                  }
+                                ],
+                                "type": "collection"
+                              },
+                              "type": "array",
+                              "label": "Email addresses"
+                            },
+                            {
+                              "name": "tags",
+                              "spec": {
+                                "spec": [
+                                  {
+                                    "name": "id",
+                                    "type": "number",
+                                    "label": "ID"
+                                  },
+                                  {
+                                    "name": "name",
+                                    "type": "text",
+                                    "label": "Name"
+                                  }
+                                ],
+                                "type": "collection"
+                              },
+                              "type": "array",
+                              "label": "Tags"
+                            },
+                            {
+                              "name": "fields",
+                              "spec": {
+                                "spec": [
+                                  {
+                                    "name": "id",
+                                    "type": "number",
+                                    "label": "ID"
+                                  },
+                                  {
+                                    "name": "value",
+                                    "type": "text",
+                                    "label": "Value"
+                                  },
+                                  {
+                                    "name": "tagId",
+                                    "type": "number",
+                                    "label": "Tag ID"
+                                  }
+                                ],
+                                "type": "collection"
+                              },
+                              "type": "array",
+                              "label": "Fields"
+                            },
+                            {
+                              "name": "phoneNumbers",
+                              "spec": {
+                                "spec": [
+                                  {
+                                    "name": "id",
+                                    "type": "number",
+                                    "label": "id"
+                                  },
+                                  {
+                                    "name": "type",
+                                    "type": "text",
+                                    "label": "type"
+                                  }
+                                ],
+                                "type": "collection"
+                              },
+                              "type": "array",
+                              "label": "phoneNumbers"
+                            },
+                            {
+                              "name": "addresses",
+                              "spec": {
+                                "spec": [
+                                  {
+                                    "name": "id",
+                                    "type": "number",
+                                    "label": "id"
+                                  },
+                                  {
+                                    "name": "type",
+                                    "type": "text",
+                                    "label": "type"
+                                  },
+                                  {
+                                    "name": "street",
+                                    "type": "text",
+                                    "label": "street"
+                                  },
+                                  {
+                                    "name": "city",
+                                    "type": "text",
+                                    "label": "city"
+                                  },
+                                  {
+                                    "name": "state",
+                                    "type": "text",
+                                    "label": "state"
+                                  },
+                                  {
+                                    "name": "country",
+                                    "type": "text",
+                                    "label": "country"
+                                  },
+                                  {
+                                    "name": "zip",
+                                    "type": "text",
+                                    "label": "zip"
+                                  }
+                                ],
+                                "type": "collection"
+                              },
+                              "type": "array",
+                              "label": "addresses"
+                            }
+                          ],
+                          "type": "collection"
+                        },
+                        "type": "array",
+                        "label": "People"
+                      }
+                    ],
+                    "type": "collection",
+                    "label": "Body"
+                  }
+                ],
+                "parameters": [
+                  {
+                    "name": "__IMTCONN__",
+                    "type": "account:capsule-crm",
+                    "label": "Connection",
+                    "required": true
+                  }
+                ]
+              },
+              "parameters": {
+                "__IMTCONN__": 13525420
+              }
+            }
+          ]
+        }
+      ],
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 700,
+          "y": 300
+        }
+      }
+    }
+  ],
+  "name": "PoC | SOW 2027 | Post-event clear-down",
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "designer": {
+      "orphans": []
+    },
+    "scenario": {
+      "dlq": false,
+      "slots": null,
+      "dataloss": false,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "roundtrips": 1,
+      "sequential": true,
+      "confidential": false,
+      "freshVariables": false,
+      "autoCommitTriggerLast": true
+    }
+  },
+  "scheduling": {
+    "type": "on-demand"
+  },
+  "interface": {
+    "input": [],
+    "output": []
+  }
+}
