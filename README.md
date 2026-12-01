@@ -17,10 +17,10 @@ This project is an independent proof of concept for the SOW exhibitor booking an
 |---|---|---|
 | 0 - Planning and scope lock | Complete | Requirements and test plan mapped from the PDF; Loom discrepancies recorded. Local Git baseline exists, and the private GitHub repository is created. |
 | 1 - Environment and integration setup | Complete | Capsule trial account is connected to the Capsule plugin. Make private space has an OAuth Capsule CRM connection with read/write scope. Synthetic SOW schema, dedicated board, and exact booking stage are present and verified. |
-| 2 - Primary booking scenario | Configuration in progress; not executed | The inactive scenario has event-scoped lookup, guarded booker/person matching, project creation, additional-contact handling, retry/finalization, and ledger fields. It now maps OIA membership, Booked as, Capsule IDs, nonblank phone/address values with exact-match deduplication, and a SHA-256 payload fingerprint. Retry requires a matching fingerprint; changed payloads on a Processing project are logged for manual review. Configuration has not been executed. |
-| 3 - Reliability and regression | Not started | Depends on executable booking scenario. |
-| 4 - Post-event clear-down | Not started | Mandatory; requires isolated CRM test records and verified field references. |
-| 5 - Documentation, evidence, delivery | Not started | Will distinguish verified, partial, blocked, and deferred outcomes. |
+| 2 - Primary booking scenario | Structure configured; end-to-end incomplete | Inactive scenario `8897639` contains webhook intake, event-scoped project lookup, guarded booker/organisation paths, booking and Finance mappings, project creation, additional-contact handling, recovery, and completion branches. It also has OIA, Booked as, Capsule ID, contact-value dedupe, and SHA-256 fingerprint safeguards configured. Synthetic execution created project `6077517`, which remains `Processing` at `project_created`; latest replay stopped after two lookup operations. End-to-end behavior remains unverified. |
+| 3 - Reliability and regression | Deferred | Additional runs are paused until the agreed scenario structures and documentation are complete. Idempotency and recovery are configured but not accepted end to end. |
+| 4 - Post-event clear-down | Structure configured; not tested | Inactive on-demand scenario `8903428` has report branches and an explicitly gated apply branch. It has not been run. Text/number/date/boolean clearing and pagination remain to be verified before use. |
+| 5 - Documentation, evidence, delivery | In progress | Current implementation, evidence, requirements, and clear-down configuration are documented; sanitized exports and final handover are still outstanding. |
 | 6 - Optional extensions | Deferred | Starts only after mandatory acceptance criteria. |
 
 ## Documents
@@ -29,6 +29,7 @@ This project is an independent proof of concept for the SOW exhibitor booking an
 - [Requirements matrix](docs/requirements-matrix.md)
 - [Test matrix](docs/test-matrix.md)
 - [Implementation notes](docs/implementation-notes.md)
+- [Post-event clear-down structure](docs/clear-down-scenario.md)
 - [Evidence index](docs/evidence-index.md)
 - [Synthetic booking fixture](fixtures/booking-existing-booker.json)
 
