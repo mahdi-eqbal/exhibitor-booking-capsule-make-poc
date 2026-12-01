@@ -71,3 +71,6 @@ The booking and clear-down structures are configured to varying degrees. Only th
 
 
 | E43 | Event reuse dependencies and clone steps are documented | Public repository file `docs/reuse-and-cloning-runbook.md` records the current isolated PoC IDs, cautions that IDs are account-specific, and lists cloning, connection/webhook rebinding, mapping, and acceptance checks. It explicitly notes that there is not yet one centralized Make configuration area. | VERIFIED (documentation artifact only) |
+
+
+| E44 | Nested phone/address IML expressions pass blueprint readback after syntax correction | Make scenario `8897639` readback on 2026-12-01 shows balanced closing delimiters in the matched-Booker phone and address conditionals; the scenario blueprint passes the structural schema validator and remains inactive. Structural validation does not evaluate IML. No runtime execution or Capsule write occurred. | VERIFIED (static readback/schema only) |
