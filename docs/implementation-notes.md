@@ -69,9 +69,20 @@
 
 - Source PDF (5 pages, 377 extracted lines) and Loom transcript (173 lines) read completely.
 - Source hierarchy and discrepancy documented in `scope-and-architecture.md`.
-- Make API smoke test and Phase 1 schema setup are verified. The inactive booking scenario now has guarded booker, project, Finance, additional-contact, and partial-failure resume paths configured. The full booking flow has not been executed and no booking records have been created.
+- Make API smoke test and Phase 1 schema setup are verified. The inactive booking scenario has guarded booker, project, Finance, additional-contact, recovery, and completion-state structures configured. Partial synthetic execution created Capsule project `6077517`; its ledger remains `Processing` / `project_created`, so the full booking flow has not completed.
 - No live WPForms Pro ingress will be claimed; synthetic payload is the approved fallback.
 - Capsule write operations created the DataTag, event tags, field definitions, board, and stage through isolated on-demand Make scenarios. Final ledger completion, runtime verification, reliability/regression work, and all clear-down behavior remain outstanding.
+
+### Execution and clear-down checkpoint - 1 December 2026
+
+- A synthetic webhook payload was received and learned. Capsule search operations returned HTTP 200. A synthetic SOW project (6077517) was created with the expected board/stage and booker; its ledger records Processing and project_created. This is partial evidence only.
+- The latest booking replay completed only the first two lookup operations. A previous run stopped with an IML error: '{object}' is not a valid array. Router selection and map-based fallback formulas remain unresolved. No further test runs are being made while the user prioritizes completing the structures.
+- Earlier synthetic retries created duplicate Alex Morgan contact records. They remain in the isolated PoC account and have not been deleted.
+- Clear-down scenario 8903428 (PoC | SOW 2027 | Post-event clear-down) is configured in the private space, on-demand and inactive. It searches SOW exhibitor-tagged people, iterates the results, provides read-only REPORT routes for eligible and next-year-excluded records, and has a separate gated APPLY route.
+- The clear-down update uses an explicit allowlist and omits Confirmed stand number, Capsule ID, Booked as, OIA membership, core contact details, tags, and unrelated event fields. The configured blank and false values are not yet proven to clear Capsule fields correctly. Search currently requests up to 100 people; pagination remains to be added before broad use.
+- Both scenario blueprints pass Make's structural schema check. This does not validate IML formulas, Capsule request semantics, route behavior, or record outcomes. Both scenarios remain inactive.
+- Remaining before the implementation is ready for controlled acceptance testing: resolve the booking mapping/route blockers, make the clear-down report/apply mode and result review straightforward, add pagination, and finish sanitized scenario export and setup notes. Runtime tests remain deferred.
+
 
 ## Decisions
 
