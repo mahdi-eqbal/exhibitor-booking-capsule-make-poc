@@ -111,3 +111,10 @@
 - Readback on 2026-12-01 confirms scenario `8897639` is inactive and valid, has 111 unique module IDs, and passes Make's structural blueprint schema validation. This is configuration validation only. No run was triggered, so phone/address semantics, fingerprint formulas, filters, and all Capsule writes remain unverified at runtime.
 - Next boundary: inspect the saved scenario config and perform a controlled isolated test plan only after explicit run authorization; keep status fields as PLANNED until execution evidence is captured.
 
+
+
+### Clear-down structural update - 1 December 2026
+
+- Scenario `8903428` was updated while remaining inactive and on-demand. Its APPLY branch now performs the allowlisted PUT and then reads the person back with `fields,tags` embedded. This adds a configured point for checking cleared values and protected data in a later controlled run.
+- Static schema validation succeeded on the saved scenario blueprint after excluding scenario-level scheduling/interface properties from the validator input. This confirms only structural conformance; no scenario run or Capsule write was triggered by this update, and field-clearing behavior remains unverified.
+- The report/apply mode is still selected by the documented literals in three router filters; REPORT remains the default.
