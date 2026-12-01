@@ -143,3 +143,9 @@
 - This is configuration evidence only. The conditions have not been evaluated against runtime bundles. Invalid payloads that fail a route filter may stop without a surfaced error; that behavior and the filter expressions remain for later authorized acceptance work.
 
 - After adding the eligibility guards, the private export `exports/booking-intake.blueprint.json` was refreshed from Make scenario `8897639`. Readback confirms the export's `flow` and `metadata` exactly match the current Make blueprint. The scenario remains inactive. This does not evaluate the guards or prove runtime behavior.
+
+### Safety-control review - 1 December 2026
+
+- Booking's route filters block writes for missing event code, non-positive/missing year, missing entry ID, missing Booker email, or more than three additional-contact items. The current blueprint has no dedicated invalid-input response/diagnostic route; a rejected payload may simply stop at a filter. Adding a response/error module requires a verified Make module schema, which is not exposed in this connection; no module identifier was guessed.
+- Clear-down remains REPORT-default. Scenario description now names filter modules 4, 5, and 6 as the three left-side mode literals that must all be changed to APPLY. The runbook records a deliberate page-by-page REPORT review before APPLY and restoration to REPORT after any future authorized operation.
+- No mode selector or error-response module was added because the available Make module catalog/schema is unavailable. No scenario was activated or run, no payload was sent, and no Capsule record was changed.
