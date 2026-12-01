@@ -31,5 +31,10 @@
 
 | E24 | Read-only booking preflight lookups are configured in the inactive scenario | Scenario `8897639` now contains Capsule API calls to query projects by `custom:1000261` submission key and people by exact email, in that order. Both use the native Capsule connection. Blueprint readback confirms scenario inactive; these modules have not been executed. No CRM records were written by this configuration change. | VERIFIED (blueprint configuration only) |
 
-No booking or clear-down behavior is yet claimed as implemented or verified.
+| E25 | Synthetic intake reached project creation, but did not complete | Make run evidence and Capsule readback show synthetic project `6077517` on board `SOW exhibitors`, stage `381591`, linked to a synthetic booker. Its ledger fields show status `Processing` and last step `project_created`. This is partial evidence only. | VERIFIED (partial synthetic execution) |
+| E26 | Current booking replay is blocked before routing completes | Latest recorded run `4ef9e9ad534a4ab19eb068aa276dd70a` completed only two operations; earlier run screenshots show Make formula/router evaluation errors, including `'{object}' is not a valid array`. Root cause remains unresolved. | VERIFIED (observed failure) |
+| E27 | Post-event clear-down scenario structure exists and is inactive | Make scenario `8903428`, `PoC | SOW 2027 | Post-event clear-down`; blueprint schema validation passed. It is on-demand and inactive, with Capsule search, iterator, two read-only report branches, and one APPLY-gated update branch. No run occurred and no Capsule records were changed by this scenario. | VERIFIED (configuration only) |
+| E28 | Both current scenario blueprints pass Make's structural schema validator | Read back scenarios `8897639` and `8903428`; validated each blueprint's `flow` and `metadata` against the Make blueprint schema on 2026-12-01. This checks structure only; it does not validate IML formulas, module payload semantics, or runtime behavior. | VERIFIED (structural schema only) |
+
+The booking and clear-down structures are configured to varying degrees. Only the specific evidence above is claimed as verified; neither scenario has passed end-to-end acceptance.
 
