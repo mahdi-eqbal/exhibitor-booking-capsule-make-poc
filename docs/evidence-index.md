@@ -68,3 +68,6 @@ The booking and clear-down structures are configured to varying degrees. Only th
 
 
 | E42 | Booker phone and billing-address writes are configured for create and matched-person paths | Make readback of booking scenario `8897639` shows modules 5 and 6 now include conditional `phoneNumbers` and Billing `addresses` operations; module 6 checks exact existing values before appending. Structural schema validation passes. Scenario remains inactive. No execution or Capsule write has verified the formulas or collection behavior. | VERIFIED (configuration/readback only) |
+
+
+| E43 | Event reuse dependencies and clone steps are documented | Public repository file `docs/reuse-and-cloning-runbook.md` records the current isolated PoC IDs, cautions that IDs are account-specific, and lists cloning, connection/webhook rebinding, mapping, and acceptance checks. It explicitly notes that there is not yet one centralized Make configuration area. | VERIFIED (documentation artifact only) |
