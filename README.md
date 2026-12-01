@@ -51,3 +51,6 @@ Both inactive scenario blueprints were read back from the project Make private s
 
 The current environment inspection confirmed access to Make organization `My Organization`, private space `My private space` (`Mahdi's space` in API listings), GitHub login `mahdi-eqbal`, and the user's Capsule trial account. The private Make space has a Capsule CRM OAuth connection with `read write` scope; a manual read-only API request succeeded. The standard team contains unrelated integrations and scenarios; they are outside this project's write scope. See `docs/implementation-notes.md` for details.
 
+## Safety-control review — 1 December 2026
+
+Booking's eligibility filters block incomplete event identity, missing Booker email, and more than three additional contacts from the configured write routes. They do not yet provide a distinct webhook rejection response or guaranteed visible diagnostic. Clear-down remains REPORT-default; its APPLY mode requires deliberate edits to filter modules 4, 5, and 6. Both scenarios remain inactive and runtime behavior is unverified.
