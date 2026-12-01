@@ -23,6 +23,10 @@ This project is an independent proof of concept for the SOW exhibitor booking an
 | 5 - Documentation, evidence, delivery | In progress | Requirements, evidence, and both saved Make blueprint snapshots are documented; setup/handover notes and final review remain. |
 | 6 - Optional extensions | Deferred | Starts only after mandatory acceptance criteria. |
 
+## Structure review checkpoint — 1 December 2026
+
+Both inactive scenario blueprints were read back from the project Make private space. The 111-module booking blueprint and 7-module clear-down blueprint pass Make's structural schema validation, and the private GitHub exports match the saved Make `flow` and `metadata`. These checks confirm configuration shape only. Runtime behavior remains unverified; no scenario was run or activated as part of this checkpoint.
+
 ## Documents
 
 - [Scope and architecture](docs/scope-and-architecture.md)
