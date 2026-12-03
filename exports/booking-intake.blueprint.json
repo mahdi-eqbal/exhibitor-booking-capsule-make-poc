@@ -18,7 +18,7 @@
         },
         "designer": {
           "x": 0,
-          "y": 3300,
+          "y": 3450,
           "name": "M001 | Receive WPForms-compatible booking payload"
         },
         "interface": [
@@ -329,7 +329,7 @@
         },
         "designer": {
           "x": 360,
-          "y": 3300,
+          "y": 3450,
           "name": "M002 | Find project by submission key"
         },
         "interface": [
@@ -445,9 +445,29 @@
                       "o": "number:greater"
                     },
                     {
-                      "a": "{{length(ifempty(1.additional_contacts[]; slice(split(\"\"; \"|\"); 0; 0)))}}",
-                      "b": "4",
-                      "o": "number:less"
+                      "a": "{{length(ifempty(1.additional_contacts[4].role; \"\"))}}",
+                      "b": "0",
+                      "o": "number:equal"
+                    },
+                    {
+                      "a": "{{length(ifempty(1.additional_contacts[4].first_name; \"\"))}}",
+                      "b": "0",
+                      "o": "number:equal"
+                    },
+                    {
+                      "a": "{{length(ifempty(1.additional_contacts[4].last_name; \"\"))}}",
+                      "b": "0",
+                      "o": "number:equal"
+                    },
+                    {
+                      "a": "{{length(ifempty(1.additional_contacts[4].email; \"\"))}}",
+                      "b": "0",
+                      "o": "number:equal"
+                    },
+                    {
+                      "a": "{{length(ifempty(1.additional_contacts[4].organisation; \"\"))}}",
+                      "b": "0",
+                      "o": "number:equal"
                     }
                   ]
                 ]
@@ -576,7 +596,7 @@
                 },
                 "designer": {
                   "x": 1000,
-                  "y": 2850,
+                  "y": 2250,
                   "name": "M003 | Find person by exact email (new submission)"
                 },
                 "interface": [
@@ -1069,7 +1089,7 @@
                         "conditions": [
                           [
                             {
-                              "a": "{{length(3.body.parties[])}}",
+                              "a": "{{ifempty(3.body.parties[1].id; 0)}}",
                               "b": "0",
                               "o": "number:equal"
                             },
@@ -1084,14 +1104,14 @@
                               "o": "number:greater"
                             },
                             {
-                              "a": "{{length(7.body.parties[])}}",
+                              "a": "{{ifempty(7.body.parties[1].id; 0)}}",
                               "b": "0",
                               "o": "number:equal"
                             }
                           ],
                           [
                             {
-                              "a": "{{length(3.body.parties[])}}",
+                              "a": "{{ifempty(3.body.parties[1].id; 0)}}",
                               "b": "0",
                               "o": "number:equal"
                             },
@@ -1106,8 +1126,13 @@
                               "o": "number:greater"
                             },
                             {
-                              "a": "{{length(7.body.parties[])}}",
-                              "b": "1",
+                              "a": "{{ifempty(7.body.parties[1].id; 0)}}",
+                              "b": "0",
+                              "o": "number:notequal"
+                            },
+                            {
+                              "a": "{{ifempty(7.body.parties[2].id; 0)}}",
+                              "b": "0",
                               "o": "number:equal"
                             }
                           ]
@@ -1116,7 +1141,7 @@
                       "mapper": {
                         "qs": [],
                         "url": "/v2/parties",
-                        "body": "{\"party\":{\"type\":\"person\",\"firstName\":\"{{escapeJSON(1.booker.first_name)}}\",\"lastName\":\"{{escapeJSON(1.booker.last_name)}}\",\"phoneNumbers\":{{if(length(ifempty(1.booker.phone; \"\")) = 0; \"[]\"; concat(\"[{\\\"type\\\":\\\"Work\\\",\\\"number\\\":\\\"\"; escapeJSON(1.booker.phone); \"\\\"}]\"))}},\"addresses\":{{if(length(ifempty(1.booker.invoice_address; \"\")) = 0; \"[]\"; concat(\"[{\\\"type\\\":\\\"Billing\\\",\\\"street\\\":\\\"\"; escapeJSON(1.booker.invoice_address); \"\\\"}]\"))}},\"emailAddresses\":[{\"type\":\"Work\",\"address\":\"{{escapeJSON(1.booker.email)}}\"}],\"organisation\":{\"name\":\"{{escapeJSON(1.booker.organisation)}}\"},\"tags\":[{\"id\":5930992},{\"id\":5930994}]}}",
+                        "body": "{\"party\":{\"type\":\"person\",\"firstName\":\"{{escapeJSON(1.booker.first_name)}}\",\"lastName\":\"{{escapeJSON(1.booker.last_name)}}\",\"phoneNumbers\":{{if(length(ifempty(1.booker.phone; \"\")) = 0; \"[]\"; decodeURL(\"%5B%7B%22type%22%3A%22Work%22%2C%22number%22%3A%22\") & escapeJSON(1.booker.phone) & decodeURL(\"%22%7D%5D\"))}},\"addresses\":{{if(length(ifempty(1.booker.invoice_address; \"\")) = 0; \"[]\"; replace(\"[{\\\"type\\\":\\\"Billing\\\",\\\"street\\\":\\\"__ADDR__\\\"}]\"; \"__ADDR__\"; escapeJSON(1.booker.invoice_address)))}},\"emailAddresses\":[{\"type\":\"Work\",\"address\":\"{{escapeJSON(1.booker.email)}}\"}],\"organisation\":{\"name\":\"{{escapeJSON(1.booker.organisation)}}\"},\"tags\":[{\"id\":5930992},{\"id\":5930994}]}}",
                         "method": "POST",
                         "headers": [
                           {
@@ -1569,7 +1594,7 @@
                       "mapper": {
                         "qs": [],
                         "url": "/v2/kases",
-                        "body": "{\"kase\":{\"party\":{\"id\":{{5.body.party.id}}},\"name\":\"{{escapeJSON(1.event_code)}} {{1.event_year}} exhibitor – {{escapeJSON(1.booking.stand_name)}}\",\"description\":\"Booking intake for {{escapeJSON(1.entry_id)}}\",\"status\":\"OPEN\",\"stage\":381591,\"owner\":{\"id\":727070},\"fields\":[{\"definition\":{\"id\":1000262},\"value\":\"{{sha256(join(add(split(\"\"; \"|\"); ifempty(1.event_code; \"\"); toString(1.event_year); ifempty(1.entry_id; \"\"); ifempty(1.booker.first_name; \"\"); ifempty(1.booker.last_name; \"\"); ifempty(1.booker.email; \"\"); ifempty(1.booker.phone; \"\"); ifempty(1.booker.capsule_id; \"\"); ifempty(1.booker.organisation; \"\"); ifempty(1.booker.booked_as; \"\"); ifempty(1.booker.invoice_address; \"\"); ifempty(1.booking.stand_name; \"\"); ifempty(1.booking.booked_stand_number; \"\"); ifempty(1.booking.width; \"\"); ifempty(1.booking.length; \"\"); ifempty(1.booking.sqm; \"\"); ifempty(1.booking.stand_type; \"\"); ifempty(1.booking.space_sub_cost; \"\"); ifempty(1.booking.shell_sub_cost; \"\"); ifempty(1.booking.amount_to_invoice; \"\"); ifempty(1.booking.oia_membership; \"\"); ifempty(1.additional_contacts[1].role; \"\"); ifempty(1.additional_contacts[1].first_name; \"\"); ifempty(1.additional_contacts[1].last_name; \"\"); ifempty(1.additional_contacts[1].email; \"\"); ifempty(1.additional_contacts[1].organisation; \"\"); ifempty(1.additional_contacts[2].role; \"\"); ifempty(1.additional_contacts[2].first_name; \"\"); ifempty(1.additional_contacts[2].last_name; \"\"); ifempty(1.additional_contacts[2].email; \"\"); ifempty(1.additional_contacts[2].organisation; \"\"); ifempty(1.additional_contacts[3].role; \"\"); ifempty(1.additional_contacts[3].first_name; \"\"); ifempty(1.additional_contacts[3].last_name; \"\"); ifempty(1.additional_contacts[3].email; \"\"); ifempty(1.additional_contacts[3].organisation; \"\")); \"|\"))}}\"},{\"definition\":{\"id\":1000261},\"value\":\"{{escapeJSON(1.event_code)}}:{{1.event_year}}:{{escapeJSON(1.entry_id)}}\"},{\"definition\":{\"id\":1000263},\"value\":\"Processing\"},{\"definition\":{\"id\":1000264},\"value\":\"project_created\"},{\"definition\":{\"id\":1000265},\"value\":\"\"}]}}",
+                        "body": "{\"kase\":{\"party\":{\"id\":{{5.body.party.id}}},\"name\":\"{{escapeJSON(1.event_code)}} {{1.event_year}} exhibitor – {{escapeJSON(1.booking.stand_name)}}\",\"description\":\"Booking intake for {{escapeJSON(1.entry_id)}}\",\"status\":\"OPEN\",\"stage\":381591,\"owner\":{\"id\":727070},\"fields\":[{\"definition\":{\"id\":1000262},\"value\":\"{{sha256(join(add(split(\"\"; \"|\"); ifempty(1.event_code; \"\"); toString(1.event_year); ifempty(1.entry_id; \"\"); ifempty(1.booker.first_name; \"\"); ifempty(1.booker.last_name; \"\"); ifempty(1.booker.email; \"\"); ifempty(1.booker.phone; \"\"); ifempty(1.booker.capsule_id; \"\"); ifempty(1.booker.organisation; \"\"); ifempty(1.booker.booked_as; \"\"); ifempty(1.booker.invoice_address; \"\"); ifempty(1.booking.stand_name; \"\"); ifempty(1.booking.booked_stand_number; \"\"); ifempty(1.booking.width; \"\"); ifempty(1.booking.length; \"\"); ifempty(1.booking.sqm; \"\"); ifempty(1.booking.stand_type; \"\"); ifempty(1.booking.space_sub_cost; \"\"); ifempty(1.booking.shell_sub_cost; \"\"); ifempty(1.booking.amount_to_invoice; \"\"); ifempty(1.booking.oia_membership; \"\"); ifempty(1.additional_contacts[1].role; \"\"); ifempty(1.additional_contacts[1].first_name; \"\"); ifempty(1.additional_contacts[1].last_name; \"\"); ifempty(1.additional_contacts[1].email; \"\"); ifempty(1.additional_contacts[1].organisation; \"\"); ifempty(1.additional_contacts[2].role; \"\"); ifempty(1.additional_contacts[2].first_name; \"\"); ifempty(1.additional_contacts[2].last_name; \"\"); ifempty(1.additional_contacts[2].email; \"\"); ifempty(1.additional_contacts[2].organisation; \"\"); ifempty(1.additional_contacts[3].role; \"\"); ifempty(1.additional_contacts[3].first_name; \"\"); ifempty(1.additional_contacts[3].last_name; \"\"); ifempty(1.additional_contacts[3].email; \"\"); ifempty(1.additional_contacts[3].organisation; \"\")); \"|\"))}}\"},{\"definition\":{\"id\":1000261},\"value\":\"{{escapeJSON(1.event_code)}}:{{1.event_year}}:{{escapeJSON(1.entry_id)}}\"},{\"definition\":{\"id\":1000263},\"value\":\"{{if(length(1.additional_contacts) = 0; \"Completed\"; \"Processing\")}}\"},{\"definition\":{\"id\":1000264},\"value\":\"{{if(length(1.additional_contacts) = 0; \"additional_contacts_completed\"; \"project_created\")}}\"},{\"definition\":{\"id\":1000265},\"value\":\"\"}]}}",
                         "method": "POST",
                         "headers": [
                           {
@@ -2109,7 +2134,7 @@
                                         "conditions": [
                                           [
                                             {
-                                              "a": "{{length(27.body.parties[])}}",
+                                              "a": "{{ifempty(27.body.parties[1].id; 0)}}",
                                               "b": "0",
                                               "o": "number:equal"
                                             }
@@ -3028,7 +3053,7 @@
                                         "conditions": [
                                           [
                                             {
-                                              "a": "{{ifempty(first(map(74.body.kase.fields[]; value; definition.id; 1000265)); \"\")}}",
+                                              "a": "{{ifempty(74.body.kase.fields[5].value; \"\")}}",
                                               "b": "",
                                               "o": "text:equal"
                                             }
@@ -3207,8 +3232,13 @@
                                         "conditions": [
                                           [
                                             {
-                                              "a": "{{length(27.body.parties[])}}",
-                                              "b": "1",
+                                              "a": "{{ifempty(27.body.parties[1].id; 0)}}",
+                                              "b": "0",
+                                              "o": "number:notequal"
+                                            },
+                                            {
+                                              "a": "{{ifempty(27.body.parties[2].id; 0)}}",
+                                              "b": "0",
                                               "o": "number:equal"
                                             }
                                           ]
@@ -3965,7 +3995,7 @@
                                         "conditions": [
                                           [
                                             {
-                                              "a": "{{ifempty(first(map(76.body.kase.fields[]; value; definition.id; 1000265)); \"\")}}",
+                                              "a": "{{ifempty(76.body.kase.fields[5].value; \"\")}}",
                                               "b": "",
                                               "o": "text:equal"
                                             }
@@ -4144,9 +4174,9 @@
                                         "conditions": [
                                           [
                                             {
-                                              "a": "{{length(27.body.parties[])}}",
-                                              "b": "1",
-                                              "o": "number:greater"
+                                              "a": "{{ifempty(27.body.parties[2].id; 0)}}",
+                                              "b": "0",
+                                              "o": "number:notequal"
                                             }
                                           ]
                                         ]
@@ -4154,7 +4184,7 @@
                                       "mapper": {
                                         "qs": [],
                                         "url": "/v2/kases/{{17.body.kase.id}}",
-                                        "body": "{\"kase\":{\"fields\":[{\"definition\":{\"id\":1000265},\"value\":\"ambiguous_additional_contact_match\"},{\"definition\":{\"id\":1000264},\"value\":\"contact_match_requires_review\"}]}}",
+                                        "body": "{\"kase\":{\"fields\":[{\"definition\":{\"id\":1000263},\"value\":\"Manual review required\"},{\"definition\":{\"id\":1000265},\"value\":\"ambiguous_additional_contact_match\"},{\"definition\":{\"id\":1000264},\"value\":\"contact_match_requires_review\"}]}}",
                                         "method": "PUT",
                                         "headers": [
                                           {
@@ -4560,7 +4590,7 @@
                                 "conditions": [
                                   [
                                     {
-                                      "a": "{{ifempty(first(map(71.body.kase.fields[]; value; definition.id; 1000265)); \"\")}}",
+                                      "a": "{{ifempty(71.body.kase.fields[5].value; \"\")}}",
                                       "b": "",
                                       "o": "text:equal"
                                     }
@@ -4751,9 +4781,9 @@
                         "conditions": [
                           [
                             {
-                              "a": "{{length(3.body.parties[])}}",
-                              "b": "1",
-                              "o": "number:equal"
+                              "a": "{{ifempty(3.body.parties[1].id; 0)}}",
+                              "b": "0",
+                              "o": "number:notequal"
                             },
                             {
                               "a": "{{ifempty(1.booker.capsule_id; toString(3.body.parties[1].id))}}",
@@ -4764,6 +4794,11 @@
                               "a": "{{length(ifempty(1.booker.organisation; \"\"))}}",
                               "b": "0",
                               "o": "number:greater"
+                            },
+                            {
+                              "a": "{{ifempty(3.body.parties[2].id; 0)}}",
+                              "b": "0",
+                              "o": "number:equal"
                             }
                           ]
                         ]
@@ -5034,7 +5069,7 @@
                       "mapper": {
                         "qs": [],
                         "url": "/v2/parties/{{3.body.parties[1].id}}",
-                        "body": "{\"party\":{\"firstName\":\"{{escapeJSON(ifempty(1.booker.first_name; 3.body.parties[1].firstName))}}\",\"lastName\":\"{{escapeJSON(ifempty(1.booker.last_name; 3.body.parties[1].lastName))}}\",\"phoneNumbers\":{{if(length(ifempty(1.booker.phone; \"\")) = 0; \"[]\"; if(length(map(3.body.parties[1].phoneNumbers[]; number; number; 1.booker.phone)) > 0; \"[]\"; concat(\"[{\\\"type\\\":\\\"Work\\\",\\\"number\\\":\\\"\"; escapeJSON(1.booker.phone); \"\\\"}]\")))}},\"addresses\":{{if(length(ifempty(1.booker.invoice_address; \"\")) = 0; \"[]\"; if(length(map(3.body.parties[1].addresses[]; street; street; 1.booker.invoice_address)) > 0; \"[]\"; concat(\"[{\\\"type\\\":\\\"Billing\\\",\\\"street\\\":\\\"\"; escapeJSON(1.booker.invoice_address); \"\\\"}]\")))}},\"fields\":[{\"definition\":{\"id\":1000255},\"value\":\"{{escapeJSON(ifempty(1.booker.booked_as; first(map(3.body.parties[1].fields[]; value; definition.id; 1000255))))}}\"},{\"definition\":{\"id\":1000237},\"value\":\"{{escapeJSON(1.booking.booked_stand_number)}}\"},{\"definition\":{\"id\":1000238},\"value\":\"{{escapeJSON(1.booking.stand_name)}}\"},{\"definition\":{\"id\":1000239},\"value\":{{1.booking.width}}},{\"definition\":{\"id\":1000240},\"value\":{{1.booking.length}}},{\"definition\":{\"id\":1000241},\"value\":{{1.booking.sqm}}},{\"definition\":{\"id\":1000242},\"value\":\"{{escapeJSON(1.booking.stand_type)}}\"},{\"definition\":{\"id\":1000243},\"value\":{{1.booking.space_sub_cost}}},{\"definition\":{\"id\":1000244},\"value\":{{1.booking.shell_sub_cost}}},{\"definition\":{\"id\":1000245},\"value\":{{1.booking.amount_to_invoice}}},{\"definition\":{\"id\":1000246},\"value\":true},{\"definition\":{\"id\":1000247},\"value\":\"{{formatDate(now; \\\"YYYY-MM-DD\\\")}}\"},{\"definition\":{\"id\":1000248},\"value\":\"{{escapeJSON(if(1.additional_contacts[1].role = \"Finance\"; ifempty(1.additional_contacts[1].first_name; 1.booker.first_name); if(1.additional_contacts[2].role = \"Finance\"; ifempty(1.additional_contacts[2].first_name; 1.booker.first_name); if(1.additional_contacts[3].role = \"Finance\"; ifempty(1.additional_contacts[3].first_name; 1.booker.first_name); 1.booker.first_name))))}}\"},{\"definition\":{\"id\":1000249},\"value\":\"{{escapeJSON(if(1.additional_contacts[1].role = \"Finance\"; ifempty(1.additional_contacts[1].last_name; 1.booker.last_name); if(1.additional_contacts[2].role = \"Finance\"; ifempty(1.additional_contacts[2].last_name; 1.booker.last_name); if(1.additional_contacts[3].role = \"Finance\"; ifempty(1.additional_contacts[3].last_name; 1.booker.last_name); 1.booker.last_name))))}}\"},{\"definition\":{\"id\":1000250},\"value\":\"{{escapeJSON(if(1.additional_contacts[1].role = \"Finance\"; ifempty(1.additional_contacts[1].email; 1.booker.email); if(1.additional_contacts[2].role = \"Finance\"; ifempty(1.additional_contacts[2].email; 1.booker.email); if(1.additional_contacts[3].role = \"Finance\"; ifempty(1.additional_contacts[3].email; 1.booker.email); 1.booker.email))))}}\"},{\"definition\":{\"id\":1000251},\"value\":\"{{escapeJSON(ifempty(1.booker.invoice_address; first(map(3.body.parties[1].fields[]; value; definition.id; 1000251))))}}\"},{\"definition\":{\"id\":1000253},\"value\":\"{{escapeJSON(ifempty(1.booking.oia_membership; first(map(3.body.parties[1].fields[]; value; definition.id; 1000253))))}}\"},{\"definition\":{\"id\":1000254},\"value\":\"{{3.body.parties[1].id}}\"}]}}",
+                        "body": "{\"party\":{\"firstName\":\"{{escapeJSON(ifempty(1.booker.first_name; 3.body.parties[1].firstName))}}\",\"lastName\":\"{{escapeJSON(ifempty(1.booker.last_name; 3.body.parties[1].lastName))}}\",\"phoneNumbers\":{{if(length(ifempty(1.booker.phone; \"\")) = 0; \"[]\"; if(ifempty(3.body.parties[1].phoneNumbers[1].number; \"\") = 1.booker.phone; \"[]\";if(ifempty(3.body.parties[1].phoneNumbers[2].number; \"\") = 1.booker.phone; \"[]\";if(ifempty(3.body.parties[1].phoneNumbers[3].number; \"\") = 1.booker.phone; \"[]\";if(ifempty(3.body.parties[1].phoneNumbers[4].number; \"\") = 1.booker.phone; \"[]\";if(ifempty(3.body.parties[1].phoneNumbers[5].number; \"\") = 1.booker.phone; \"[]\";if(ifempty(3.body.parties[1].phoneNumbers[6].number; \"\") = 1.booker.phone; \"[]\";if(ifempty(3.body.parties[1].phoneNumbers[7].number; \"\") = 1.booker.phone; \"[]\";if(ifempty(3.body.parties[1].phoneNumbers[8].number; \"\") = 1.booker.phone; \"[]\";if(ifempty(3.body.parties[1].phoneNumbers[9].number; \"\") = 1.booker.phone; \"[]\";if(ifempty(3.body.parties[1].phoneNumbers[10].number; \"\") = 1.booker.phone; \"[]\";decodeURL(\"%5B%7B%22type%22%3A%22Work%22%2C%22number%22%3A%22\") & escapeJSON(1.booker.phone) & decodeURL(\"%22%7D%5D\"))))))))))))}},\"addresses\":{{if(length(ifempty(1.booker.invoice_address; \"\")) = 0; \"[]\"; if(ifempty(3.body.parties[1].addresses[1].street; \"\") = 1.booker.invoice_address; \"[]\";if(ifempty(3.body.parties[1].addresses[2].street; \"\") = 1.booker.invoice_address; \"[]\";if(ifempty(3.body.parties[1].addresses[3].street; \"\") = 1.booker.invoice_address; \"[]\";if(ifempty(3.body.parties[1].addresses[4].street; \"\") = 1.booker.invoice_address; \"[]\";if(ifempty(3.body.parties[1].addresses[5].street; \"\") = 1.booker.invoice_address; \"[]\";if(ifempty(3.body.parties[1].addresses[6].street; \"\") = 1.booker.invoice_address; \"[]\";if(ifempty(3.body.parties[1].addresses[7].street; \"\") = 1.booker.invoice_address; \"[]\";if(ifempty(3.body.parties[1].addresses[8].street; \"\") = 1.booker.invoice_address; \"[]\";if(ifempty(3.body.parties[1].addresses[9].street; \"\") = 1.booker.invoice_address; \"[]\";if(ifempty(3.body.parties[1].addresses[10].street; \"\") = 1.booker.invoice_address; \"[]\";decodeURL(\"%5B%7B%22type%22%3A%22Billing%22%2C%22street%22%3A%22\") & escapeJSON(1.booker.invoice_address) & decodeURL(\"%22%7D%5D\"))))))))))))}},\"fields\":[{\"definition\":{\"id\":1000255},\"value\":\"{{escapeJSON(ifempty(1.booker.booked_as; first(map(3.body.people[1].fields[]; \\\"value\\\"; \\\"definition.id\\\"; 1000255))))}}\"},{\"definition\":{\"id\":1000237},\"value\":\"{{escapeJSON(1.booking.booked_stand_number)}}\"},{\"definition\":{\"id\":1000238},\"value\":\"{{escapeJSON(1.booking.stand_name)}}\"},{\"definition\":{\"id\":1000239},\"value\":{{1.booking.width}}},{\"definition\":{\"id\":1000240},\"value\":{{1.booking.length}}},{\"definition\":{\"id\":1000241},\"value\":{{1.booking.sqm}}},{\"definition\":{\"id\":1000242},\"value\":\"{{escapeJSON(1.booking.stand_type)}}\"},{\"definition\":{\"id\":1000243},\"value\":{{1.booking.space_sub_cost}}},{\"definition\":{\"id\":1000244},\"value\":{{1.booking.shell_sub_cost}}},{\"definition\":{\"id\":1000245},\"value\":{{1.booking.amount_to_invoice}}},{\"definition\":{\"id\":1000246},\"value\":true},{\"definition\":{\"id\":1000247},\"value\":\"{{formatDate(now; \\\"YYYY-MM-DD\\\")}}\"},{\"definition\":{\"id\":1000248},\"value\":\"{{escapeJSON(if(1.additional_contacts[1].role = \"Finance\"; ifempty(1.additional_contacts[1].first_name; 1.booker.first_name); if(1.additional_contacts[2].role = \"Finance\"; ifempty(1.additional_contacts[2].first_name; 1.booker.first_name); if(1.additional_contacts[3].role = \"Finance\"; ifempty(1.additional_contacts[3].first_name; 1.booker.first_name); 1.booker.first_name))))}}\"},{\"definition\":{\"id\":1000249},\"value\":\"{{escapeJSON(if(1.additional_contacts[1].role = \"Finance\"; ifempty(1.additional_contacts[1].last_name; 1.booker.last_name); if(1.additional_contacts[2].role = \"Finance\"; ifempty(1.additional_contacts[2].last_name; 1.booker.last_name); if(1.additional_contacts[3].role = \"Finance\"; ifempty(1.additional_contacts[3].last_name; 1.booker.last_name); 1.booker.last_name))))}}\"},{\"definition\":{\"id\":1000250},\"value\":\"{{escapeJSON(if(1.additional_contacts[1].role = \"Finance\"; ifempty(1.additional_contacts[1].email; 1.booker.email); if(1.additional_contacts[2].role = \"Finance\"; ifempty(1.additional_contacts[2].email; 1.booker.email); if(1.additional_contacts[3].role = \"Finance\"; ifempty(1.additional_contacts[3].email; 1.booker.email); 1.booker.email))))}}\"},{\"definition\":{\"id\":1000251},\"value\":\"{{escapeJSON(ifempty(1.booker.invoice_address; first(map(3.body.people[1].fields[]; \\\"value\\\"; \\\"definition.id\\\"; 1000251))))}}\"},{\"definition\":{\"id\":1000253},\"value\":\"{{escapeJSON(ifempty(1.booking.oia_membership; first(map(3.body.people[1].fields[]; \\\"value\\\"; \\\"definition.id\\\"; 1000253))))}}\"},{\"definition\":{\"id\":1000254},\"value\":\"{{3.body.parties[1].id}}\"}]}}",
                         "method": "PUT",
                         "headers": [
                           {
@@ -5326,7 +5361,7 @@
                               "mapper": {
                                 "qs": [],
                                 "url": "/v2/kases",
-                                "body": "{\"kase\":{\"party\":{\"id\":{{3.body.parties[1].id}}},\"name\":\"{{escapeJSON(1.event_code)}} {{1.event_year}} exhibitor – {{escapeJSON(1.booking.stand_name)}}\",\"description\":\"Booking intake for {{escapeJSON(1.entry_id)}}\",\"status\":\"OPEN\",\"stage\":381591,\"owner\":{\"id\":727070},\"fields\":[{\"definition\":{\"id\":1000262},\"value\":\"{{sha256(join(add(split(\"\"; \"|\"); ifempty(1.event_code; \"\"); toString(1.event_year); ifempty(1.entry_id; \"\"); ifempty(1.booker.first_name; \"\"); ifempty(1.booker.last_name; \"\"); ifempty(1.booker.email; \"\"); ifempty(1.booker.phone; \"\"); ifempty(1.booker.capsule_id; \"\"); ifempty(1.booker.organisation; \"\"); ifempty(1.booker.booked_as; \"\"); ifempty(1.booker.invoice_address; \"\"); ifempty(1.booking.stand_name; \"\"); ifempty(1.booking.booked_stand_number; \"\"); ifempty(1.booking.width; \"\"); ifempty(1.booking.length; \"\"); ifempty(1.booking.sqm; \"\"); ifempty(1.booking.stand_type; \"\"); ifempty(1.booking.space_sub_cost; \"\"); ifempty(1.booking.shell_sub_cost; \"\"); ifempty(1.booking.amount_to_invoice; \"\"); ifempty(1.booking.oia_membership; \"\"); ifempty(1.additional_contacts[1].role; \"\"); ifempty(1.additional_contacts[1].first_name; \"\"); ifempty(1.additional_contacts[1].last_name; \"\"); ifempty(1.additional_contacts[1].email; \"\"); ifempty(1.additional_contacts[1].organisation; \"\"); ifempty(1.additional_contacts[2].role; \"\"); ifempty(1.additional_contacts[2].first_name; \"\"); ifempty(1.additional_contacts[2].last_name; \"\"); ifempty(1.additional_contacts[2].email; \"\"); ifempty(1.additional_contacts[2].organisation; \"\"); ifempty(1.additional_contacts[3].role; \"\"); ifempty(1.additional_contacts[3].first_name; \"\"); ifempty(1.additional_contacts[3].last_name; \"\"); ifempty(1.additional_contacts[3].email; \"\"); ifempty(1.additional_contacts[3].organisation; \"\")); \"|\"))}}\"},{\"definition\":{\"id\":1000261},\"value\":\"{{escapeJSON(1.event_code)}}:{{1.event_year}}:{{escapeJSON(1.entry_id)}}\"},{\"definition\":{\"id\":1000263},\"value\":\"Processing\"},{\"definition\":{\"id\":1000264},\"value\":\"project_created\"},{\"definition\":{\"id\":1000265},\"value\":\"\"}]}}",
+                                "body": "{\"kase\":{\"party\":{\"id\":{{3.body.parties[1].id}}},\"name\":\"{{escapeJSON(1.event_code)}} {{1.event_year}} exhibitor – {{escapeJSON(1.booking.stand_name)}}\",\"description\":\"Booking intake for {{escapeJSON(1.entry_id)}}\",\"status\":\"OPEN\",\"stage\":381591,\"owner\":{\"id\":727070},\"fields\":[{\"definition\":{\"id\":1000262},\"value\":\"{{sha256(join(add(split(\"\"; \"|\"); ifempty(1.event_code; \"\"); toString(1.event_year); ifempty(1.entry_id; \"\"); ifempty(1.booker.first_name; \"\"); ifempty(1.booker.last_name; \"\"); ifempty(1.booker.email; \"\"); ifempty(1.booker.phone; \"\"); ifempty(1.booker.capsule_id; \"\"); ifempty(1.booker.organisation; \"\"); ifempty(1.booker.booked_as; \"\"); ifempty(1.booker.invoice_address; \"\"); ifempty(1.booking.stand_name; \"\"); ifempty(1.booking.booked_stand_number; \"\"); ifempty(1.booking.width; \"\"); ifempty(1.booking.length; \"\"); ifempty(1.booking.sqm; \"\"); ifempty(1.booking.stand_type; \"\"); ifempty(1.booking.space_sub_cost; \"\"); ifempty(1.booking.shell_sub_cost; \"\"); ifempty(1.booking.amount_to_invoice; \"\"); ifempty(1.booking.oia_membership; \"\"); ifempty(1.additional_contacts[1].role; \"\"); ifempty(1.additional_contacts[1].first_name; \"\"); ifempty(1.additional_contacts[1].last_name; \"\"); ifempty(1.additional_contacts[1].email; \"\"); ifempty(1.additional_contacts[1].organisation; \"\"); ifempty(1.additional_contacts[2].role; \"\"); ifempty(1.additional_contacts[2].first_name; \"\"); ifempty(1.additional_contacts[2].last_name; \"\"); ifempty(1.additional_contacts[2].email; \"\"); ifempty(1.additional_contacts[2].organisation; \"\"); ifempty(1.additional_contacts[3].role; \"\"); ifempty(1.additional_contacts[3].first_name; \"\"); ifempty(1.additional_contacts[3].last_name; \"\"); ifempty(1.additional_contacts[3].email; \"\"); ifempty(1.additional_contacts[3].organisation; \"\")); \"|\"))}}\"},{\"definition\":{\"id\":1000261},\"value\":\"{{escapeJSON(1.event_code)}}:{{1.event_year}}:{{escapeJSON(1.entry_id)}}\"},{\"definition\":{\"id\":1000263},\"value\":\"{{if(length(1.additional_contacts) = 0; \"Completed\"; \"Processing\")}}\"},{\"definition\":{\"id\":1000264},\"value\":\"{{if(length(1.additional_contacts) = 0; \"additional_contacts_completed\"; \"project_created\")}}\"},{\"definition\":{\"id\":1000265},\"value\":\"\"}]}}",
                                 "method": "POST",
                                 "headers": [
                                   {
@@ -5866,7 +5901,7 @@
                                                 "conditions": [
                                                   [
                                                     {
-                                                      "a": "{{length(26.body.parties[])}}",
+                                                      "a": "{{ifempty(26.body.parties[1].id; 0)}}",
                                                       "b": "0",
                                                       "o": "number:equal"
                                                     }
@@ -6802,7 +6837,7 @@
                                                 "conditions": [
                                                   [
                                                     {
-                                                      "a": "{{ifempty(first(map(67.body.kase.fields[]; value; definition.id; 1000265)); \"\")}}",
+                                                      "a": "{{ifempty(67.body.kase.fields[5].value; \"\")}}",
                                                       "b": "",
                                                       "o": "text:equal"
                                                     }
@@ -6981,8 +7016,13 @@
                                                 "conditions": [
                                                   [
                                                     {
-                                                      "a": "{{length(26.body.parties[])}}",
-                                                      "b": "1",
+                                                      "a": "{{ifempty(26.body.parties[1].id; 0)}}",
+                                                      "b": "0",
+                                                      "o": "number:notequal"
+                                                    },
+                                                    {
+                                                      "a": "{{ifempty(26.body.parties[2].id; 0)}}",
+                                                      "b": "0",
                                                       "o": "number:equal"
                                                     }
                                                   ]
@@ -7739,7 +7779,7 @@
                                                 "conditions": [
                                                   [
                                                     {
-                                                      "a": "{{ifempty(first(map(69.body.kase.fields[]; value; definition.id; 1000265)); \"\")}}",
+                                                      "a": "{{ifempty(69.body.kase.fields[5].value; \"\")}}",
                                                       "b": "",
                                                       "o": "text:equal"
                                                     }
@@ -7918,9 +7958,9 @@
                                                 "conditions": [
                                                   [
                                                     {
-                                                      "a": "{{length(26.body.parties[])}}",
-                                                      "b": "1",
-                                                      "o": "number:greater"
+                                                      "a": "{{ifempty(26.body.parties[2].id; 0)}}",
+                                                      "b": "0",
+                                                      "o": "number:notequal"
                                                     }
                                                   ]
                                                 ]
@@ -7928,7 +7968,7 @@
                                               "mapper": {
                                                 "qs": [],
                                                 "url": "/v2/kases/{{18.body.kase.id}}",
-                                                "body": "{\"kase\":{\"fields\":[{\"definition\":{\"id\":1000265},\"value\":\"ambiguous_additional_contact_match\"},{\"definition\":{\"id\":1000264},\"value\":\"contact_match_requires_review\"}]}}",
+                                                "body": "{\"kase\":{\"fields\":[{\"definition\":{\"id\":1000263},\"value\":\"Manual review required\"},{\"definition\":{\"id\":1000265},\"value\":\"ambiguous_additional_contact_match\"},{\"definition\":{\"id\":1000264},\"value\":\"contact_match_requires_review\"}]}}",
                                                 "method": "PUT",
                                                 "headers": [
                                                   {
@@ -8334,7 +8374,7 @@
                                         "conditions": [
                                           [
                                             {
-                                              "a": "{{ifempty(first(map(64.body.kase.fields[]; value; definition.id; 1000265)); \"\")}}",
+                                              "a": "{{ifempty(64.body.kase.fields[5].value; \"\")}}",
                                               "b": "",
                                               "o": "text:equal"
                                             }
@@ -8530,8 +8570,13 @@
                                       "o": "number:equal"
                                     },
                                     {
-                                      "a": "{{length(7.body.parties[])}}",
-                                      "b": "1",
+                                      "a": "{{ifempty(7.body.parties[1].id; 0)}}",
+                                      "b": "0",
+                                      "o": "number:notequal"
+                                    },
+                                    {
+                                      "a": "{{ifempty(7.body.parties[2].id; 0)}}",
+                                      "b": "0",
                                       "o": "number:equal"
                                     }
                                   ]
@@ -8813,7 +8858,7 @@
                               "mapper": {
                                 "qs": [],
                                 "url": "/v2/kases",
-                                "body": "{\"kase\":{\"party\":{\"id\":{{3.body.parties[1].id}}},\"name\":\"{{escapeJSON(1.event_code)}} {{1.event_year}} exhibitor – {{escapeJSON(1.booking.stand_name)}}\",\"description\":\"Booking intake for {{escapeJSON(1.entry_id)}}\",\"status\":\"OPEN\",\"stage\":381591,\"owner\":{\"id\":727070},\"fields\":[{\"definition\":{\"id\":1000262},\"value\":\"{{sha256(join(add(split(\"\"; \"|\"); ifempty(1.event_code; \"\"); toString(1.event_year); ifempty(1.entry_id; \"\"); ifempty(1.booker.first_name; \"\"); ifempty(1.booker.last_name; \"\"); ifempty(1.booker.email; \"\"); ifempty(1.booker.phone; \"\"); ifempty(1.booker.capsule_id; \"\"); ifempty(1.booker.organisation; \"\"); ifempty(1.booker.booked_as; \"\"); ifempty(1.booker.invoice_address; \"\"); ifempty(1.booking.stand_name; \"\"); ifempty(1.booking.booked_stand_number; \"\"); ifempty(1.booking.width; \"\"); ifempty(1.booking.length; \"\"); ifempty(1.booking.sqm; \"\"); ifempty(1.booking.stand_type; \"\"); ifempty(1.booking.space_sub_cost; \"\"); ifempty(1.booking.shell_sub_cost; \"\"); ifempty(1.booking.amount_to_invoice; \"\"); ifempty(1.booking.oia_membership; \"\"); ifempty(1.additional_contacts[1].role; \"\"); ifempty(1.additional_contacts[1].first_name; \"\"); ifempty(1.additional_contacts[1].last_name; \"\"); ifempty(1.additional_contacts[1].email; \"\"); ifempty(1.additional_contacts[1].organisation; \"\"); ifempty(1.additional_contacts[2].role; \"\"); ifempty(1.additional_contacts[2].first_name; \"\"); ifempty(1.additional_contacts[2].last_name; \"\"); ifempty(1.additional_contacts[2].email; \"\"); ifempty(1.additional_contacts[2].organisation; \"\"); ifempty(1.additional_contacts[3].role; \"\"); ifempty(1.additional_contacts[3].first_name; \"\"); ifempty(1.additional_contacts[3].last_name; \"\"); ifempty(1.additional_contacts[3].email; \"\"); ifempty(1.additional_contacts[3].organisation; \"\")); \"|\"))}}\"},{\"definition\":{\"id\":1000261},\"value\":\"{{escapeJSON(1.event_code)}}:{{1.event_year}}:{{escapeJSON(1.entry_id)}}\"},{\"definition\":{\"id\":1000263},\"value\":\"Processing\"},{\"definition\":{\"id\":1000264},\"value\":\"project_created\"},{\"definition\":{\"id\":1000265},\"value\":\"\"}]}}",
+                                "body": "{\"kase\":{\"party\":{\"id\":{{3.body.parties[1].id}}},\"name\":\"{{escapeJSON(1.event_code)}} {{1.event_year}} exhibitor – {{escapeJSON(1.booking.stand_name)}}\",\"description\":\"Booking intake for {{escapeJSON(1.entry_id)}}\",\"status\":\"OPEN\",\"stage\":381591,\"owner\":{\"id\":727070},\"fields\":[{\"definition\":{\"id\":1000262},\"value\":\"{{sha256(join(add(split(\"\"; \"|\"); ifempty(1.event_code; \"\"); toString(1.event_year); ifempty(1.entry_id; \"\"); ifempty(1.booker.first_name; \"\"); ifempty(1.booker.last_name; \"\"); ifempty(1.booker.email; \"\"); ifempty(1.booker.phone; \"\"); ifempty(1.booker.capsule_id; \"\"); ifempty(1.booker.organisation; \"\"); ifempty(1.booker.booked_as; \"\"); ifempty(1.booker.invoice_address; \"\"); ifempty(1.booking.stand_name; \"\"); ifempty(1.booking.booked_stand_number; \"\"); ifempty(1.booking.width; \"\"); ifempty(1.booking.length; \"\"); ifempty(1.booking.sqm; \"\"); ifempty(1.booking.stand_type; \"\"); ifempty(1.booking.space_sub_cost; \"\"); ifempty(1.booking.shell_sub_cost; \"\"); ifempty(1.booking.amount_to_invoice; \"\"); ifempty(1.booking.oia_membership; \"\"); ifempty(1.additional_contacts[1].role; \"\"); ifempty(1.additional_contacts[1].first_name; \"\"); ifempty(1.additional_contacts[1].last_name; \"\"); ifempty(1.additional_contacts[1].email; \"\"); ifempty(1.additional_contacts[1].organisation; \"\"); ifempty(1.additional_contacts[2].role; \"\"); ifempty(1.additional_contacts[2].first_name; \"\"); ifempty(1.additional_contacts[2].last_name; \"\"); ifempty(1.additional_contacts[2].email; \"\"); ifempty(1.additional_contacts[2].organisation; \"\"); ifempty(1.additional_contacts[3].role; \"\"); ifempty(1.additional_contacts[3].first_name; \"\"); ifempty(1.additional_contacts[3].last_name; \"\"); ifempty(1.additional_contacts[3].email; \"\"); ifempty(1.additional_contacts[3].organisation; \"\")); \"|\"))}}\"},{\"definition\":{\"id\":1000261},\"value\":\"{{escapeJSON(1.event_code)}}:{{1.event_year}}:{{escapeJSON(1.entry_id)}}\"},{\"definition\":{\"id\":1000263},\"value\":\"{{if(length(1.additional_contacts) = 0; \"Completed\"; \"Processing\")}}\"},{\"definition\":{\"id\":1000264},\"value\":\"{{if(length(1.additional_contacts) = 0; \"additional_contacts_completed\"; \"project_created\")}}\"},{\"definition\":{\"id\":1000265},\"value\":\"\"}]}}",
                                 "method": "POST",
                                 "headers": [
                                   {
@@ -9353,7 +9398,7 @@
                                                 "conditions": [
                                                   [
                                                     {
-                                                      "a": "{{length(28.body.parties[])}}",
+                                                      "a": "{{ifempty(28.body.parties[1].id; 0)}}",
                                                       "b": "0",
                                                       "o": "number:equal"
                                                     }
@@ -10272,7 +10317,7 @@
                                                 "conditions": [
                                                   [
                                                     {
-                                                      "a": "{{ifempty(first(map(81.body.kase.fields[]; value; definition.id; 1000265)); \"\")}}",
+                                                      "a": "{{ifempty(81.body.kase.fields[5].value; \"\")}}",
                                                       "b": "",
                                                       "o": "text:equal"
                                                     }
@@ -10451,8 +10496,13 @@
                                                 "conditions": [
                                                   [
                                                     {
-                                                      "a": "{{length(28.body.parties[])}}",
-                                                      "b": "1",
+                                                      "a": "{{ifempty(28.body.parties[1].id; 0)}}",
+                                                      "b": "0",
+                                                      "o": "number:notequal"
+                                                    },
+                                                    {
+                                                      "a": "{{ifempty(28.body.parties[2].id; 0)}}",
+                                                      "b": "0",
                                                       "o": "number:equal"
                                                     }
                                                   ]
@@ -11209,7 +11259,7 @@
                                                 "conditions": [
                                                   [
                                                     {
-                                                      "a": "{{ifempty(first(map(83.body.kase.fields[]; value; definition.id; 1000265)); \"\")}}",
+                                                      "a": "{{ifempty(83.body.kase.fields[5].value; \"\")}}",
                                                       "b": "",
                                                       "o": "text:equal"
                                                     }
@@ -11388,9 +11438,9 @@
                                                 "conditions": [
                                                   [
                                                     {
-                                                      "a": "{{length(28.body.parties[])}}",
-                                                      "b": "1",
-                                                      "o": "number:greater"
+                                                      "a": "{{ifempty(28.body.parties[2].id; 0)}}",
+                                                      "b": "0",
+                                                      "o": "number:notequal"
                                                     }
                                                   ]
                                                 ]
@@ -11398,7 +11448,7 @@
                                               "mapper": {
                                                 "qs": [],
                                                 "url": "/v2/kases/{{19.body.kase.id}}",
-                                                "body": "{\"kase\":{\"fields\":[{\"definition\":{\"id\":1000265},\"value\":\"ambiguous_additional_contact_match\"},{\"definition\":{\"id\":1000264},\"value\":\"contact_match_requires_review\"}]}}",
+                                                "body": "{\"kase\":{\"fields\":[{\"definition\":{\"id\":1000263},\"value\":\"Manual review required\"},{\"definition\":{\"id\":1000265},\"value\":\"ambiguous_additional_contact_match\"},{\"definition\":{\"id\":1000264},\"value\":\"contact_match_requires_review\"}]}}",
                                                 "method": "PUT",
                                                 "headers": [
                                                   {
@@ -11804,7 +11854,7 @@
                                         "conditions": [
                                           [
                                             {
-                                              "a": "{{ifempty(first(map(78.body.kase.fields[]; value; definition.id; 1000265)); \"\")}}",
+                                              "a": "{{ifempty(78.body.kase.fields[5].value; \"\")}}",
                                               "b": "",
                                               "o": "text:equal"
                                             }
@@ -12000,7 +12050,7 @@
                                       "o": "number:equal"
                                     },
                                     {
-                                      "a": "{{length(7.body.parties[])}}",
+                                      "a": "{{ifempty(7.body.parties[1].id; 0)}}",
                                       "b": "0",
                                       "o": "number:equal"
                                     }
@@ -12473,7 +12523,7 @@
                               "mapper": {
                                 "qs": [],
                                 "url": "/v2/kases",
-                                "body": "{\"kase\":{\"party\":{\"id\":{{3.body.parties[1].id}}},\"name\":\"{{escapeJSON(1.event_code)}} {{1.event_year}} exhibitor – {{escapeJSON(1.booking.stand_name)}}\",\"description\":\"Booking intake for {{escapeJSON(1.entry_id)}}\",\"status\":\"OPEN\",\"stage\":381591,\"owner\":{\"id\":727070},\"fields\":[{\"definition\":{\"id\":1000262},\"value\":\"{{sha256(join(add(split(\"\"; \"|\"); ifempty(1.event_code; \"\"); toString(1.event_year); ifempty(1.entry_id; \"\"); ifempty(1.booker.first_name; \"\"); ifempty(1.booker.last_name; \"\"); ifempty(1.booker.email; \"\"); ifempty(1.booker.phone; \"\"); ifempty(1.booker.capsule_id; \"\"); ifempty(1.booker.organisation; \"\"); ifempty(1.booker.booked_as; \"\"); ifempty(1.booker.invoice_address; \"\"); ifempty(1.booking.stand_name; \"\"); ifempty(1.booking.booked_stand_number; \"\"); ifempty(1.booking.width; \"\"); ifempty(1.booking.length; \"\"); ifempty(1.booking.sqm; \"\"); ifempty(1.booking.stand_type; \"\"); ifempty(1.booking.space_sub_cost; \"\"); ifempty(1.booking.shell_sub_cost; \"\"); ifempty(1.booking.amount_to_invoice; \"\"); ifempty(1.booking.oia_membership; \"\"); ifempty(1.additional_contacts[1].role; \"\"); ifempty(1.additional_contacts[1].first_name; \"\"); ifempty(1.additional_contacts[1].last_name; \"\"); ifempty(1.additional_contacts[1].email; \"\"); ifempty(1.additional_contacts[1].organisation; \"\"); ifempty(1.additional_contacts[2].role; \"\"); ifempty(1.additional_contacts[2].first_name; \"\"); ifempty(1.additional_contacts[2].last_name; \"\"); ifempty(1.additional_contacts[2].email; \"\"); ifempty(1.additional_contacts[2].organisation; \"\"); ifempty(1.additional_contacts[3].role; \"\"); ifempty(1.additional_contacts[3].first_name; \"\"); ifempty(1.additional_contacts[3].last_name; \"\"); ifempty(1.additional_contacts[3].email; \"\"); ifempty(1.additional_contacts[3].organisation; \"\")); \"|\"))}}\"},{\"definition\":{\"id\":1000261},\"value\":\"{{escapeJSON(1.event_code)}}:{{1.event_year}}:{{escapeJSON(1.entry_id)}}\"},{\"definition\":{\"id\":1000263},\"value\":\"Processing\"},{\"definition\":{\"id\":1000264},\"value\":\"project_created\"},{\"definition\":{\"id\":1000265},\"value\":\"\"}]}}",
+                                "body": "{\"kase\":{\"party\":{\"id\":{{3.body.parties[1].id}}},\"name\":\"{{escapeJSON(1.event_code)}} {{1.event_year}} exhibitor – {{escapeJSON(1.booking.stand_name)}}\",\"description\":\"Booking intake for {{escapeJSON(1.entry_id)}}\",\"status\":\"OPEN\",\"stage\":381591,\"owner\":{\"id\":727070},\"fields\":[{\"definition\":{\"id\":1000262},\"value\":\"{{sha256(join(add(split(\"\"; \"|\"); ifempty(1.event_code; \"\"); toString(1.event_year); ifempty(1.entry_id; \"\"); ifempty(1.booker.first_name; \"\"); ifempty(1.booker.last_name; \"\"); ifempty(1.booker.email; \"\"); ifempty(1.booker.phone; \"\"); ifempty(1.booker.capsule_id; \"\"); ifempty(1.booker.organisation; \"\"); ifempty(1.booker.booked_as; \"\"); ifempty(1.booker.invoice_address; \"\"); ifempty(1.booking.stand_name; \"\"); ifempty(1.booking.booked_stand_number; \"\"); ifempty(1.booking.width; \"\"); ifempty(1.booking.length; \"\"); ifempty(1.booking.sqm; \"\"); ifempty(1.booking.stand_type; \"\"); ifempty(1.booking.space_sub_cost; \"\"); ifempty(1.booking.shell_sub_cost; \"\"); ifempty(1.booking.amount_to_invoice; \"\"); ifempty(1.booking.oia_membership; \"\"); ifempty(1.additional_contacts[1].role; \"\"); ifempty(1.additional_contacts[1].first_name; \"\"); ifempty(1.additional_contacts[1].last_name; \"\"); ifempty(1.additional_contacts[1].email; \"\"); ifempty(1.additional_contacts[1].organisation; \"\"); ifempty(1.additional_contacts[2].role; \"\"); ifempty(1.additional_contacts[2].first_name; \"\"); ifempty(1.additional_contacts[2].last_name; \"\"); ifempty(1.additional_contacts[2].email; \"\"); ifempty(1.additional_contacts[2].organisation; \"\"); ifempty(1.additional_contacts[3].role; \"\"); ifempty(1.additional_contacts[3].first_name; \"\"); ifempty(1.additional_contacts[3].last_name; \"\"); ifempty(1.additional_contacts[3].email; \"\"); ifempty(1.additional_contacts[3].organisation; \"\")); \"|\"))}}\"},{\"definition\":{\"id\":1000261},\"value\":\"{{escapeJSON(1.event_code)}}:{{1.event_year}}:{{escapeJSON(1.entry_id)}}\"},{\"definition\":{\"id\":1000263},\"value\":\"{{if(length(1.additional_contacts) = 0; \"Completed\"; \"Processing\")}}\"},{\"definition\":{\"id\":1000264},\"value\":\"{{if(length(1.additional_contacts) = 0; \"additional_contacts_completed\"; \"project_created\")}}\"},{\"definition\":{\"id\":1000265},\"value\":\"\"}]}}",
                                 "method": "POST",
                                 "headers": [
                                   {
@@ -13013,7 +13063,7 @@
                                                 "conditions": [
                                                   [
                                                     {
-                                                      "a": "{{length(29.body.parties[])}}",
+                                                      "a": "{{ifempty(29.body.parties[1].id; 0)}}",
                                                       "b": "0",
                                                       "o": "number:equal"
                                                     }
@@ -13932,7 +13982,7 @@
                                                 "conditions": [
                                                   [
                                                     {
-                                                      "a": "{{ifempty(first(map(88.body.kase.fields[]; value; definition.id; 1000265)); \"\")}}",
+                                                      "a": "{{ifempty(88.body.kase.fields[5].value; \"\")}}",
                                                       "b": "",
                                                       "o": "text:equal"
                                                     }
@@ -14111,8 +14161,13 @@
                                                 "conditions": [
                                                   [
                                                     {
-                                                      "a": "{{length(29.body.parties[])}}",
-                                                      "b": "1",
+                                                      "a": "{{ifempty(29.body.parties[1].id; 0)}}",
+                                                      "b": "0",
+                                                      "o": "number:notequal"
+                                                    },
+                                                    {
+                                                      "a": "{{ifempty(29.body.parties[2].id; 0)}}",
+                                                      "b": "0",
                                                       "o": "number:equal"
                                                     }
                                                   ]
@@ -14869,7 +14924,7 @@
                                                 "conditions": [
                                                   [
                                                     {
-                                                      "a": "{{ifempty(first(map(90.body.kase.fields[]; value; definition.id; 1000265)); \"\")}}",
+                                                      "a": "{{ifempty(90.body.kase.fields[5].value; \"\")}}",
                                                       "b": "",
                                                       "o": "text:equal"
                                                     }
@@ -15048,9 +15103,9 @@
                                                 "conditions": [
                                                   [
                                                     {
-                                                      "a": "{{length(29.body.parties[])}}",
-                                                      "b": "1",
-                                                      "o": "number:greater"
+                                                      "a": "{{ifempty(29.body.parties[2].id; 0)}}",
+                                                      "b": "0",
+                                                      "o": "number:notequal"
                                                     }
                                                   ]
                                                 ]
@@ -15058,7 +15113,7 @@
                                               "mapper": {
                                                 "qs": [],
                                                 "url": "/v2/kases/{{20.body.kase.id}}",
-                                                "body": "{\"kase\":{\"fields\":[{\"definition\":{\"id\":1000265},\"value\":\"ambiguous_additional_contact_match\"},{\"definition\":{\"id\":1000264},\"value\":\"contact_match_requires_review\"}]}}",
+                                                "body": "{\"kase\":{\"fields\":[{\"definition\":{\"id\":1000263},\"value\":\"Manual review required\"},{\"definition\":{\"id\":1000265},\"value\":\"ambiguous_additional_contact_match\"},{\"definition\":{\"id\":1000264},\"value\":\"contact_match_requires_review\"}]}}",
                                                 "method": "PUT",
                                                 "headers": [
                                                   {
@@ -15464,7 +15519,7 @@
                                         "conditions": [
                                           [
                                             {
-                                              "a": "{{ifempty(first(map(85.body.kase.fields[]; value; definition.id; 1000265)); \"\")}}",
+                                              "a": "{{ifempty(85.body.kase.fields[5].value; \"\")}}",
                                               "b": "",
                                               "o": "text:equal"
                                             }
@@ -15654,6 +15709,9 @@
                           "y": 2850,
                           "name": "M008 | Route organisation handling"
                         }
+                      },
+                      "parameters": {
+                        "else": 0
                       }
                     }
                   ]
@@ -15719,9 +15777,29 @@
                       "o": "number:greater"
                     },
                     {
-                      "a": "{{length(ifempty(1.additional_contacts[]; slice(split(\"\"; \"|\"); 0; 0)))}}",
-                      "b": "4",
-                      "o": "number:less"
+                      "a": "{{length(ifempty(1.additional_contacts[4].role; \"\"))}}",
+                      "b": "0",
+                      "o": "number:equal"
+                    },
+                    {
+                      "a": "{{length(ifempty(1.additional_contacts[4].first_name; \"\"))}}",
+                      "b": "0",
+                      "o": "number:equal"
+                    },
+                    {
+                      "a": "{{length(ifempty(1.additional_contacts[4].last_name; \"\"))}}",
+                      "b": "0",
+                      "o": "number:equal"
+                    },
+                    {
+                      "a": "{{length(ifempty(1.additional_contacts[4].email; \"\"))}}",
+                      "b": "0",
+                      "o": "number:equal"
+                    },
+                    {
+                      "a": "{{length(ifempty(1.additional_contacts[4].organisation; \"\"))}}",
+                      "b": "0",
+                      "o": "number:equal"
                     }
                   ]
                 ]
@@ -15729,7 +15807,7 @@
               "mapper": {
                 "qs": [],
                 "url": "/v2/kases/{{2.body.kases[1].id}}",
-                "body": "{\"kase\":{\"fields\":[{\"definition\":{\"id\":1000265},\"value\":\"\"}]}}",
+                "body": "{\"kase\":{\"fields\":[{\"definition\":{\"id\":1000263},\"value\":\"{{if(length(1.additional_contacts) = 0; \"Completed\"; \"Processing\")}}\"},{\"definition\":{\"id\":1000264},\"value\":\"{{if(length(1.additional_contacts) = 0; \"additional_contacts_completed\"; \"project_created\")}}\"},{\"definition\":{\"id\":1000265},\"value\":\"\"}]}}",
                 "method": "PUT",
                 "headers": [
                   {
@@ -15845,7 +15923,7 @@
                 },
                 "designer": {
                   "x": 1000,
-                  "y": 3150,
+                  "y": 5550,
                   "name": "M092 | Update project ledger (resume)"
                 },
                 "interface": [
@@ -16269,7 +16347,7 @@
                                 "conditions": [
                                   [
                                     {
-                                      "a": "{{length(52.body.parties[])}}",
+                                      "a": "{{ifempty(52.body.parties[1].id; 0)}}",
                                       "b": "0",
                                       "o": "number:equal"
                                     }
@@ -17000,9 +17078,24 @@
                                         "conditions": [
                                           [
                                             {
-                                              "a": "{{length(map(55.body.parties[]; id; id; 54.body.party.id))}}",
-                                              "b": "0",
-                                              "o": "number:equal"
+                                              "a": "{{ifempty(55.body.parties[1].id; 0)}}",
+                                              "b": "{{54.body.party.id}}",
+                                              "o": "number:notequal"
+                                            },
+                                            {
+                                              "a": "{{ifempty(55.body.parties[2].id; 0)}}",
+                                              "b": "{{54.body.party.id}}",
+                                              "o": "number:notequal"
+                                            },
+                                            {
+                                              "a": "{{ifempty(55.body.parties[3].id; 0)}}",
+                                              "b": "{{54.body.party.id}}",
+                                              "o": "number:notequal"
+                                            },
+                                            {
+                                              "a": "{{ifempty(55.body.parties[4].id; 0)}}",
+                                              "b": "{{54.body.party.id}}",
+                                              "o": "number:notequal"
                                             }
                                           ]
                                         ]
@@ -17483,7 +17576,7 @@
                                         "conditions": [
                                           [
                                             {
-                                              "a": "{{ifempty(first(map(97.body.kase.fields[]; value; definition.id; 1000265)); \"\")}}",
+                                              "a": "{{ifempty(97.body.kase.fields[5].value; \"\")}}",
                                               "b": "",
                                               "o": "text:equal"
                                             }
@@ -17662,9 +17755,30 @@
                                         "conditions": [
                                           [
                                             {
-                                              "a": "{{length(map(55.body.parties[]; id; id; 54.body.party.id))}}",
-                                              "b": "0",
-                                              "o": "number:greater"
+                                              "a": "{{ifempty(55.body.parties[1].id; 0)}}",
+                                              "b": "{{54.body.party.id}}",
+                                              "o": "number:equal"
+                                            }
+                                          ],
+                                          [
+                                            {
+                                              "a": "{{ifempty(55.body.parties[2].id; 0)}}",
+                                              "b": "{{54.body.party.id}}",
+                                              "o": "number:equal"
+                                            }
+                                          ],
+                                          [
+                                            {
+                                              "a": "{{ifempty(55.body.parties[3].id; 0)}}",
+                                              "b": "{{54.body.party.id}}",
+                                              "o": "number:equal"
+                                            }
+                                          ],
+                                          [
+                                            {
+                                              "a": "{{ifempty(55.body.parties[4].id; 0)}}",
+                                              "b": "{{54.body.party.id}}",
+                                              "o": "number:equal"
                                             }
                                           ]
                                         ]
@@ -17870,7 +17984,7 @@
                                         "conditions": [
                                           [
                                             {
-                                              "a": "{{ifempty(first(map(105.body.kase.fields[]; value; definition.id; 1000265)); \"\")}}",
+                                              "a": "{{ifempty(105.body.kase.fields[5].value; \"\")}}",
                                               "b": "",
                                               "o": "text:equal"
                                             }
@@ -18061,8 +18175,13 @@
                                 "conditions": [
                                   [
                                     {
-                                      "a": "{{length(52.body.parties[])}}",
-                                      "b": "1",
+                                      "a": "{{ifempty(52.body.parties[1].id; 0)}}",
+                                      "b": "0",
+                                      "o": "number:notequal"
+                                    },
+                                    {
+                                      "a": "{{ifempty(52.body.parties[2].id; 0)}}",
+                                      "b": "0",
                                       "o": "number:equal"
                                     }
                                   ]
@@ -18602,9 +18721,24 @@
                                         "conditions": [
                                           [
                                             {
-                                              "a": "{{length(map(58.body.parties[]; id; id; 52.body.parties[1].id))}}",
-                                              "b": "0",
-                                              "o": "number:equal"
+                                              "a": "{{ifempty(58.body.parties[1].id; 0)}}",
+                                              "b": "{{52.body.parties[1].id}}",
+                                              "o": "number:notequal"
+                                            },
+                                            {
+                                              "a": "{{ifempty(58.body.parties[2].id; 0)}}",
+                                              "b": "{{52.body.parties[1].id}}",
+                                              "o": "number:notequal"
+                                            },
+                                            {
+                                              "a": "{{ifempty(58.body.parties[3].id; 0)}}",
+                                              "b": "{{52.body.parties[1].id}}",
+                                              "o": "number:notequal"
+                                            },
+                                            {
+                                              "a": "{{ifempty(58.body.parties[4].id; 0)}}",
+                                              "b": "{{52.body.parties[1].id}}",
+                                              "o": "number:notequal"
                                             },
                                             {
                                               "a": "{{lower(51.email)}}",
@@ -19090,7 +19224,7 @@
                                         "conditions": [
                                           [
                                             {
-                                              "a": "{{ifempty(first(map(101.body.kase.fields[]; value; definition.id; 1000265)); \"\")}}",
+                                              "a": "{{ifempty(101.body.kase.fields[5].value; \"\")}}",
                                               "b": "",
                                               "o": "text:equal"
                                             }
@@ -19269,9 +19403,30 @@
                                         "conditions": [
                                           [
                                             {
-                                              "a": "{{length(map(58.body.parties[]; id; id; 52.body.parties[1].id))}}",
-                                              "b": "0",
-                                              "o": "number:greater"
+                                              "a": "{{ifempty(58.body.parties[1].id; 0)}}",
+                                              "b": "{{52.body.parties[1].id}}",
+                                              "o": "number:equal"
+                                            }
+                                          ],
+                                          [
+                                            {
+                                              "a": "{{ifempty(58.body.parties[2].id; 0)}}",
+                                              "b": "{{52.body.parties[1].id}}",
+                                              "o": "number:equal"
+                                            }
+                                          ],
+                                          [
+                                            {
+                                              "a": "{{ifempty(58.body.parties[3].id; 0)}}",
+                                              "b": "{{52.body.parties[1].id}}",
+                                              "o": "number:equal"
+                                            }
+                                          ],
+                                          [
+                                            {
+                                              "a": "{{ifempty(58.body.parties[4].id; 0)}}",
+                                              "b": "{{52.body.parties[1].id}}",
+                                              "o": "number:equal"
                                             }
                                           ]
                                         ]
@@ -19477,7 +19632,7 @@
                                         "conditions": [
                                           [
                                             {
-                                              "a": "{{ifempty(first(map(106.body.kase.fields[]; value; definition.id; 1000265)); \"\")}}",
+                                              "a": "{{ifempty(106.body.kase.fields[5].value; \"\")}}",
                                               "b": "",
                                               "o": "text:equal"
                                             }
@@ -19668,9 +19823,9 @@
                                 "conditions": [
                                   [
                                     {
-                                      "a": "{{length(52.body.parties[])}}",
-                                      "b": "1",
-                                      "o": "number:greater"
+                                      "a": "{{ifempty(52.body.parties[2].id; 0)}}",
+                                      "b": "0",
+                                      "o": "number:notequal"
                                     }
                                   ]
                                 ]
@@ -19678,7 +19833,7 @@
                               "mapper": {
                                 "qs": [],
                                 "url": "/v2/kases/{{2.body.kases[1].id}}",
-                                "body": "{\"kase\":{\"fields\":[{\"definition\":{\"id\":1000265},\"value\":\"ambiguous_additional_contact_match\"},{\"definition\":{\"id\":1000264},\"value\":\"contact_match_requires_review\"}]}}",
+                                "body": "{\"kase\":{\"fields\":[{\"definition\":{\"id\":1000263},\"value\":\"Manual review required\"},{\"definition\":{\"id\":1000265},\"value\":\"ambiguous_additional_contact_match\"},{\"definition\":{\"id\":1000264},\"value\":\"contact_match_requires_review\"}]}}",
                                 "method": "PUT",
                                 "headers": [
                                   {
@@ -20084,7 +20239,7 @@
                         "conditions": [
                           [
                             {
-                              "a": "{{ifempty(first(map(93.body.kase.fields[]; value; definition.id; 1000265)); \"\")}}",
+                              "a": "{{ifempty(93.body.kase.fields[5].value; \"\")}}",
                               "b": "",
                               "o": "text:equal"
                             }
@@ -20285,11 +20440,6 @@
                       "o": "number:equal"
                     },
                     {
-                      "a": "{{2.body.kases[1].fields[3].value}}",
-                      "b": "Processing",
-                      "o": "text:equal"
-                    },
-                    {
                       "a": "{{2.body.kases[1].fields[2].value}}",
                       "b": "{{sha256(join(add(split(\"\"; \"|\"); ifempty(1.event_code; \"\"); toString(1.event_year); ifempty(1.entry_id; \"\"); ifempty(1.booker.first_name; \"\"); ifempty(1.booker.last_name; \"\"); ifempty(1.booker.email; \"\"); ifempty(1.booker.phone; \"\"); ifempty(1.booker.capsule_id; \"\"); ifempty(1.booker.organisation; \"\"); ifempty(1.booker.booked_as; \"\"); ifempty(1.booker.invoice_address; \"\"); ifempty(1.booking.stand_name; \"\"); ifempty(1.booking.booked_stand_number; \"\"); ifempty(1.booking.width; \"\"); ifempty(1.booking.length; \"\"); ifempty(1.booking.sqm; \"\"); ifempty(1.booking.stand_type; \"\"); ifempty(1.booking.space_sub_cost; \"\"); ifempty(1.booking.shell_sub_cost; \"\"); ifempty(1.booking.amount_to_invoice; \"\"); ifempty(1.booking.oia_membership; \"\"); ifempty(1.additional_contacts[1].role; \"\"); ifempty(1.additional_contacts[1].first_name; \"\"); ifempty(1.additional_contacts[1].last_name; \"\"); ifempty(1.additional_contacts[1].email; \"\"); ifempty(1.additional_contacts[1].organisation; \"\"); ifempty(1.additional_contacts[2].role; \"\"); ifempty(1.additional_contacts[2].first_name; \"\"); ifempty(1.additional_contacts[2].last_name; \"\"); ifempty(1.additional_contacts[2].email; \"\"); ifempty(1.additional_contacts[2].organisation; \"\"); ifempty(1.additional_contacts[3].role; \"\"); ifempty(1.additional_contacts[3].first_name; \"\"); ifempty(1.additional_contacts[3].last_name; \"\"); ifempty(1.additional_contacts[3].email; \"\"); ifempty(1.additional_contacts[3].organisation; \"\")); \"|\"))}}",
                       "o": "text:notequal"
@@ -20315,9 +20465,29 @@
                       "o": "number:greater"
                     },
                     {
-                      "a": "{{length(ifempty(1.additional_contacts[]; slice(split(\"\"; \"|\"); 0; 0)))}}",
-                      "b": "4",
-                      "o": "number:less"
+                      "a": "{{length(ifempty(1.additional_contacts[4].role; \"\"))}}",
+                      "b": "0",
+                      "o": "number:equal"
+                    },
+                    {
+                      "a": "{{length(ifempty(1.additional_contacts[4].first_name; \"\"))}}",
+                      "b": "0",
+                      "o": "number:equal"
+                    },
+                    {
+                      "a": "{{length(ifempty(1.additional_contacts[4].last_name; \"\"))}}",
+                      "b": "0",
+                      "o": "number:equal"
+                    },
+                    {
+                      "a": "{{length(ifempty(1.additional_contacts[4].email; \"\"))}}",
+                      "b": "0",
+                      "o": "number:equal"
+                    },
+                    {
+                      "a": "{{length(ifempty(1.additional_contacts[4].organisation; \"\"))}}",
+                      "b": "0",
+                      "o": "number:equal"
                     }
                   ]
                 ]
@@ -20325,7 +20495,7 @@
               "mapper": {
                 "qs": [],
                 "url": "/v2/kases/{{2.body.kases[1].id}}",
-                "body": "{\"kase\":{\"fields\":[{\"definition\":{\"id\":1000265},\"value\":\"payload_fingerprint_mismatch\"},{\"definition\":{\"id\":1000264},\"value\":\"manual_review_required\"}]}}",
+                "body": "{\"kase\":{\"fields\":[{\"definition\":{\"id\":1000263},\"value\":\"Manual review required\"},{\"definition\":{\"id\":1000265},\"value\":\"payload_fingerprint_mismatch\"},{\"definition\":{\"id\":1000264},\"value\":\"manual_review_required\"}]}}",
                 "method": "PUT",
                 "headers": [
                   {
@@ -20441,7 +20611,7 @@
                 },
                 "designer": {
                   "x": 1000,
-                  "y": 3450,
+                  "y": 6600,
                   "name": "M114 | Update project ledger (fingerprint review)"
                 },
                 "interface": [
@@ -20493,7 +20663,7 @@
               "metadata": {
                 "designer": {
                   "x": 1000,
-                  "y": 3750
+                  "y": 6900
                 }
               }
             }
@@ -20504,7 +20674,7 @@
       "metadata": {
         "designer": {
           "x": 700,
-          "y": 3300,
+          "y": 3450,
           "name": "M050 | Route create, resume, or manual review"
         }
       }
@@ -20681,8 +20851,7 @@
     }
   },
   "scheduling": {
-    "type": "immediately",
-    "maximum_runs_per_minute": 100
+    "type": "immediately"
   },
   "interface": {
     "input": [],
