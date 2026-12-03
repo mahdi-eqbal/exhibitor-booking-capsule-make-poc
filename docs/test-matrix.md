@@ -1,6 +1,6 @@
 # Test Matrix
 
-All tests use synthetic records in an isolated Capsule environment. `Expected` is derived from the PDF. No row is verified until there is a Make execution plus Capsule readback evidence.
+All tests use synthetic records in an isolated Capsule environment. The first table is the detailed requirement-level regression backlog: a behavior-level PASS below does not automatically close a broader test that requires additional before/after assertions or variants. `PASS (scoped)` means only the stated route/fixture was exercised. `PLANNED` means no matching execution and readback evidence is recorded.
 
 | ID | Case | Expected result | Evidence to capture | Status |
 |---|---|---|---|---|
@@ -16,9 +16,9 @@ All tests use synthetic records in an isolated Capsule environment. `Expected` i
 | T10 | Controlled API failure/recovery | Failure recorded; retry reconciles by Capsule project key without duplicate project | Initial API/mapping errors and replayed captured submission; broad downstream recovery remains to be tested | PARTIAL |
 | T11 | Existing person with no organization | Linked to booked company | Organization ID readback | PLANNED |
 | T12 | Booker has another event | Other-event fields/tags remain unchanged | Before/after event field snapshot | PLANNED |
-| T13 | Clear-down REPORT | Target/exclusion list and proposed field deltas shown; zero CRM changes | Successful REPORT-mode executions and current REPORT-default blueprint | PASS (synthetic REPORT checks) |
-| T14 | Clear-down APPLY, eligible record | Approved event fields cleared; protected fields retained | Controlled APPLY against synthetic fixture and post-run readback | PASS (controlled synthetic APPLY) |
-| T15 | Clear-down record has next-year tag | Excluded and unchanged | SOW 2028 exclusion route checked against synthetic fixture | PASS (next-year exclusion) |
+| T13 | Clear-down REPORT | Eligible/excluded candidates and proposed field deltas shown; zero CRM changes | REPORT route executions are recorded, but a consolidated field-delta report and complete zero-write before/after proof remain open | PARTIAL (REPORT routing exercised) |
+| T14 | Clear-down APPLY, eligible record | Approved event fields cleared; protected fields retained | Controlled synthetic APPLY execution completed; complete per-field clear and protected-field readback remains open | PARTIAL (controlled APPLY executed) |
+| T15 | Clear-down record has next-year tag | Excluded and unchanged | Synthetic SOW 2028 exclusion route was exercised; exhaustive unchanged-field assertions remain open | PASS (scoped route check) |
 | T16 | Clear-down unrelated tags and other-event data | Preserved | Allowlisted field update and routing controls; complete unrelated-field before/after snapshot remains open | PARTIAL |
 | T17 | Two Finance contacts | First supplies finance field values; both receive Finance tag | Both party records and booker finance fields | PLANNED |
 
