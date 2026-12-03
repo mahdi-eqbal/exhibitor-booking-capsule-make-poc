@@ -218,3 +218,10 @@ This update supersedes earlier 1 December notes that described runtime acceptanc
 - Invalid-input and manual-review paths need clearer submitter/operator acknowledgment or alerting.
 - No load/throughput test, customer baseline, before/after labor-time study, cost data, or realized ROI has been measured. The case study contains a task-based scenario estimate and labels it as estimated.
 - Both scenarios remain inactive; do not describe this PoC as a production deployment.
+
+### Live blueprint export synchronization — 3 December 2026
+
+- Retrieved the current saved blueprints for Make scenarios `8897639` (Booking Intake) and `8903428` (Post-event clear-down) using the Make scenario readback. Both scenarios are inactive and report `isinvalid: false`.
+- Replaced the repository snapshots with the current saved blueprint objects, including their flow, metadata, scheduling, and interface. Booking was last edited at `2026-12-03T10:15:34Z` and has 112 modules; Clear-down was last edited at `2026-12-03T08:18:22Z` and has 8 modules.
+- Make structural validation passed for each snapshot's `flow` and `metadata`. This is schema validation only; it does not replace runtime acceptance, which is documented in the test matrix.
+- The exported snapshots contain synthetic samples and account-specific connection references. A scan found no bearer token, API key, access token, client secret, password, or Make hook URL. Continue to keep webhook URLs/keys and real customer data out of the public repository.
