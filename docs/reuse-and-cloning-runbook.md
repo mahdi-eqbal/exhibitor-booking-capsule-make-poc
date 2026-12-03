@@ -29,4 +29,4 @@ These IDs are account-specific reference values, not a portable configuration bl
 
 ## Current implementation limit
 
-The PoC currently distributes event IDs and mapping literals across scenario modules; it does not yet provide a single editable configuration module. The checklist makes those dependencies reviewable but does not remove the need to search and update every reference when cloning. Runtime behavior remains unaccepted until the test matrix is completed.
+The PoC currently distributes event IDs and mapping literals across scenario modules; it does not yet provide a single editable configuration module. The checklist makes those dependencies reviewable but does not remove the need to search and update every reference when cloning. Synthetic PoC checks are recorded in the test matrix, but they do not constitute full production acceptance. The current blueprint exports were refreshed from Make on 3 December 2026; verify their date and scenario state again before any later clone. Both scenarios remain inactive.
