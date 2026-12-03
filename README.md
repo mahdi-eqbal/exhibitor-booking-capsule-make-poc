@@ -1,6 +1,6 @@
 # Exhibitor Booking Automation PoC
 
-**Status:** Phase 0 and Phase 1 are complete. Booking and clear-down scenario structures are configured in Make but remain inactive and not fully verified. Remaining implementation structure and handover materials are in progress; runtime acceptance testing is still outstanding.
+**Status:** Synthetic booking acceptance testing has completed through a Google Forms test submission and an Apps Script webhook harness. Fourteen functional behaviors have recorded expected outcomes. Post-event clear-down has eight successful execution-history runs. Both Make scenarios remain inactive; production hardening, representative-volume testing, and measured ROI are still open.
 
 This project is an independent proof of concept for the SOW exhibitor booking and post-event clear-down workflows described in the source brief. It uses synthetic data and is not a production deployment for Karen or her client.
 
@@ -9,20 +9,21 @@ This project is an independent proof of concept for the SOW exhibitor booking an
 - Scenario A: process a WPForms-compatible booking payload into Capsule CRM, including the booker, organisation, role contacts, event fields, and Capsule project.
 - Scenario B: manually run a report/dry-run and a guarded clear-down for eligible SOW exhibitors.
 - Prove key reliability controls: identity safety, event-scoped idempotency, failure visibility, safe retry, protected-field preservation, and next-year exclusion.
-- Document only observed results as verified. Simulated form ingress will not be described as a live WPForms Pro integration.
+- Validate intake with synthetic data submitted through the Google Forms test form and Apps Script webhook harness; distinguish observed results from estimated business impact.
 
 ## Current status
 
 | Phase | Status | Notes |
 |---|---|---|
-| 0 - Planning and scope lock | Complete | Requirements and test plan mapped from the PDF; Loom discrepancies recorded. Local Git baseline exists, and the GitHub repository is public for technical review. |
-| 1 - Environment and integration setup | Complete | Capsule trial account is connected to the Capsule plugin. Make private space has an OAuth Capsule CRM connection with read/write scope. Synthetic SOW schema, dedicated board, and exact booking stage are present and verified. |
-| 2 - Primary booking scenario | Structure configured; end-to-end incomplete | Inactive scenario `8897639` contains webhook intake, event-scoped project lookup, guarded booker/organisation paths, booking and Finance mappings, project creation, additional-contact handling, recovery, and completion branches. It also has OIA, Booked as, Capsule ID, contact-value dedupe, SHA-256 fingerprint, Finance/Marketing/Sales/PR role routing, and module labels configured; phone/address mappings are now configured but remain runtime-unverified; failure-reporting and some tag rules remain open. Synthetic execution created project `6077517`, which remains `Processing` at `project_created`; latest replay stopped after two lookup operations. End-to-end behavior remains unverified. |
-| 3 - Reliability and regression | Deferred | Additional runs are paused until the agreed scenario structures and documentation are complete. Idempotency and recovery are configured but not accepted end to end. |
-| 4 - Post-event clear-down | Structure configured; not tested | Inactive on-demand scenario `8903428` has eligible/excluded REPORT branches, a gated APPLY branch, an allowlisted update, a post-update Capsule readback, and a page parameter for manual batches of up to 100 people. It has not been run. Clear semantics and full page-by-page operation remain unverified. |
-| 5 - Documentation, evidence, delivery | In progress | Requirements, evidence, and both saved Make blueprint snapshots are documented; setup/handover notes and final review remain. |
-| 6 - Optional extensions | Deferred | Starts only after mandatory acceptance criteria. |
+| 0 - Planning and scope lock | Complete | Requirements, architecture, risk boundaries, and the original test plan are documented. |
+| 1 - Environment and integration setup | Complete | Isolated Capsule trial schema and Make OAuth connection are configured and read/write API access was verified. |
+| 2 - Primary booking scenario | Synthetic end-to-end verified; production hardening open | A Google Forms test submission passed through the Apps Script adapter, Make, and Capsule. The final replay completed in 5.117 seconds across 14 operations and recorded the project as Completed. Booking history: 29 runs, 16 Make SUCCESS, 13 development ERROR, 182 operations. |
+| 3 - Reliability and regression | Core behaviors exercised; additional coverage open | Fourteen functional behaviors have final expected outcomes, including idempotent replay, fingerprint mismatch, ambiguity/manual review, validation rejection, optional blank fields, and empty-contact completion. See the executed test matrix. |
+| 4 - Post-event clear-down | Synthetic REPORT and controlled APPLY checks completed | Eight execution-history runs completed successfully (97 operations). The scenario remains on-demand, defaults to REPORT, and is inactive. Pagination and operator feedback still need production hardening. |
+| 5 - Documentation, evidence, delivery | Updated | Case study, test matrix, execution-history statistics, evidence index, and implementation notes now reflect the 3 December verification. The estimated impact model is explicitly labeled as an estimate, not measured ROI. |
+| 6 - Optional extensions | Deferred | Start only after the remaining production-readiness items and any required acceptance scope are agreed. |
 
+The execution-history totals combine both scenarios: 37 runs, 24 Make SUCCESS, 13 Make ERROR, and 279 operations. SUCCESS/ERROR describe Make execution status; the 13 errors were development findings, not 13 failed acceptance behaviors.
 ## Structure review checkpoint — 1 December 2026
 
 Both inactive scenario blueprints were read back from the project Make private space. The 111-module booking blueprint and 7-module clear-down blueprint pass Make's structural schema validation. The booking create, resume, and fingerprint-mismatch routes share gates for required event identity, booker email, and at most three additional contacts. Supported additional roles now include Finance, Marketing, Sales, and PR; first-Finance field mapping checks all three contact positions; all 111 Booking modules and 7 Clear-down modules have descriptive labels. The project title now follows `SOW 2027 exhibitor – [stand name]`. These checks confirm saved configuration only; runtime behavior and filter evaluation remain unverified. No scenario was run or activated as part of this checkpoint.
@@ -65,3 +66,13 @@ The user has now sent the initial note to Karen and resumed the project. The Git
 The most recent stored booking-run record is still only a two-operation successful execution and does not establish completion. The earlier IML error involving `map()` and an invalid array remains unresolved; the stored execution-detail connector returned only top-level status/error metadata, so the specific failing module could not be confirmed from that read. Do not claim the IML issue is fixed until a later authorized verification.
 
 - The Make booking scenario description now states that this is a synthetic SOW 2027 PoC, has no live WPForms connection, and must remain inactive until acceptance testing is completed; only scenario metadata changed.
+
+
+## Latest runtime verification — 3 December 2026
+
+- The real test was submitted through the synthetic Google Forms form and Apps Script webhook harness. Its captured webhook bundle was replayed after an optional-phone mapping correction; the final Make run succeeded in 5.117 seconds with 14 operations.
+- Capsule readback confirmed a single synthetic SOW 2027 project with the Booker and Finance contact, Processing Status set to Completed, and Last Completed Step set to additional_contacts_completed.
+- Functional checks include new booking paths, duplicate replay, same-key payload mismatch, ambiguous contact handling, missing-email and contact-limit rejection, empty-contact completion, optional blank address/phone handling, clear-down REPORT, next-year exclusion, and controlled APPLY.
+- Iterative history: Booking Intake 29 runs / 16 SUCCESS / 13 ERROR / 182 operations; Post-event clear-down 8 / 8 / 0 / 97; combined 37 / 24 / 13 / 279.
+- Both scenarios remain inactive. The clear-down scenario is on-demand and REPORT-default. Evidence and limitations are documented in docs/test-matrix.md, docs/evidence-index.md, and docs/case-study.md.
+- Older dated checkpoints below are historical snapshots and are superseded wherever they conflict with this update.
