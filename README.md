@@ -30,6 +30,9 @@ Both inactive scenario blueprints were read back from the project Make private s
 
 ## Documents
 
+- [Commercial case study — Markdown](docs/case-study.md)
+- [Presentation-ready case study — HTML](docs/case-study.html)
+
 - [Scope and architecture](docs/scope-and-architecture.md)
 - [Requirements matrix](docs/requirements-matrix.md)
 - [Test matrix](docs/test-matrix.md)
