@@ -199,3 +199,22 @@
 ### Nested contact-array mapping syntax review — 1 December 2026
 
 - A second static inspection found a missing closing parenthesis in the nested conditional expressions for matched-Booker phone and Billing-address writes. Added the missing delimiters to both formulas and re-read the saved blueprint. Make's structural schema validator passes; this does not evaluate the IML formulas. Keep the runtime acceptance gate in place.
+
+
+### Runtime test and evidence update — 3 December 2026
+
+This update supersedes earlier 1 December notes that described runtime acceptance as outstanding. Those dated entries remain as historical checkpoints.
+
+- **Google Forms end-to-end:** a synthetic test response was submitted through the Google Forms form and Apps Script webhook harness. The first Make run, fd07d357653c499eb1912d094070004d, returned Capsule HTTP 422 because an empty phone value was sent as a number. The mapping was changed to omit blank phone values. Replaying the captured webhook bundle completed as f7efaba1c6224b0d991562faca360284: SUCCESS, 14 operations, 5.117 seconds. Capsule readback confirmed a single project with Booker and Finance contact, status Completed, and final step additional_contacts_completed.
+- **Booking execution history:** 29 runs, 16 SUCCESS, 13 ERROR, 182 operations through 3 December. The 13 errors break down as six Capsule HTTP 400 request/body errors, five Make mapping-shape errors involving object/empty values, and two Capsule HTTP 422 blank optional address/phone errors. The mappings/request bodies were corrected and the final captured submission replay succeeded. These are development iterations, not 13 failed test requirements.
+- **Behavioral checks:** 14 functional behaviors now have final expected outcomes in docs/test-matrix.md. These include new-booking paths, existing Finance exact-email resolution, duplicate replay, changed-fingerprint manual review, ambiguous-match manual review, missing-email and over-limit expected rejections, optional blank address/phone omission, empty-contact completion, REPORT, next-year exclusion, and controlled APPLY.
+- **Post-event clear-down:** eight execution-history runs succeeded, consuming 97 operations. Synthetic REPORT and controlled APPLY behavior were exercised. The current scenario is on-demand, REPORT-default, and inactive.
+- **Combined history:** 37 execution entries, 24 SUCCESS, 13 ERROR, and 279 operations across both scenarios.
+
+#### Remaining production-readiness work
+
+- Booking submission-key lookup currently reads at most 10 records; add pagination or an explicit overflow guard before higher-volume use.
+- Clear-down search currently reads page 1 at perPage 100; the operator runbook calls for manual page increments, but no automatic pagination loop is implemented.
+- Invalid-input and manual-review paths need clearer submitter/operator acknowledgment or alerting.
+- No load/throughput test, customer baseline, before/after labor-time study, cost data, or realized ROI has been measured. The case study contains a task-based scenario estimate and labels it as estimated.
+- Both scenarios remain inactive; do not describe this PoC as a production deployment.
